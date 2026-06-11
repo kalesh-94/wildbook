@@ -16,7 +16,7 @@ export default function AdminDashboard() {
     fetchOrders(token);
   }, [navigate]);
 
-  const fetchOrders = async (token: str) => {
+  const fetchOrders = async (token: string) => {
     try {
       const res = await fetch("http://127.0.0.1:8000/api/admin/orders", {
         headers: { "Authorization": `Bearer ${token}` }
@@ -25,7 +25,7 @@ export default function AdminDashboard() {
          localStorage.removeItem("admin_token");
          navigate("/admin");
          return;
-      }za
+      }
       const data = await res.json();
       setOrders(data.orders || []);
     } catch (err) {
