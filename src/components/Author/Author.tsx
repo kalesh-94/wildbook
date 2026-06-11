@@ -18,7 +18,7 @@ export default function Author() {
         {/* Author Photo */}
         <div className="author__image-wrapper">
           <img
-            src="public\images\author.jpeg"
+            src="/images/author.jpeg"
             alt="Sanjay Rohida — Wildlife Photographer"
             className="author__image"
           />
