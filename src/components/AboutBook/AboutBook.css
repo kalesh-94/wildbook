@@ -1,0 +1,128 @@
+.about-book {
+  background: var(--color-bg-secondary);
+}
+
+.about-book__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: clamp(3rem, 6vw, 6rem);
+  align-items: center;
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}
+
+/* Image */
+.about-book__image-wrapper {
+  position: relative;
+}
+
+.about-book__image-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.about-book__image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.about-book__image-container:hover .about-book__image {
+  transform: scale(1.03);
+}
+
+.about-book__badge {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  background: rgba(10, 15, 13, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--color-border);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.about-book__badge-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 0.25rem;
+}
+
+.about-book__badge-text {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--color-text-heading);
+}
+
+/* Content */
+.about-book__tagline {
+  font-family: var(--font-serif);
+  font-size: clamp(1rem, 1.3vw, 1.15rem);
+  font-style: italic;
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.about-book__description {
+  margin-bottom: 2.5rem;
+  font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  line-height: 1.85;
+}
+
+/* Details Grid */
+.about-book__details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-bottom: 2.5rem;
+}
+
+.about-book__detail {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.about-book__detail:nth-child(odd) {
+  padding-right: 2rem;
+}
+
+.about-book__detail:nth-child(even) {
+  padding-left: 2rem;
+  border-left: 1px solid var(--color-border);
+}
+
+.about-book__detail-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.about-book__detail-value {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  color: var(--color-text-heading);
+}
+
+@media (max-width: 768px) {
+  .about-book__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-book__image-wrapper {
+    max-width: 400px;
+  }
+}

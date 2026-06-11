@@ -1,0 +1,86 @@
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--color-bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.loader--fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.loader__shutter {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  animation: shutterRotate 3s linear infinite;
+}
+
+.loader__blade {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 30px;
+  background: var(--color-gold);
+  border-radius: 2px;
+  transform-origin: center -5px;
+  animation: bladePulse 1.5s ease-in-out infinite;
+}
+
+.loader__text {
+  text-align: center;
+}
+
+.loader__title {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  color: var(--color-text-heading);
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+.loader__title em {
+  font-style: italic;
+  color: var(--color-gold);
+}
+
+.loader__bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.loader__bar-fill {
+  height: 100%;
+  background: var(--color-gold);
+  border-radius: 1px;
+  transition: width 0.1s linear;
+}
+
+@keyframes shutterRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bladePulse {
+  0%, 100% { opacity: 0.3; height: 25px; }
+  50% { opacity: 1; height: 35px; }
+}

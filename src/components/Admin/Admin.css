@@ -1,0 +1,133 @@
+.admin-login-page {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-primary);
+}
+
+.admin-login-card {
+  background: var(--color-bg-secondary);
+  padding: 3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  width: 100%;
+  max-width: 400px;
+}
+
+.admin-login-card h2 {
+  font-family: var(--font-serif);
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  text-align: center;
+}
+
+.admin-error {
+  background: rgba(239, 83, 80, 0.1);
+  color: var(--color-error);
+  padding: 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.admin-dashboard {
+  padding-top: 100px;
+  min-height: 100vh;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.admin-header h2 {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+}
+
+.orders-table-wrapper {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  overflow-x: auto;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th, .orders-table td {
+  padding: 1.5rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.orders-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.orders-table td {
+  font-size: 0.95rem;
+}
+
+.admin-code {
+  font-family: monospace;
+  color: var(--color-gold);
+  font-size: 0.85rem !important;
+}
+
+.status-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background: rgba(255, 152, 0, 0.1);
+  color: var(--color-warning);
+}
+
+.status-shipped {
+  background: rgba(33, 150, 243, 0.1);
+  color: #2196f3;
+}
+
+.status-delivered {
+  background: rgba(76, 175, 80, 0.1);
+  color: var(--color-success);
+}
+
+.status-select {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.status-select:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}

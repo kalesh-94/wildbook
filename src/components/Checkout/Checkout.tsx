@@ -1,0 +1,199 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useCart } from '../../context/CartContext';
+import './Checkout.css';
+
+export default function Checkout() {
+  const { items, totalPrice, clearCart } = useCart();
+  const navigate = useNavigate();
+  
+  const [shipping, setShipping] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+    city: '',
+    state: '',
+    pincode: ''
+  });
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (items.length === 0) {
+      navigate('/');
+    }
+  }, [items, navigate]);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setShipping({ ...shipping, [e.target.name]: e.target.value });
+  };
+
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.body.appendChild(script);
+    });
+  };
+
+  const handlePayment = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const res = await loadRazorpayScript();
+    if (!res) {
+      alert("Razorpay SDK failed to load. Are you online?");
+      setLoading(false);
+      return;
+    }
+
+    try {
+      // 1. Ask Backend to create Razorpay Order
+      const orderResponse = await fetch("http://127.0.0.1:8000/api/checkout/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items,
+          shipping,
+          total_price: totalPrice
+        })
+      });
+      const orderData = await orderResponse.json();
+
+      if (!orderResponse.ok) {
+        throw new Error(orderData.detail || "Error creating order");
+      }
+
+      // 2. Open Razorpay Checkout modal
+      const options = {
+        key: "rzp_test_replace_me", // Placeholder, ideally fetched from backend config
+        amount: orderData.amount,
+        currency: orderData.currency,
+        name: "Echoes of the Wild",
+        description: "Wildlife Photography Book",
+        order_id: orderData.order_id,
+        handler: async function (response: any) {
+          // 3. Verify Payment
+          try {
+            const verifyRes = await fetch("http://127.0.0.1:8000/api/checkout/verify", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                items,
+                shipping,
+                total_price: totalPrice
+              })
+            });
+            const verifyData = await verifyRes.json();
+            
+            if (verifyRes.ok) {
+              alert("Payment Successful! Order securely saved.");
+              clearCart();
+              navigate("/");
+            } else {
+              alert("Payment verification failed: " + verifyData.detail);
+            }
+          } catch (err) {
+            console.error(err);
+            alert("Error verifying payment");
+          }
+        },
+        prefill: {
+          name: shipping.name,
+          email: shipping.email,
+          contact: shipping.phone
+        },
+        theme: {
+          color: "#c8a951"
+        }
+      };
+
+      const rzp1 = new (window as any).Razorpay(options);
+      rzp1.open();
+
+    } catch (err: any) {
+      console.error(err);
+      alert(err.message || "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (items.length === 0) return null;
+
+  return (
+    <div className="checkout-page container section fade-in visible">
+      <div className="checkout-content">
+        <div className="checkout-form-container">
+          <button className="btn-ghost" onClick={() => navigate('/')}>
+             ‹ Back to Home
+          </button>
+          <h2>Shipping Address</h2>
+          <form className="checkout-form" onSubmit={handlePayment}>
+            <div className="form-group">
+              <label>Full Name</label>
+              <input type="text" name="name" value={shipping.name} onChange={handleInputChange} required />
+            </div>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>Email</label>
+                <input type="email" name="email" value={shipping.email} onChange={handleInputChange} required />
+              </div>
+              <div className="form-group">
+                <label>Phone</label>
+                <input type="tel" name="phone" value={shipping.phone} onChange={handleInputChange} required />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>Address</label>
+              <input type="text" name="address" value={shipping.address} onChange={handleInputChange} required />
+            </div>
+            <div className="form-grid">
+              <div className="form-group">
+                <label>City</label>
+                <input type="text" name="city" value={shipping.city} onChange={handleInputChange} required />
+              </div>
+              <div className="form-group">
+                <label>State</label>
+                <input type="text" name="state" value={shipping.state} onChange={handleInputChange} required />
+              </div>
+            </div>
+            <div className="form-group">
+              <label>PIN Code</label>
+              <input type="text" name="pincode" value={shipping.pincode} onChange={handleInputChange} required />
+            </div>
+            
+            <button type="submit" className="btn btn-primary cta-btn" disabled={loading}>
+              {loading ? "Processing..." : `Pay ₹${totalPrice.toLocaleString()}`}
+            </button>
+          </form>
+        </div>
+
+        <div className="checkout-summary">
+          <h2>Order Summary</h2>
+          <div className="summary-items">
+            {items.map(item => (
+              <div key={item.id} className="summary-item">
+                <img src={item.image} alt={item.title} />
+                <div className="summary-details">
+                  <h4>{item.title}</h4>
+                  <p>Qty: {item.quantity}</p>
+                  <p className="summary-price">₹{(item.price * item.quantity).toLocaleString()}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="summary-total">
+            <h3>Total</h3>
+            <h3>₹{totalPrice.toLocaleString()}</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

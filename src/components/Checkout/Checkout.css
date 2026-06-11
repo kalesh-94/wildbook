@@ -1,0 +1,112 @@
+.checkout-page {
+  padding-top: 100px;
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+}
+
+.checkout-content {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.checkout-form-container {
+  background: var(--color-bg-secondary);
+  padding: 3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+}
+
+.checkout-form-container h2 {
+  font-family: var(--font-serif);
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cta-btn {
+  margin-top: 2rem;
+  width: 100%;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.checkout-summary {
+  background: var(--color-bg-card);
+  padding: 2.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  position: sticky;
+  top: 100px;
+}
+
+.checkout-summary h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+}
+
+.summary-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.summary-item {
+  display: flex;
+  gap: 1rem;
+}
+
+.summary-item img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.summary-details h4 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--color-text-heading);
+  margin-bottom: 0.25rem;
+}
+
+.summary-details p {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.summary-price {
+  color: var(--color-gold) !important;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.summary-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border-light);
+  padding-top: 1.5rem;
+}
+
+.summary-total h3 {
+  font-family: var(--font-sans);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .checkout-content {
+    grid-template-columns: 1fr;
+  }
+}

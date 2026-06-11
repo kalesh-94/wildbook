@@ -1,0 +1,78 @@
+import { useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
+import './App.css';
+
+import { CartProvider } from './context/CartContext';
+import Loader from './components/Loader/Loader';
+import Navbar from './components/Navbar/Navbar';
+import Hero from './components/Hero/Hero';
+import AboutBook from './components/AboutBook/AboutBook';
+import BookShowcase from './components/BookShowcase/BookShowcase';
+import Gallery from './components/Gallery/Gallery';
+import Testimonials from './components/Testimonials/Testimonials';
+import Shop from './components/Shop/Shop';
+import Author from './components/Author/Author';
+import Contact from './components/Contact/Contact';
+import Footer from './components/Footer/Footer';
+import Cart from './components/Cart/Cart';
+import Checkout from './components/Checkout/Checkout';
+import AdminLogin from './components/Admin/AdminLogin';
+import AdminDashboard from './components/Admin/AdminDashboard';
+
+function MainLayout() {
+  const [loading, setLoading] = useState(true);
+  const [activeSection, setActiveSection] = useState('home');
+
+  const handleNavigate = (sectionId: string) => {
+    setActiveSection(sectionId);
+    const element = document.getElementById(`${sectionId}-section`);
+    if (element) {
+      const navHeight = 80;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.scrollY - navHeight;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  return (
+    <>
+      {loading && <Loader onComplete={() => setLoading(false)} />}
+      <div className={`app-container ${loading ? 'overflow-hidden' : ''}`}>
+        <Navbar onNavigate={handleNavigate} activeSection={activeSection} />
+        
+        <main>
+          <Hero onNavigate={handleNavigate} />
+          <AboutBook />
+          <BookShowcase />
+          <Gallery />
+          <Shop />
+          <Testimonials />
+          <Author />
+          <Contact />
+        </main>
+
+        <Footer onNavigate={handleNavigate} />
+        <Cart />
+      </div>
+    </>
+  );
+}
+
+function App() {
+  return (
+    <CartProvider>
+      <Routes>
+        <Route path="/" element={<MainLayout />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      </Routes>
+    </CartProvider>
+  );
+}
+
+export default App;
