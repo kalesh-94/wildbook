@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { API_URL } from '../../config';
 import './Checkout.css';
 
 export default function Checkout() {
@@ -51,7 +52,7 @@ export default function Checkout() {
 
     try {
       // 1. Ask Backend to create Razorpay Order
-      const orderResponse = await fetch("http://127.0.0.1:8000/api/checkout/create-order", {
+      const orderResponse = await fetch(`${API_URL}/api/checkout/create-order`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -68,7 +69,7 @@ export default function Checkout() {
 
       // 2. Open Razorpay Checkout modal
       const options = {
-        key: "rzp_test_replace_me", // Placeholder, ideally fetched from backend config
+        key: orderData.key_id, // public key id provided by the backend create-order response
         amount: orderData.amount,
         currency: orderData.currency,
         name: "Echoes of the Wild",
@@ -77,7 +78,7 @@ export default function Checkout() {
         handler: async function (response: any) {
           // 3. Verify Payment
           try {
-            const verifyRes = await fetch("http://127.0.0.1:8000/api/checkout/verify", {
+            const verifyRes = await fetch(`${API_URL}/api/checkout/verify`, {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({

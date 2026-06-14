@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_URL } from '../../config';
 import './Admin.css';
 
 export default function AdminDashboard() {
@@ -18,7 +19,7 @@ export default function AdminDashboard() {
 
   const fetchOrders = async (token: string) => {
     try {
-      const res = await fetch("http://127.0.0.1:8000/api/admin/orders", {
+      const res = await fetch(`${API_URL}/api/admin/orders`, {
         headers: { "Authorization": `Bearer ${token}` }
       });
       if (res.status === 401) {
@@ -36,7 +37,7 @@ export default function AdminDashboard() {
   const updateStatus = async (orderId: string, status: string) => {
     const token = localStorage.getItem("admin_token");
     try {
-      const res = await fetch(`http://127.0.0.1:8000/api/admin/orders/${orderId}/status`, {
+      const res = await fetch(`${API_URL}/api/admin/orders/${orderId}/status`, {
         method: "PUT",
         headers: { 
           "Authorization": `Bearer ${token}`,
