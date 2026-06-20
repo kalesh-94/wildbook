@@ -45,7 +45,8 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
             </svg>
           </div>
           <span className="navbar__logo-text">
-            Echoes <em>of the</em> Wild
+          
+            {/* When you <em>Die</em> <br />Your Stories Die With You */}
           </span>
         </button>
 
