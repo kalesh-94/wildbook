@@ -27,6 +27,7 @@ export default function Hero({ onNavigate }: HeroProps) {
       >
         <img
           src="/images/hero-elephant.png"
+          // src='/book_cover.jpeg'
           alt="Majestic elephant in Indian forest"
           className="hero__bg-img"
         />
@@ -37,13 +38,14 @@ export default function Hero({ onNavigate }: HeroProps) {
       <div className={`hero__content ${loaded ? 'hero__content--visible' : ''}`}>
         <span className="hero__label">A Wildlife Photography Book</span>
         <h1 className="hero__title">
-          Echoes <em>of</em>
+
+          When You <em>Die</em>
           <br />
-          the Wild
+          Your Stories Die With You
         </h1>
         <p className="hero__subtitle">
-          Twelve years. Twenty-seven national parks. 220 photographs from the
-          breathing wilderness of India.
+          Premium Coffee Table Book.
+          Breathing wilderness of India.
         </p>
         <div className="hero__actions">
           <button className="btn btn-primary" onClick={() => onNavigate('shop')}>

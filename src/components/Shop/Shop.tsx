@@ -1,14 +1,22 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { useCart } from '../../context/CartContext';
+import { API_URL } from '../../config';
 import './Shop.css';
 
 const productImages = [
-  '/images/book-deer.png',
-  '/images/hero-elephant.png',
-  '/images/gallery-tiger.png',
-  '/images/gallery-leopard.png',
+  '/book_cover.jpeg',
+  // '/images/hero-elephant.png',
+  // '/images/gallery-tiger.png',
+  // '/images/gallery-leopard.png',
 ];
+
+// Fallbacks used only if the backend is unreachable — keeps the section rendering.
+const FALLBACK_PRICE = 2499;
+const FALLBACK_ORIGINAL = 3499;
+const FALLBACK_TITLE = 'Echoes of the Wild — First Edition (Signed)';
+const FALLBACK_DESCRIPTION =
+  '312 pages · 220 photographs · Acid-free archival paper · Cloth-bound hardcover with gold foil stamping · Includes a handwritten note from the author.';
 
 export default function Shop() {
   const { ref, isVisible } = useScrollAnimation(0.1);
@@ -17,15 +25,28 @@ export default function Shop() {
   const [activeImage, setActiveImage] = useState(0);
   const [pinCode, setPinCode] = useState('');
   const [deliveryInfo, setDeliveryInfo] = useState<string | null>(null);
+  const [book, setBook] = useState<any | null>(null);
 
-  const price = 2499;
-  const originalPrice = 3499;
+  // Live product data (price/discount/description) set by the admin in the backend.
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${API_URL}/api/book`)
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => { if (!cancelled) setBook(data); })
+      .catch(() => { /* keep fallback values */ });
+    return () => { cancelled = true; };
+  }, []);
+
+  const price = book?.price ?? FALLBACK_PRICE;
+  const originalPrice = book?.original_price ?? FALLBACK_ORIGINAL;
+  const title = book?.title ?? FALLBACK_TITLE;
+  const description = book?.description ?? FALLBACK_DESCRIPTION;
 
   const handleAddToCart = () => {
     for (let i = 0; i < quantity; i++) {
       addItem({
         id: 'echoes-of-the-wild-book',
-        title: 'Echoes of the Wild — First Edition (Signed)',
+        title,
         price,
         image: productImages[0],
       });
@@ -88,10 +109,7 @@ export default function Shop() {
               </span>
             </div>
 
-            <p className="shop__description">
-              312 pages · 220 photographs · Acid-free archival paper · Cloth-bound
-              hardcover with gold foil stamping · Includes a handwritten note from the author.
-            </p>
+            <p className="shop__description">{description}</p>
 
             <div className="shop__stock">
               <span className="shop__stock-dot" />

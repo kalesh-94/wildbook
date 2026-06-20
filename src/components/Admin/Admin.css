@@ -131,3 +131,152 @@
   outline: none;
   border-color: var(--color-gold);
 }
+
+/* ---- Tabs ---- */
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.admin-tab {
+  background: transparent;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-light);
+  padding: 0.6rem 1.4rem;
+  border-radius: 100px;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  transition: all var(--transition-base);
+}
+
+.admin-tab:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-border);
+}
+
+.admin-tab--active {
+  background: var(--color-gold);
+  color: #1a1a1a;
+  border-color: var(--color-gold);
+}
+
+/* ---- Panels / forms ---- */
+.admin-panel {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+}
+
+.admin-card-form h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-card-form .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+.admin-card-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-card-form label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.admin-card-form input,
+.admin-card-form textarea {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+}
+
+.admin-card-form input:focus,
+.admin-card-form textarea:focus {
+  outline: none;
+  border-color: var(--color-gold);
+}
+
+.admin-hint {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.admin-inline-msg {
+  background: rgba(76, 175, 80, 0.1);
+  color: var(--color-success);
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.25rem;
+  font-size: 0.85rem;
+}
+
+/* ---- Review list ---- */
+.admin-review-list {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.admin-review-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+}
+
+.admin-review-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-primary);
+}
+
+.admin-review-meta {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.btn-link-gold,
+.btn-link-danger {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  padding: 0.3rem 0.2rem;
+  white-space: nowrap;
+}
+
+.btn-link-gold { color: var(--color-gold); }
+.btn-link-danger { color: var(--color-error); }
+.btn-link-gold:hover,
+.btn-link-danger:hover { text-decoration: underline; }
+
+@media (max-width: 600px) {
+  .admin-card-form .form-grid { grid-template-columns: 1fr; }
+}

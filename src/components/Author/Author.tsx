@@ -1,14 +1,16 @@
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import './Author.css';
 
 export default function Author() {
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   const socialLinks = [
-    { name: 'Instagram', icon: '📷', url: '#' },
-    { name: 'YouTube', icon: '▶️', url: '#' },
-    { name: 'Facebook', icon: '📘', url: '#' },
-    { name: 'LinkedIn', icon: '💼', url: '#' },
+    { name: 'Instagram', Icon: FaInstagram, url: 'https://www.instagram.com/tentno9/' },
+    { name: 'Facebook', Icon: FaFacebookF, url: 'https://www.facebook.com/profile.php?id=61590538935729' },
+    { name: 'YouTube', Icon: FaYoutube, url: 'https://www.youtube.com/channel/UCLQ63M5hOxiP4_dHFz7XztQ' },
+    { name: 'LinkedIn', Icon: FaLinkedinIn, url: 'https://www.linkedin.com/in/tentno-9-153215417/' },
+    { name: 'X', Icon: FaXTwitter, url: 'https://x.com/Tentno9' },
   ];
 
   return (
@@ -27,11 +29,13 @@ export default function Author() {
               <a
                 key={index}
                 href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="author__social-link"
                 title={link.name}
                 aria-label={link.name}
               >
-                {link.icon}
+                <link.Icon />
               </a>
             ))}
           </div>
@@ -44,27 +48,29 @@ export default function Author() {
             Sanjay  <em>Rohida.</em>
           </h2>
           <p className="author__tagline">
-            Photographer · Naturalist · Quiet trespasser of the wild.
+            Entrepreneur · Wildlife Conservation Advocate · Singer · Philanthropist
           </p>
 
           <div className="author__bio">
             <p>
-              Sanjay has spent the last fifteen years in the company of tigers,
-              elephants, and snow leopards — chasing not the kill or the
-              spectacle, but the quiet, ordinary miracle of wild lives unfolding
-              without an audience.
+              Sanjay Rohida is the Founder of <em>Aryans Properties</em>, a leading
+              corporate real estate consultancy with over three decades of experience
+              in commercial real estate. A successful entrepreneur, he has facilitated
+              transactions exceeding 1.50 million square feet for over 1000 multinational
+              corporations and reputed Indian companies.
             </p>
             <p>
-              A graduate of the National Institute of Design, his work has been
-              featured in <em>National Geographic Traveller</em>,{' '}
-              <em>Sanctuary Asia</em>, and exhibited at the India Habitat Centre
-              and the Royal Geographical Society in London. Echoes of the Wild is
-              his second book, and his most personal.
+              Beyond business, Sanjay is a wildlife enthusiast, photographer, conservation
+              supporter, amateur singer, and founder of <em>Nirvana Musical Group</em>. He
+              is also a committed philanthropist, leading community initiatives through the
+              Rotary Club of Chandivali Mumbai, the Nirvana Foundation, and the annual Daan
+              Utsav Grain Collection Drive supporting tribal families in rural Maharashtra.
             </p>
             <p>
-              He lives between Delhi and a small forest cottage in Pench, where he
-              writes, edits, and waits for the next bird to surprise him through
-              the window.
+              At present, he is a member at the Rotary Club of Mumbai Parleshwar.
+            </p>
+            <p className="author__quote">
+              <em>“Life is one, live it to the fullest.”</em>
             </p>
           </div>
         </div>

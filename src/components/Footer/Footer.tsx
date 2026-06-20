@@ -1,8 +1,9 @@
-import './Footer.css';
+import "./Footer.css";
 
 interface FooterProps {
   onNavigate: (section: string) => void;
 }
+import { FaInstagram, FaYoutube, FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
 export default function Footer({ onNavigate }: FooterProps) {
   return (
@@ -10,42 +11,109 @@ export default function Footer({ onNavigate }: FooterProps) {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <h3 className="footer__logo">Echoes <em>of the</em> Wild</h3>
+            <h3 className="footer__logo">
+              When You <em>Die</em> <br />
+              Your Stories Die With You
+            </h3>
             <p className="footer__desc">
-              Twelve years. Twenty-seven national parks. 220 photographs from the breathing wilderness of India.
+              Premium Coffee Table Book.
+              Breathing wilderness of India.
             </p>
           </div>
-          
+
           <div className="footer__links">
             <h4 className="footer__heading">Quick Links</h4>
             <ul>
-              <li><button onClick={() => onNavigate('home')}>Home</button></li>
-              <li><button onClick={() => onNavigate('book')}>The Book</button></li>
-              <li><button onClick={() => onNavigate('gallery')}>Gallery</button></li>
-              <li><button onClick={() => onNavigate('shop')}>Shop</button></li>
-              <li><button onClick={() => onNavigate('author')}>Author</button></li>
-              <li><button onClick={() => onNavigate('contact')}>Contact</button></li>
+              <li>
+                <button onClick={() => onNavigate("home")}>Home</button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate("book")}>The Book</button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate("gallery")}>Gallery</button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate("shop")}>Shop</button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate("author")}>Author</button>
+              </li>
+              <li>
+                <button onClick={() => onNavigate("contact")}>Contact</button>
+              </li>
             </ul>
           </div>
-          
+
           <div className="footer__newsletter">
             <h4 className="footer__heading">Newsletter</h4>
-            <p className="footer__desc">Subscribe to receive field notes and new print releases.</p>
-            <form className="footer__form" onSubmit={(e) => { e.preventDefault(); alert('Subscribed!')}}>
+            <p className="footer__desc">
+              Subscribe to receive field notes and new print releases.
+            </p>
+            <form
+              className="footer__form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert("Subscribed!");
+              }}
+            >
               <input type="email" placeholder="Email address" required />
               <button type="submit">→</button>
             </form>
           </div>
         </div>
-        
+
         <div className="footer__bottom">
           <p className="footer__copyright">
-            &copy; {new Date().getFullYear()} Echoes of the Wild. All rights reserved.
+            &copy; {new Date().getFullYear()} Echoes of the Wild. All rights
+            reserved.
           </p>
           <div className="footer__social">
-            <a href="#" aria-label="Instagram">IG</a>
-            <a href="#" aria-label="YouTube">YT</a>
-            <a href="#" aria-label="Facebook">FB</a>
+            <a
+              href="https://www.instagram.com/tentno9/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <FaInstagram />
+            </a>
+
+            <a
+              href="https://www.facebook.com/profile.php?id=61590538935729"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <FaFacebookF />
+            </a>
+
+            <a
+              href="https://www.youtube.com/channel/UCLQ63M5hOxiP4_dHFz7XztQ"
+
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <FaYoutube />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/tentno-9-153215417/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedinIn />
+            </a>
+
+            <a
+              href="hhttps://x.com/Tentno9"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X"
+            >
+              <FaXTwitter />
+            </a>
           </div>
         </div>
       </div>

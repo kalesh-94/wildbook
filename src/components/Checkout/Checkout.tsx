@@ -18,6 +18,7 @@ export default function Checkout() {
     pincode: ''
   });
   const [loading, setLoading] = useState(false);
+  const [phoneError, setPhoneError] = useState('');
 
   useEffect(() => {
     if (items.length === 0) {
@@ -25,8 +26,19 @@ export default function Checkout() {
     }
   }, [items, navigate]);
 
+  // Accepts a 10-digit Indian mobile (starting 6–9), optionally prefixed with +91 / 91.
+  const isValidPhone = (raw: string) => {
+    const digits = raw.replace(/\D/g, '');
+    const local = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+    return /^[6-9]\d{9}$/.test(local);
+  };
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setShipping({ ...shipping, [e.target.name]: e.target.value });
+    const { name, value } = e.target;
+    setShipping({ ...shipping, [name]: value });
+    if (name === 'phone') {
+      setPhoneError(value && !isValidPhone(value) ? 'Enter a valid 10-digit mobile number.' : '');
+    }
   };
 
   const loadRazorpayScript = () => {
@@ -41,6 +53,12 @@ export default function Checkout() {
 
   const handlePayment = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!isValidPhone(shipping.phone)) {
+      setPhoneError('Enter a valid 10-digit mobile number.');
+      return;
+    }
+
     setLoading(true);
 
     const res = await loadRazorpayScript();
@@ -147,7 +165,16 @@ export default function Checkout() {
               </div>
               <div className="form-group">
                 <label>Phone</label>
-                <input type="tel" name="phone" value={shipping.phone} onChange={handleInputChange} required />
+                <input
+                  type="tel" name="phone" value={shipping.phone} onChange={handleInputChange}
+                  required inputMode="numeric" maxLength={15}
+                  aria-invalid={!!phoneError}
+                />
+                {phoneError && (
+                  <span style={{ color: '#ef5350', fontSize: '0.78rem', marginTop: '0.3rem' }}>
+                    {phoneError}
+                  </span>
+                )}
               </div>
             </div>
             <div className="form-group">
