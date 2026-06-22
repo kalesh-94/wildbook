@@ -107,7 +107,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </a>
 
             <a
-              href="hhttps://x.com/Tentno9"
+              href="https://x.com/Tentno9"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="X"

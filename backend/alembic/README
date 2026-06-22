@@ -1,0 +1,9 @@
+Alembic migrations for the Echoes of the Wild backend.
+
+Generate a migration after model changes:
+    alembic revision --autogenerate -m "describe change"
+
+Apply migrations:
+    alembic upgrade head
+
+The DB URL is read from app settings (DATABASE_URL env var), not from alembic.ini.

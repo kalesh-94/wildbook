@@ -1,0 +1,40 @@
+# Local development stack: Postgres + backend API.
+# Usage:
+#   cp .env.example .env   # then edit secrets
+#   docker compose up --build
+# The API will run migrations on start and be available at http://localhost:8000
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: wildbook
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Override the host to reach the db service inside the compose network.
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@db:5432/wildbook
+      ENVIRONMENT: development
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./static/uploads:/app/static/uploads
+
+volumes:
+  pgdata:

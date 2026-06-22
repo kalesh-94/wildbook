@@ -46,13 +46,7 @@ const galleryImages = [
     category: 'Landscapes',
     size: 'tall',
   },
-  {
-    src: 'https://images.unsplash.com/photo-1474511320723-9a56873571b7?w=800&q=80',
-    title: 'Stripes of Grace',
-    location: 'Kaziranga, Assam',
-    category: 'Mammals',
-    size: 'medium',
-  },
+
   {
     src: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?w=800&q=80',
     title: 'Silent Observer',
@@ -61,7 +55,7 @@ const galleryImages = [
     size: 'large',
   },
   {
-    src: 'https://images.unsplash.com/photo-1535338454528-1b5c8e9b19c1?w=800&q=80',
+    src: 'https://www.sundarbantourism.in/blog/wp-content/uploads/2025/10/sundarbantrip.jpg',
     title: 'Dawn Patrol',
     location: 'Sundarbans, West Bengal',
     category: 'Conservation',

@@ -164,6 +164,13 @@
   border-color: var(--color-gold);
 }
 
+/* ---- Toolbar (export button row) ---- */
+.admin-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
 /* ---- Panels / forms ---- */
 .admin-panel {
   background: var(--color-bg-secondary);

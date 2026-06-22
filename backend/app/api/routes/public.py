@@ -1,0 +1,131 @@
+"""Public (unauthenticated) routes: content, contact form, order tracking.
+
+These power the public website. The content endpoints return the data the
+frontend currently hardcodes, so its components can be wired to the API later
+without backend changes. The contact endpoint backs the Contact form (which is
+currently a no-op alert).
+"""
+from datetime import datetime
+from typing import List, Optional
+
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from app.core.database import get_db
+from app.core.rate_limit import limiter
+from app.models.book import Book
+from app.models.content import FAQ, GalleryImage, Testimonial, Video
+from app.schemas.book import BookOut
+from app.schemas.common import Message
+from app.schemas.contact import ContactCreate
+from app.schemas.content import FAQOut, GalleryOut, TestimonialOut, VideoOut
+from app.models.base import OrderStatus
+from app.models.contact import ContactMessage
+from app.services import order_service
+
+router = APIRouter(prefix="/api", tags=["public"])
+
+
+# ---------------- Book ----------------
+@router.get("/book", response_model=BookOut)
+def get_book(db: Session = Depends(get_db)):
+    book = order_service.get_active_book(db)
+    if book is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
+    return book
+
+
+# ---------------- Content ----------------
+@router.get("/gallery", response_model=List[GalleryOut])
+def list_gallery(category: Optional[str] = None, db: Session = Depends(get_db)):
+    q = db.query(GalleryImage).filter(GalleryImage.is_active.is_(True))
+    if category and category.lower() != "all":
+        q = q.filter(GalleryImage.category == category)
+    return q.order_by(GalleryImage.sort_order, GalleryImage.id).all()
+
+
+@router.get("/videos", response_model=List[VideoOut])
+def list_videos(db: Session = Depends(get_db)):
+    return (
+        db.query(Video).filter(Video.is_active.is_(True))
+        .order_by(Video.sort_order, Video.id).all()
+    )
+
+
+@router.get("/testimonials", response_model=List[TestimonialOut])
+def list_testimonials(db: Session = Depends(get_db)):
+    return (
+        db.query(Testimonial).filter(Testimonial.is_active.is_(True))
+        .order_by(Testimonial.sort_order, Testimonial.id).all()
+    )
+
+
+@router.get("/faq", response_model=List[FAQOut])
+def list_faq(db: Session = Depends(get_db)):
+    return (
+        db.query(FAQ).filter(FAQ.is_active.is_(True))
+        .order_by(FAQ.sort_order, FAQ.id).all()
+    )
+
+
+# ---------------- Contact ----------------
+@router.post("/contact", response_model=Message, status_code=status.HTTP_201_CREATED)
+@limiter.limit("5/minute")
+def submit_contact(
+    request: Request,
+    payload: ContactCreate,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
+    msg = ContactMessage(
+        name=payload.name,
+        email=str(payload.email),
+        phone=payload.phone,
+        subject=payload.subject,
+        message=payload.message,
+    )
+    db.add(msg)
+    db.commit()
+    return Message(message="Thank you for your message! We'll be in touch soon.")
+
+
+# ---------------- Order tracking ----------------
+class OrderStatusEvent(BaseModel):
+    status: str
+    note: Optional[str] = None
+    created_at: datetime
+
+
+class OrderTrackingOut(BaseModel):
+    order_number: str
+    status: str
+    total_amount: int
+    created_at: datetime
+    history: List[OrderStatusEvent]
+
+
+@router.get("/orders/track", response_model=OrderTrackingOut)
+@limiter.limit("30/minute")
+def track_order(request: Request, order_number: str, email: str, db: Session = Depends(get_db)):
+    """Guest-safe order tracking: requires both order number AND the email used."""
+    from app.models.order import Order
+
+    order = (
+        db.query(Order)
+        .filter(Order.order_number == order_number, Order.customer_email == email)
+        .first()
+    )
+    if order is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
+
+    return OrderTrackingOut(
+        order_number=order.order_number,
+        status=order.status.value,
+        total_amount=order.total_amount,
+        created_at=order.created_at,
+        history=[
+            OrderStatusEvent(status=h.status.value, note=h.note, created_at=h.created_at)
+            for h in order.status_history
+        ],
+    )
