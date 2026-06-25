@@ -63,11 +63,19 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_password: str = ""
-    smtp_from: str = "Echoes of the Wild <no-reply@echoesofthewild.com>"
+    smtp_from: str = "When You Die Your Stories Die With You <no-reply@tentno09@gmail.com>"
     smtp_tls: bool = True
+    # Where contact-form notifications are sent. Falls back to first_admin_email if blank.
+    contact_notify_email: str = ""
 
     # ---- Rate limiting ----
     rate_limit_default: str = "200/minute"
+
+    # ---- Customer auth ----
+    # Base URL of the frontend, used to build password-reset links.
+    frontend_url: str = "http://localhost:5173"
+    # Google OAuth web client id (verifies Google ID tokens). Blank = Google login disabled.
+    google_client_id: str = ""
 
     @property
     def is_production(self) -> bool:

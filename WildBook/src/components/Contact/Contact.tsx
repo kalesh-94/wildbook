@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
+import { API_URL } from '../../config';
 import './Contact.css';
 
 export default function Contact() {
@@ -11,15 +12,42 @@ export default function Contact() {
     subject: 'General Inquiry',
     message: ''
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Normally handle form submission here
-    alert('Thank you for your message! This is a preview frontend.');
+    setSubmitting(true);
+    setStatus(null);
+    try {
+      const res = await fetch(`${API_URL}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || null,
+          subject: formData.subject,
+          message: formData.message,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setStatus({ type: 'success', text: data.message || "Thank you! Your message has been sent." });
+        setFormData({ name: '', email: '', phone: '', subject: 'General Inquiry', message: '' });
+      } else {
+        const detail = typeof data.detail === 'string' ? data.detail : 'Something went wrong. Please try again.';
+        setStatus({ type: 'error', text: detail });
+      }
+    } catch {
+      setStatus({ type: 'error', text: 'Could not reach the server. Please try again later.' });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -41,16 +69,18 @@ export default function Contact() {
             <div className="contact__details">
               <div className="contact__detail-item">
                 <span className="contact__detail-label">Email</span>
-                <a href="mailto:hello@echoesofthewild.com" className="contact__detail-value">hello@echoesofthewild.com</a>
+                <a href="mailto:tentno09@gmail.com" className="contact__detail-value">tentno09@gmail.com</a>
               </div>
               <div className="contact__detail-item">
                 <span className="contact__detail-label">Phone</span>
-                <a href="tel:+919876543210" className="contact__detail-value">+91 98765 43210</a>
+                <a href="tel:+919870007123" className="contact__detail-value">+91 98700 7123</a>
               </div>
               <div className="contact__detail-item">
                 <span className="contact__detail-label">Studio</span>
-                <p className="contact__detail-value">Pench National Park<br />Madhya Pradesh, India</p>
+                <p className="contact__detail-value">304, Saurabh Building<br />Above Union Bank, near Popular Car Bazar, Andheri - Kurla Road, Andheri (E). <br /> Mumbai - 400093. India</p>
+              
               </div>
+              
             </div>
           </div>
 
@@ -85,9 +115,21 @@ export default function Contact() {
                 <label htmlFor="message">Message</label>
                 <textarea id="message" name="message" rows={5} value={formData.message} onChange={handleChange} required />
               </div>
-              <button type="submit" className="btn btn-primary contact__submit">
-                Send Message <span className="arrow">→</span>
+              <button type="submit" className="btn btn-primary contact__submit" disabled={submitting}>
+                {submitting ? 'Sending…' : <>Send Message <span className="arrow">→</span></>}
               </button>
+              {status && (
+                <p
+                  role="status"
+                  style={{
+                    marginTop: '1rem',
+                    fontSize: '0.9rem',
+                    color: status.type === 'success' ? '#4caf50' : '#ef5350',
+                  }}
+                >
+                  {status.text}
+                </p>
+              )}
             </form>
           </div>
 

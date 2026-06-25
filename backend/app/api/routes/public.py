@@ -12,6 +12,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request,
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.rate_limit import limiter
 from app.models.book import Book
@@ -22,7 +23,7 @@ from app.schemas.contact import ContactCreate
 from app.schemas.content import FAQOut, GalleryOut, TestimonialOut, VideoOut
 from app.models.base import OrderStatus
 from app.models.contact import ContactMessage
-from app.services import order_service
+from app.services import email_service, order_service
 
 router = APIRouter(prefix="/api", tags=["public"])
 
@@ -87,6 +88,25 @@ def submit_contact(
     )
     db.add(msg)
     db.commit()
+
+    # Notify the site owner (and acknowledge the sender) in the background.
+    # email_service silently no-ops to the console if SMTP isn't configured,
+    # so this never blocks or breaks the request.
+    recipient = settings.contact_notify_email or settings.first_admin_email
+    if recipient:
+        background_tasks.add_task(
+            email_service.send_contact_notification,
+            recipient,
+            name=payload.name,
+            email=str(payload.email),
+            phone=payload.phone,
+            subject=payload.subject,
+            message=payload.message,
+        )
+    background_tasks.add_task(
+        email_service.send_contact_acknowledgement, str(payload.email), payload.name
+    )
+
     return Message(message="Thank you for your message! We'll be in touch soon.")
 
 

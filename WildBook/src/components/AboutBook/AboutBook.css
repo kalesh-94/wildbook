@@ -25,8 +25,8 @@
 .about-book__image {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
+  display: block;
+  object-fit: contain;
   transition: transform 0.8s ease;
 }
 

@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 import { API_URL } from '../../config';
 import './Checkout.css';
 
 export default function Checkout() {
   const { items, totalPrice, clearCart } = useCart();
+  const { isAuthenticated, user, openAuth, loading: authLoading } = useAuth();
   const navigate = useNavigate();
-  
+
   const [shipping, setShipping] = useState({
     name: '',
     email: '',
@@ -25,6 +27,25 @@ export default function Checkout() {
       navigate('/');
     }
   }, [items, navigate]);
+
+  // Require login to checkout — open the auth modal if not logged in.
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) {
+      openAuth();
+    }
+  }, [authLoading, isAuthenticated, openAuth]);
+
+  // Prefill shipping from the logged-in profile (without overwriting edits).
+  useEffect(() => {
+    if (user) {
+      setShipping(prev => ({
+        ...prev,
+        name: prev.name || user.full_name || '',
+        email: prev.email || user.email || '',
+        phone: prev.phone || user.phone || '',
+      }));
+    }
+  }, [user]);
 
   // Accepts a 10-digit Indian mobile (starting 6–9), optionally prefixed with +91 / 91.
   const isValidPhone = (raw: string) => {
@@ -69,10 +90,15 @@ export default function Checkout() {
     }
 
     try {
-      // 1. Ask Backend to create Razorpay Order
+      // 1. Ask Backend to create Razorpay Order.
+      // Send the user token so the order links to the logged-in account.
+      const token = localStorage.getItem('user_token');
       const orderResponse = await fetch(`${API_URL}/api/checkout/create-order`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: JSON.stringify({
           items,
           shipping,
@@ -90,7 +116,7 @@ export default function Checkout() {
         key: orderData.key_id, // public key id provided by the backend create-order response
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "Echoes of the Wild",
+        name: "When You Die, Your Stories Die With You",
         description: "Wildlife Photography Book",
         order_id: orderData.order_id,
         handler: async function (response: any) {
@@ -144,6 +170,20 @@ export default function Checkout() {
   };
 
   if (items.length === 0) return null;
+
+  // Auth gate: don't show the checkout form until the user is logged in.
+  if (!isAuthenticated) {
+    return (
+      <div className="checkout-page container section fade-in visible">
+        <div className="checkout-auth-gate">
+          <h2>Please log in to continue</h2>
+          <p>You need an account to complete your purchase. It only takes a moment.</p>
+          <button className="btn btn-primary" onClick={() => openAuth()}>Login / Sign Up</button>
+          <button className="btn-ghost" onClick={() => navigate('/')}>‹ Back to Home</button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="checkout-page container section fade-in visible">

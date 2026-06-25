@@ -1,0 +1,103 @@
+.myorders-page {
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  padding: 6rem 0 4rem;
+}
+
+.myorders-inner { max-width: 800px; }
+
+.myorders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2.5rem;
+  gap: 1rem;
+}
+
+.myorders-title {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  margin-top: 0.5rem;
+}
+
+.myorders-sub {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.myorders-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.myorders-error { color: #ef5350; }
+
+.myorders-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.myorders-card {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.myorders-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.myorders-order-no {
+  font-family: monospace;
+  color: var(--color-gold);
+  font-size: 0.9rem;
+  margin-right: 0.75rem;
+}
+.myorders-date { color: var(--color-text-muted); font-size: 0.8rem; }
+
+.myorders-badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-secondary);
+}
+.myorders-badge.status-pending { background: rgba(255, 152, 0, 0.12); color: #ff9800; }
+.myorders-badge.status-confirmed { background: rgba(33, 150, 243, 0.12); color: #2196f3; }
+.myorders-badge.status-packed { background: rgba(156, 39, 176, 0.12); color: #ba68c8; }
+.myorders-badge.status-shipped { background: rgba(33, 150, 243, 0.12); color: #2196f3; }
+.myorders-badge.status-delivered { background: rgba(76, 175, 80, 0.12); color: #4caf50; }
+.myorders-badge.status-cancelled { background: rgba(239, 83, 80, 0.12); color: #ef5350; }
+
+.myorders-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.myorders-item {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.myorders-total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--color-text-heading);
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-light);
+}

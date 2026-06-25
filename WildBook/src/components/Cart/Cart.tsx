@@ -1,16 +1,29 @@
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 import './Cart.css';
 
 export default function Cart() {
   const { items, isCartOpen, setIsCartOpen, removeItem, updateQuantity, totalPrice } = useCart();
+  const { isAuthenticated, openAuth } = useAuth();
   const navigate = useNavigate();
 
   if (!isCartOpen) return null;
 
-  const handleCheckout = () => {
+  const goToCheckout = () => {
     setIsCartOpen(false);
     navigate('/checkout');
+  };
+
+  // Require login before checkout; if not logged in, open the auth modal and
+  // continue to checkout automatically after a successful login/signup.
+  const handleCheckout = () => {
+    if (isAuthenticated) {
+      goToCheckout();
+    } else {
+      setIsCartOpen(false);
+      openAuth(goToCheckout);
+    }
   };
 
   return (

@@ -4,12 +4,17 @@ __pycache__/
 *.pyc
 *.pyo
 
+# Local backup files (never commit)
+*.bak
+
 # Secrets
 .env
 
 # Local uploads (keep the folder, ignore contents)
 static/uploads/*
 !static/uploads/.gitkeep
+USER_AUTH_CHECKOUT_TASK.md
+USER_AUTH_DESIGN.md
 
 # OS / editor
 .DS_Store

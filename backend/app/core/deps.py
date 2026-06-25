@@ -11,6 +11,8 @@ from app.models.user import User
 
 # tokenUrl must match the admin login route so Swagger's "Authorize" works.
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/admin/login")
+# Optional bearer — does NOT 401 when absent (used for guest-or-logged-in endpoints).
+optional_oauth2_scheme = OAuth2PasswordBearer(tokenUrl="api/auth/login", auto_error=False)
 
 _CREDENTIALS_EXC = HTTPException(
     status_code=status.HTTP_401_UNAUTHORIZED,
@@ -59,6 +61,36 @@ def require_role(*allowed_roles: str) -> Callable[..., User]:
 # Convenience dependency for admin-only endpoints.
 def get_current_admin(current_user: User = Depends(require_role("admin"))) -> User:
     return current_user
+
+
+# Any authenticated, active user (used by customer account endpoints).
+def get_current_customer(current_user: User = Depends(get_current_user)) -> User:
+    return current_user
+
+
+def get_optional_customer(
+    token: str | None = Depends(optional_oauth2_scheme),
+    db: Session = Depends(get_db),
+) -> User | None:
+    """Return the logged-in user if a valid token is present, else None.
+
+    Never raises — used by endpoints that work for both guests and logged-in
+    users (e.g. checkout), so a missing/invalid token simply means "guest".
+    """
+    if not token:
+        return None
+    payload = decode_token_safe(token)
+    if not payload or payload.get("type") != ACCESS_TOKEN_TYPE:
+        return None
+    subject = payload.get("sub")
+    try:
+        user_id = int(subject)
+    except (TypeError, ValueError):
+        return None
+    user = db.get(User, user_id)
+    if user is None or not user.is_active:
+        return None
+    return user
 
 
 def client_ip(request: Request) -> str:

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -11,6 +13,9 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { totalItems, setIsCartOpen } = useCart();
+  const { isAuthenticated, user, openAuth, logout } = useAuth();
+  const navigate = useNavigate();
+  const firstName = (user?.full_name || user?.email || '').split(' ')[0];
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -64,8 +69,25 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
           ))}
         </ul>
 
-        {/* Cart & Mobile Toggle */}
+        {/* Auth, Cart & Mobile Toggle */}
         <div className="navbar__actions">
+          {isAuthenticated ? (
+            <div className="navbar__account">
+              <button
+                className="navbar__account-name"
+                title="View my orders"
+                onClick={() => navigate('/account')}
+              >
+                Hi, {firstName}
+              </button>
+              <button className="navbar__auth-btn" onClick={logout}>Logout</button>
+            </div>
+          ) : (
+            <button className="navbar__auth-btn" onClick={() => openAuth()} id="login-button">
+              Login
+            </button>
+          )}
+
           <button
             className="navbar__cart-btn"
             onClick={() => setIsCartOpen(true)}

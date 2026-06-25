@@ -65,7 +65,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         <div className="footer__bottom">
           <p className="footer__copyright">
-            &copy; {new Date().getFullYear()} Echoes of the Wild. All rights
+            &copy; {new Date().getFullYear()} When You Die, Your Stories Die With You. All rights
             reserved.
           </p>
           <div className="footer__social">

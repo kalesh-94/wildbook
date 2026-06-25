@@ -55,8 +55,8 @@ def seed() -> None:
         # ---- Book (single product) ----
         if db.query(Book).count() == 0:
             db.add(Book(
-                title="Echoes of the Wild — First Edition (Signed)",
-                subtitle="A journey through light & wilderness",
+                title="When You Die Your Stories Die With You - First Edition (Signed)",
+                subtitle="Premium Coffee Table Book",
                 description=(
                     "312 pages · 220 photographs · Acid-free archival paper · Cloth-bound "
                     "hardcover with gold foil stamping · Includes a handwritten note from the author."

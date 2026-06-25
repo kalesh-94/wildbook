@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+
+# Local backup files (never commit)
+*.bak
 .env.example
 .env.example
 
@@ -24,3 +27,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+USER_AUTH_CHECKOUT_TASK.md
+USER_AUTH_DESIGN.md

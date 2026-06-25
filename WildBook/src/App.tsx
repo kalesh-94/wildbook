@@ -3,6 +3,10 @@ import { Routes, Route } from 'react-router-dom';
 import './App.css';
 
 import { CartProvider } from './context/CartContext';
+import { AuthProvider } from './context/AuthContext';
+import AuthModal from './components/Auth/AuthModal';
+import ResetPassword from './components/Auth/ResetPassword';
+import MyOrders from './components/Account/MyOrders';
 import Loader from './components/Loader/Loader';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
@@ -64,14 +68,20 @@ function MainLayout() {
 
 function App() {
   return (
-    <CartProvider>
-      <Routes>
-        <Route path="/" element={<MainLayout />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/admin" element={<AdminLogin />} />
-        <Route path="/admin/dashboard" element={<AdminDashboard />} />
-      </Routes>
-    </CartProvider>
+    <AuthProvider>
+      <CartProvider>
+        <Routes>
+          <Route path="/" element={<MainLayout />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
+          <Route path="/account" element={<MyOrders />} />
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        </Routes>
+        {/* Global auth modal — opened from Navbar / checkout gate */}
+        <AuthModal />
+      </CartProvider>
+    </AuthProvider>
   );
 }
 

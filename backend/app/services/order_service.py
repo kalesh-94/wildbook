@@ -51,8 +51,12 @@ def create_pending_order(
     book: Book,
     quantity: int,
     shipping: ShippingIn,
+    user_id: Optional[int] = None,
 ) -> Order:
-    """Create a PENDING order with server-computed amounts. Caller commits."""
+    """Create a PENDING order with server-computed amounts. Caller commits.
+
+    `user_id` links the order to a logged-in customer; None = guest checkout.
+    """
     quantity = max(1, quantity)
     subtotal = book.price * quantity
     shipping_fee = SHIPPING_FEE
@@ -60,6 +64,7 @@ def create_pending_order(
 
     order = Order(
         order_number=generate_order_number(),
+        user_id=user_id,
         customer_name=shipping.name,
         customer_email=str(shipping.email),
         customer_phone=shipping.phone,

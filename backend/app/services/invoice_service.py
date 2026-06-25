@@ -33,7 +33,7 @@ def generate_invoice_pdf(order: Order) -> bytes:
     normal = styles["Normal"]
 
     elements = [
-        Paragraph("Echoes of the Wild", title),
+        Paragraph("When You Die, Your Stories Die With You", title),
         Paragraph("Tax Invoice", styles["Heading2"]),
         Spacer(1, 8),
         Paragraph(f"<b>Invoice / Order No:</b> {order.order_number}", normal),

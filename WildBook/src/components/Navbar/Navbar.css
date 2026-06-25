@@ -87,6 +87,43 @@
   gap: 1rem;
 }
 
+.navbar__auth-btn {
+  background: none;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  padding: 0.45rem 1rem;
+  border-radius: 100px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+.navbar__auth-btn:hover {
+  color: var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.navbar__account {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.navbar__account-name {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+.navbar__account-name:hover { color: var(--color-gold); }
+
+@media (max-width: 600px) {
+  .navbar__account-name { display: none; }
+}
+
 .navbar__cart-btn {
   position: relative;
   color: var(--color-text-secondary);

@@ -12,8 +12,8 @@ export default function AboutBook() {
         <div className="about-book__image-wrapper">
           <div className="about-book__image-container">
             <img
-              src="/images/book-deer.png"
-              alt="Echoes of the Wild book cover - Deer in forest"
+              src="/book_cover.jpeg"
+              alt="When You Die, Your Stories Die With You — book cover"
               className="about-book__image"
             />
             <div className="about-book__badge">
@@ -27,37 +27,48 @@ export default function AboutBook() {
         <div className="about-book__content">
           <span className="section-label">About the Book</span>
           <h2 className="section-title">
-            A field journal made <em>of light.</em>
+            When you die, your stories <em>die with you.</em>
           </h2>
           <p className="about-book__tagline">
-            A photographer's pilgrimage through India's untamed corners.
+            What begins as a simple desire — to see a big cat in the wild — becomes a
+            fourteen-year obsession across India and Africa.
           </p>
           <p className="about-book__description">
-            Across twelve years and twenty-seven national parks, Echoes of
-            the Wild gathers 220 photographs and intimate field notes into a
-            single hardbound volume. From the tiger trails of Ranthambore to
-            the high-altitude silence of Ladakh, this is a love letter to the
-            creatures that share our subcontinent — and an urgent reminder
-            that they are leaving.
+            "When You Die, Your Stories Die With You!" is Sanjay Rohida's raw, personal
+            account of solo wildlife encounters — from Ranthambore in 2011 to the Maasai
+            Mara in 2025. Thirty chapters. Thirty unforgettable moments. A tiger three feet
+            away. A lion at your tent door at 3 AM. The Great Mara Crossing and its heartbreak.
+          </p>
+          <p className="about-book__description">
+            Not a guidebook. Not polished for spectacle. Just the wild, exactly as it
+            revealed itself.
+          </p>
+          <p
+            className="about-book__description"
+            style={{ borderLeft: '2px solid var(--color-gold)', paddingLeft: '1rem', fontStyle: 'italic' }}
+          >
+            This book exists because of one guide, Alfonso, who said at a departing airstrip:
+            "When you die, your stories die with you. Leave them behind for wildlife lovers
+            to enjoy."
           </p>
 
           {/* Book Details Grid */}
           <div className="about-book__details">
             <div className="about-book__detail">
-              <span className="about-book__detail-label">Pages</span>
-              <span className="about-book__detail-value">312</span>
+              <span className="about-book__detail-label">Chapters</span>
+              <span className="about-book__detail-value">30</span>
             </div>
             <div className="about-book__detail">
-              <span className="about-book__detail-label">Edition</span>
-              <span className="about-book__detail-value">First</span>
+              <span className="about-book__detail-label">Years</span>
+              <span className="about-book__detail-value">14</span>
             </div>
             <div className="about-book__detail">
-              <span className="about-book__detail-label">Photographs</span>
-              <span className="about-book__detail-value">220</span>
+              <span className="about-book__detail-label">Span</span>
+              <span className="about-book__detail-value">2011–2025</span>
             </div>
             <div className="about-book__detail">
               <span className="about-book__detail-label">Publisher</span>
-              <span className="about-book__detail-value">Lantana</span>
+              <span className="about-book__detail-value">Bhabad International Publication</span>
             </div>
           </div>
 

@@ -17,8 +17,9 @@ from sqlalchemy.orm import Session
 from app.core.audit import write_audit_log
 from app.core.config import settings
 from app.core.database import get_db
-from app.core.deps import client_ip
+from app.core.deps import client_ip, get_optional_customer
 from app.core.rate_limit import limiter
+from app.models.user import User
 from app.schemas.checkout import CreateOrderRequest, CreateOrderResponse, VerifyPaymentRequest
 from app.schemas.common import StatusMessage
 from app.services import order_service, razorpay_service
@@ -29,7 +30,12 @@ router = APIRouter(prefix="/api/checkout", tags=["checkout"])
 
 @router.post("/create-order", response_model=CreateOrderResponse)
 @limiter.limit("20/minute")
-def create_order(request: Request, payload: CreateOrderRequest, db: Session = Depends(get_db)):
+def create_order(
+    request: Request,
+    payload: CreateOrderRequest,
+    db: Session = Depends(get_db),
+    current_user: User | None = Depends(get_optional_customer),
+):
     book = order_service.get_active_book(db)
     if book is None:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="No product available for purchase")
@@ -39,8 +45,10 @@ def create_order(request: Request, payload: CreateOrderRequest, db: Session = De
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Insufficient stock")
 
     # Server-authoritative order + amount (client total_price is ignored).
+    # Links to the logged-in customer when present; otherwise guest checkout.
     order = order_service.create_pending_order(
-        db, book=book, quantity=quantity, shipping=payload.shipping
+        db, book=book, quantity=quantity, shipping=payload.shipping,
+        user_id=current_user.id if current_user else None,
     )
     amount_paise = order.total_amount * 100
 

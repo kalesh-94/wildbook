@@ -18,6 +18,8 @@ _BCRYPT_MAX_BYTES = 72
 
 ACCESS_TOKEN_TYPE = "access"
 REFRESH_TOKEN_TYPE = "refresh"
+PASSWORD_RESET_TYPE = "password_reset"
+PASSWORD_RESET_EXPIRE_MINUTES = 30
 
 
 def _to_bcrypt_bytes(password: str) -> bytes:
@@ -62,6 +64,14 @@ def create_refresh_token(subject: str) -> str:
         subject,
         REFRESH_TOKEN_TYPE,
         timedelta(days=settings.refresh_token_expire_days),
+    )
+
+
+def create_password_reset_token(subject: str) -> str:
+    return _create_token(
+        subject,
+        PASSWORD_RESET_TYPE,
+        timedelta(minutes=PASSWORD_RESET_EXPIRE_MINUTES),
     )
 
 

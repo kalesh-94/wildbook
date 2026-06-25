@@ -1,4 +1,4 @@
-# 🧪 API Testing Guide — Echoes of the Wild-> Build production ecommerce backend for book website
+# 🧪 API Testing Guide — -> Build production ecommerce backend for book website
 
 How to exercise every endpoint using the interactive Swagger docs at
 **http://127.0.0.1:8000/docs** (or ReDoc at `/redoc`).
