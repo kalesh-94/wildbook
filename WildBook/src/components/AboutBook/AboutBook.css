@@ -36,8 +36,8 @@
 
 .about-book__badge {
   position: absolute;
-  bottom: 1.5rem;
-  left: 1.5rem;
+  bottom: 1rem;
+  left: 1rem;
   background: rgba(10, 15, 13, 0.85);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -58,7 +58,7 @@
 
 .about-book__badge-text {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
+  font-size: 1rem;
   font-style: italic;
   color: var(--color-text-heading);
 }

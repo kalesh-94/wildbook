@@ -282,3 +282,20 @@ Shipment: id, order_id (FK unique), shiprocket_order_id, shipment_id, awb_code,
 2. **Package weight/dimensions:** fixed in config, or editable per-book in the admin Book tab? (Recommend editable.)
 3. **COD:** prepaid only (current), or also enable Cash-on-Delivery via Shiprocket?
 4. **DB host** for production: Supabase (paid) vs Neon (free) vs Render PG.
+---
+
+# 🚦 Pre-launch checklist (added 2026-06-25)
+
+## Google OAuth — make it final (REQUIRED before go-live)
+Currently the Google app is in **Testing mode** → only test users
+(`tentno09@gmail.com`, `mahajankalesh@gmail.com`) can sign in with Google.
+**One-time, no code change:**
+1. Google Cloud Console → **Audience → Publish app** → confirm. Basic scopes
+   (email, name, openid) need **no verification** → instantly works for all customers.
+2. Add the **production frontend domain** (Vercel URL) to the OAuth client's
+   **Authorized JavaScript origins** (keep `http://localhost:5173` for dev).
+
+## Env to set on the hosts at deploy
+- Backend: `GOOGLE_CLIENT_ID`, `FRONTEND_URL` (= live domain, for password-reset links),
+  plus existing `DATABASE_URL`, `JWT_SECRET_KEY`, Razorpay keys, SMTP, `CORS_ORIGINS`.
+- Frontend (Vercel): `VITE_API_URL` (= live backend URL), `VITE_GOOGLE_CLIENT_ID`.

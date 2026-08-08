@@ -12,7 +12,7 @@ export default function AboutBook() {
         <div className="about-book__image-wrapper">
           <div className="about-book__image-container">
             <img
-              src="/book_cover.jpeg"
+              src="/images\cover1.jpeg"
               alt="When You Die, Your Stories Die With You — book cover"
               className="about-book__image"
             />
