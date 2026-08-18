@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import './App.css';
+import { maybeStartWelcomeTour, startWelcomeTour } from './tour/welcomeTour';
 
 import { CartProvider } from './context/CartContext';
 import { AuthProvider } from './context/AuthContext';
@@ -26,6 +27,18 @@ import AdminDashboard from './components/Admin/AdminDashboard';
 function MainLayout() {
   const [loading, setLoading] = useState(true);
   const [activeSection, setActiveSection] = useState('home');
+
+  // Start the Welcome Tour on the first visit, once the loader is gone and the
+  // sections are on screen. `?tour=1` in the URL always replays it (handy for testing).
+  useEffect(() => {
+    if (loading) return;
+    const force = new URLSearchParams(window.location.search).get('tour') === '1';
+    const timer = setTimeout(() => {
+      if (force) startWelcomeTour();
+      else maybeStartWelcomeTour();
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const handleNavigate = (sectionId: string) => {
     setActiveSection(sectionId);

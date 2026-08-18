@@ -29,3 +29,6 @@ dist-ssr
 *.sw?
 USER_AUTH_CHECKOUT_TASK.md
 USER_AUTH_DESIGN.md
+# Large original source photos — only the optimized copies in images/gallery/ are committed
+/public/images/animals[1-7].*
+/public/images/author[1-8].*
