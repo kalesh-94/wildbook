@@ -40,30 +40,40 @@ export default function Testimonials() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [testimonials, setTestimonials] = useState(fallbackTestimonials);
 
+  // Refetch on tab focus so admin add/remove reviews show without a manual reload.
   useEffect(() => {
     let cancelled = false;
-    fetch(`${API_URL}/api/testimonials`)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data: any[]) => {
-        if (cancelled || !Array.isArray(data) || data.length === 0) return;
-        setTestimonials(
-          data.map((t) => ({
-            quote: t.quote,
-            name: t.name,
-            role: t.role || '',
-            // Fall back to a generated initials avatar when none is provided.
-            avatar:
-              t.avatar_url ||
-              `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1d2a24&color=c8a951&size=88`,
-            rating: t.rating || 5,
-          }))
-        );
-      })
-      .catch(() => {
-        /* keep fallback testimonials */
-      });
+    const loadTestimonials = () => {
+      fetch(`${API_URL}/api/testimonials`)
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data: any[]) => {
+          if (cancelled || !Array.isArray(data) || data.length === 0) return;
+          setTestimonials(
+            data.map((t) => ({
+              quote: t.quote,
+              name: t.name,
+              role: t.role || '',
+              // Fall back to a generated initials avatar when none is provided.
+              avatar:
+                t.avatar_url ||
+                `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1d2a24&color=c8a951&size=88`,
+              rating: t.rating || 5,
+            }))
+          );
+        })
+        .catch(() => {
+          /* keep fallback testimonials */
+        });
+    };
+    loadTestimonials();
+    const onFocus = () => loadTestimonials();
+    const onVisible = () => { if (document.visibilityState === 'visible') loadTestimonials(); };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisible);
     return () => {
       cancelled = true;
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisible);
     };
   }, []);
 

@@ -28,13 +28,25 @@ export default function Shop() {
   const [book, setBook] = useState<any | null>(null);
 
   // Live product data (price/discount/description) set by the admin in the backend.
+  // Also refetch when the tab regains focus, so admin edits show without a reload.
   useEffect(() => {
     let cancelled = false;
-    fetch(`${API_URL}/api/book`)
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((data) => { if (!cancelled) setBook(data); })
-      .catch(() => { /* keep fallback values */ });
-    return () => { cancelled = true; };
+    const loadBook = () => {
+      fetch(`${API_URL}/api/book`)
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((data) => { if (!cancelled) setBook(data); })
+        .catch(() => { /* keep fallback values */ });
+    };
+    loadBook();
+    const onFocus = () => loadBook();
+    const onVisible = () => { if (document.visibilityState === 'visible') loadBook(); };
+    window.addEventListener('focus', onFocus);
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      cancelled = true;
+      window.removeEventListener('focus', onFocus);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
   }, []);
 
   const price = book?.price ?? FALLBACK_PRICE;
