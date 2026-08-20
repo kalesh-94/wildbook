@@ -116,7 +116,7 @@ export default function Checkout() {
         key: orderData.key_id, // public key id provided by the backend create-order response
         amount: orderData.amount,
         currency: orderData.currency,
-        name: "When You Die, Your Stories Die With You",
+        name: "TentNo9",
         description: "Wildlife Photography Book",
         order_id: orderData.order_id,
         handler: async function (response: any) {

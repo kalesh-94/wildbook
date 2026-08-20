@@ -63,7 +63,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_password: str = ""
-    smtp_from: str = "When You Die Your Stories Die With You <no-reply@tentno09@gmail.com>"
+    smtp_from: str = "TentNo9 <no-reply@tentno09.com>"
     smtp_tls: bool = True
     # Where contact-form notifications are sent. Falls back to first_admin_email if blank.
     contact_notify_email: str = ""

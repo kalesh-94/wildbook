@@ -8,7 +8,7 @@ const TOUR_KEY = 'welcome_tour_seen';
 const steps: DriveStep[] = [
   {
     popover: {
-      title: 'Welcome to Wildlife',
+      title: 'Welcome to TentNo9',
       description:
         'Take a quick interactive tour to see how to buy the book, explore the gallery and reader reviews, and place a bulk order. It only takes about a minute.',
       popoverClass: 'tour-welcome',

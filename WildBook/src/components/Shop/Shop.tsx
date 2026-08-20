@@ -14,7 +14,7 @@ const productImages = [
 // Fallbacks used only if the backend is unreachable — keeps the section rendering.
 const FALLBACK_PRICE = 2499;
 const FALLBACK_ORIGINAL = 3499;
-const FALLBACK_TITLE = ' When You Die, Your Stories Die With You — First Edition (Signed)';
+const FALLBACK_TITLE = 'TentNo9 — First Edition (Signed)';
 const FALLBACK_DESCRIPTION =
   '312 pages · 220 photographs · Acid-free archival paper · Cloth-bound hardcover with gold foil stamping · Includes a handwritten note from the author.';
 
@@ -76,7 +76,7 @@ export default function Shop() {
             <div className="shop__main-image">
               <img
                 src={productImages[activeImage]}
-                alt=" When You Die, Your Stories Die With You Book Cover"
+                alt="TentNo9 Book Cover"
                 className="shop__main-img"
               />
             </div>
@@ -97,8 +97,7 @@ export default function Shop() {
           <div className="shop__info">
             <span className="section-label">Shop</span>
             <h2 className="shop__title">
-              When You <em>Die</em> Your Stories Die With You
-
+              TentNo9
             </h2>
             <p className="shop__edition">First Edition · Signed · Hardbound</p>
 

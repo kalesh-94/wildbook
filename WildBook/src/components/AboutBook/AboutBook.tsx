@@ -13,7 +13,7 @@ export default function AboutBook() {
           <div className="about-book__image-container">
             <img
               src="/images/cover1.jpeg"
-              alt="When You Die, Your Stories Die With You — book cover"
+              alt="TentNo9 — book cover"
               className="about-book__image"
             />
             <div className="about-book__badge">
@@ -27,14 +27,14 @@ export default function AboutBook() {
         <div className="about-book__content">
           <span className="section-label">About the Book</span>
           <h2 className="section-title">
-            When you die, your stories <em>die with you.</em>
+            TentNo9
           </h2>
           <p className="about-book__tagline">
             What begins as a simple desire — to see a big cat in the wild — becomes a
             fourteen-year obsession across India and Africa.
           </p>
           <p className="about-book__description">
-            "When You Die, Your Stories Die With You!" is Sanjay Rohida's raw, personal
+            "TentNo9" is Sanjay Rohida's raw, personal
             account of solo wildlife encounters — from Ranthambore in 2011 to the Maasai
             Mara in 2025. Thirty chapters. Thirty unforgettable moments. A tiger three feet
             away. A lion at your tent door at 3 AM. The Great Mara Crossing and its heartbreak.

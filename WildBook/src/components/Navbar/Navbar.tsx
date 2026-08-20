@@ -51,7 +51,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
           </div>
           <span className="navbar__logo-text">
           
-            {/* When you <em>Die</em> <br />Your Stories Die With You */}
+            TentNo9
           </span>
         </button>
 

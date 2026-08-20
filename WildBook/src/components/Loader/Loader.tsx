@@ -37,7 +37,7 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
           ))}
         </div>
         <div className="loader__text">
-          <span className="loader__title">When you <em>Die</em> <br />Your Stories Die With You</span>
+          <span className="loader__title">TentNo9</span>
           <div className="loader__bar">
             <div className="loader__bar-fill" style={{ width: `${progress}%` }} />
           </div>

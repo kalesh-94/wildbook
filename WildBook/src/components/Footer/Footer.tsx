@@ -12,8 +12,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div className="footer__top">
           <div className="footer__brand">
             <h3 className="footer__logo">
-              When You <em>Die</em> <br />
-              Your Stories Die With You
+              TentNo9
             </h3>
             <p className="footer__desc">
               Premium Coffee Table Book.
@@ -65,7 +64,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         <div className="footer__bottom">
           <p className="footer__copyright">
-            &copy; {new Date().getFullYear()} When You Die, Your Stories Die With You. All rights
+            &copy; {new Date().getFullYear()} TentNo9. All rights
             reserved.
           </p>
           <div className="footer__social">

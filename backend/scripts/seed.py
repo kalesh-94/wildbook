@@ -55,7 +55,7 @@ def seed() -> None:
         # ---- Book (single product) ----
         if db.query(Book).count() == 0:
             db.add(Book(
-                title="When You Die Your Stories Die With You - First Edition (Signed)",
+                title="TentNo9 - First Edition (Signed)",
                 subtitle="Premium Coffee Table Book",
                 description=(
                     "312 pages · 220 photographs · Acid-free archival paper · Cloth-bound "

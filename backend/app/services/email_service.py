@@ -18,11 +18,11 @@ logger = logging.getLogger("email")
 _WRAP = """\
 <div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;color:#2b2b2b">
   <div style="background:#1d2a24;padding:24px;text-align:center">
-    <span style="color:#c8a951;font-size:16px;letter-spacing:0.5px">When You Die, Your Stories Die With You</span>
+    <span style="color:#c8a951;font-size:16px;letter-spacing:0.5px">TentNo9</span>
   </div>
   <div style="padding:28px 24px;line-height:1.6">{body}</div>
   <div style="padding:18px;text-align:center;color:#888;font-size:12px">
-    © When You Die Your Stories Die With You · This is an automated message.
+    © TentNo9 · This is an automated message.
   </div>
 </div>"""
 
@@ -66,10 +66,10 @@ def _send(
 def send_welcome_email(to_email: str, name: str) -> None:
     body = (
         f"<h2 style='color:#1d2a24'>Welcome, {name}!</h2>"
-        "<p>Thank you for joining When You Die Your Stories Die With You. We're thrilled to have you "
+        "<p>Thank you for joining TentNo9. We're thrilled to have you "
         "in our community of nature and wildlife enthusiasts.</p>"
     )
-    _send(to_email, "Welcome to When You Die Your Stories Die With You", body, f"Welcome, {name}!")
+    _send(to_email, "Welcome to TentNo9", body, f"Welcome, {name}!")
 
 
 def send_order_confirmation_email(to_email: str, name: str, order_number: str, total: int) -> None:
@@ -167,6 +167,6 @@ def send_contact_acknowledgement(to_email: str, name: str) -> None:
         f"<h2 style='color:#1d2a24;margin-top:0'>Thank you, {s_name}!</h2>"
         "<p>We've received your message and will get back to you as soon as possible — "
         "usually within 1–2 business days.</p>"
-        "<p>Warm regards,<br/><strong>When You Die Your Stories Die With You</strong></p>"
+        "<p>Warm regards,<br/><strong>TentNo9</strong></p>"
     )
     _send(to_email, "We received your message", body, f"Hi {name}, we've received your message and will reply soon.")

@@ -38,10 +38,7 @@ export default function Hero({ onNavigate }: HeroProps) {
       <div className={`hero__content ${loaded ? 'hero__content--visible' : ''}`}>
         {/* <span className="hero__label">A Wildlife Photography Book</span> */}
         <h1 className="hero__title">
-
-          When You <em>Die</em>
-          <br />
-          Your Stories Die With You
+          TentNo9
         </h1>
         <p className="hero__subtitle">
           Premium Coffee Table Book.
