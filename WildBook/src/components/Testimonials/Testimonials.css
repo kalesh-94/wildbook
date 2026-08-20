@@ -85,3 +85,202 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* -------- Add your Voice button -------- */
+.testimonials__add-btn {
+  margin-top: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.testimonials__add-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* -------- Modal -------- */
+.testimonials__modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  animation: testimonials-overlay-in 0.25s ease;
+}
+
+.testimonials__modal {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
+  animation: testimonials-modal-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.testimonials__modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.1rem;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition-base);
+}
+
+.testimonials__modal-close:hover {
+  color: var(--color-text-heading);
+}
+
+.testimonials__modal-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-text-heading);
+  margin: 0.5rem 0 0.4rem;
+}
+
+.testimonials__modal-title em {
+  color: var(--color-gold);
+  font-style: italic;
+}
+
+.testimonials__modal-sub {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.75rem;
+}
+
+/* -------- Form -------- */
+.testimonials__form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.testimonials__optional {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.testimonials__rating-input {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.testimonials__rating-star {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--color-border);
+  transition: color var(--transition-base), transform 0.15s ease;
+  padding: 0;
+}
+
+.testimonials__rating-star.is-filled {
+  color: var(--color-gold);
+}
+
+.testimonials__rating-star:hover {
+  transform: scale(1.15);
+}
+
+.testimonials__hint {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.testimonials__form-error {
+  margin-top: 0.9rem;
+  color: #ef5350;
+  font-size: 0.9rem;
+}
+
+.testimonials__form-submit {
+  margin-top: 1.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+/* -------- Success toast -------- */
+.testimonials__toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-gold);
+  color: var(--color-text-heading);
+  padding: 0.9rem 1.4rem;
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  font-size: 0.92rem;
+  animation: testimonials-toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.testimonials__toast-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-gold);
+  color: #1a1a1a;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@keyframes testimonials-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes testimonials-modal-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes testimonials-toast-in {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 560px) {
+  .testimonials__form-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonials__modal {
+    padding: 1.75rem 1.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials__modal-overlay,
+  .testimonials__modal,
+  .testimonials__toast {
+    animation: none;
+  }
+}

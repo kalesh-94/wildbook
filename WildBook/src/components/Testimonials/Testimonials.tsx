@@ -1,10 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { API_URL } from '../../config';
 import './Testimonials.css';
 
+// Mirror of the backend link check — gives instant feedback before the request.
+// The server enforces the same rule, so this is purely a UX nicety.
+const LINK_RE =
+  /(https?:\/\/|www\.|<a\b|\]\(|\b[a-z0-9-]+\.(?:com|net|org|io|co|in|biz|info|xyz|ru|link|shop|store|site|online|app|me|tv|us|uk|dev|gg|to|cc)\b)/i;
+
+type Review = { quote: string; name: string; role: string; avatar: string; rating: number };
+
 // Shown if the API returns nothing or is unreachable — preserves the original design.
-const fallbackTestimonials = [
+const fallbackTestimonials: Review[] = [
   {
     quote: '"The deep forest greens, the dust, the silence — somehow it all leaps off the page. Cinematic."',
     name: 'Priya Nair',
@@ -38,44 +45,107 @@ const fallbackTestimonials = [
 export default function Testimonials() {
   const { ref, isVisible } = useScrollAnimation(0.1);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [testimonials, setTestimonials] = useState(fallbackTestimonials);
+  const [testimonials, setTestimonials] = useState<Review[]>(fallbackTestimonials);
+
+  // "Add your Voice" modal + form state
+  const [showForm, setShowForm] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [justSubmitted, setJustSubmitted] = useState(false);
+  const [form, setForm] = useState({ name: '', role: '', quote: '', rating: 5 });
+
+  const loadTestimonials = useCallback(() => {
+    fetch(`${API_URL}/api/testimonials`)
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data: any[]) => {
+        if (!Array.isArray(data) || data.length === 0) return;
+        setTestimonials(
+          data.map((t) => ({
+            quote: t.quote,
+            name: t.name,
+            role: t.role || '',
+            // Fall back to a generated initials avatar when none is provided.
+            avatar:
+              t.avatar_url ||
+              `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1d2a24&color=c8a951&size=88`,
+            rating: t.rating || 5,
+          }))
+        );
+      })
+      .catch(() => {
+        /* keep fallback testimonials */
+      });
+  }, []);
 
   // Refetch on tab focus so admin add/remove reviews show without a manual reload.
   useEffect(() => {
-    let cancelled = false;
-    const loadTestimonials = () => {
-      fetch(`${API_URL}/api/testimonials`)
-        .then((res) => (res.ok ? res.json() : Promise.reject()))
-        .then((data: any[]) => {
-          if (cancelled || !Array.isArray(data) || data.length === 0) return;
-          setTestimonials(
-            data.map((t) => ({
-              quote: t.quote,
-              name: t.name,
-              role: t.role || '',
-              // Fall back to a generated initials avatar when none is provided.
-              avatar:
-                t.avatar_url ||
-                `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1d2a24&color=c8a951&size=88`,
-              rating: t.rating || 5,
-            }))
-          );
-        })
-        .catch(() => {
-          /* keep fallback testimonials */
-        });
-    };
     loadTestimonials();
     const onFocus = () => loadTestimonials();
     const onVisible = () => { if (document.visibilityState === 'visible') loadTestimonials(); };
     window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onVisible);
     return () => {
-      cancelled = true;
       window.removeEventListener('focus', onFocus);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, []);
+  }, [loadTestimonials]);
+
+  // Close the modal on Escape for accessibility.
+  useEffect(() => {
+    if (!showForm) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowForm(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showForm]);
+
+  const openForm = () => {
+    setFormError(null);
+    setShowForm(true);
+  };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError(null);
+    const name = form.name.trim();
+    const role = form.role.trim();
+    const quote = form.quote.trim();
+
+    if (!name || quote.length < 4) {
+      setFormError('Please add your name and a short review (at least a few words).');
+      return;
+    }
+    if (LINK_RE.test(name) || LINK_RE.test(role) || LINK_RE.test(quote)) {
+      setFormError("Links or website addresses aren't allowed in reviews. Please use words only.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch(`${API_URL}/api/testimonials`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, role: role || null, quote, rating: form.rating }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setForm({ name: '', role: '', quote: '', rating: 5 });
+        setShowForm(false);
+        setJustSubmitted(true);
+        loadTestimonials();
+        setTimeout(() => setJustSubmitted(false), 4500);
+      } else {
+        const detail =
+          typeof data.detail === 'string'
+            ? data.detail
+            : 'Could not submit your review. Please try again.';
+        setFormError(detail);
+      }
+    } catch {
+      setFormError('Could not reach the server. Please try again later.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <section className="testimonials section" id="voices-section">
@@ -85,6 +155,9 @@ export default function Testimonials() {
           <h2 className="section-title">
             What readers <em>are saying</em>
           </h2>
+          <button type="button" className="btn btn-primary testimonials__add-btn" onClick={openForm}>
+            <span className="testimonials__add-icon">＋</span> Add your Voice
+          </button>
         </div>
 
         {/* Testimonial Cards */}
@@ -119,6 +192,109 @@ export default function Testimonials() {
           ))}
         </div>
       </div>
+
+      {/* Success toast */}
+      {justSubmitted && (
+        <div className="testimonials__toast" role="status">
+          <span className="testimonials__toast-check">✓</span>
+          Thank you! Your review is now live.
+        </div>
+      )}
+
+      {/* Add-review modal */}
+      {showForm && (
+        <div className="testimonials__modal-overlay" onClick={() => setShowForm(false)}>
+          <div
+            className="testimonials__modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Add your review"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="testimonials__modal-close"
+              aria-label="Close"
+              onClick={() => setShowForm(false)}
+            >
+              ×
+            </button>
+            <span className="section-label">Reader Voices</span>
+            <h3 className="testimonials__modal-title">Share your <em>experience</em></h3>
+            <p className="testimonials__modal-sub">
+              Tell fellow readers what this book meant to you.
+            </p>
+
+            <form className="testimonials__form" onSubmit={handleSubmitReview}>
+              <div className="testimonials__form-grid">
+                <div className="form-group">
+                  <label htmlFor="review-name">Your Name</label>
+                  <input
+                    id="review-name"
+                    type="text"
+                    maxLength={120}
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="e.g. Aarti Menon"
+                    required
+                  />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="review-role">Title / Role <span className="testimonials__optional">(optional)</span></label>
+                  <input
+                    id="review-role"
+                    type="text"
+                    maxLength={120}
+                    value={form.role}
+                    onChange={(e) => setForm({ ...form, role: e.target.value })}
+                    placeholder="e.g. Wildlife Enthusiast"
+                  />
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label>Your Rating</label>
+                <div className="testimonials__rating-input" role="radiogroup" aria-label="Rating">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <button
+                      type="button"
+                      key={n}
+                      className={`testimonials__rating-star ${n <= form.rating ? 'is-filled' : ''}`}
+                      aria-label={`${n} star${n > 1 ? 's' : ''}`}
+                      aria-pressed={n === form.rating}
+                      onClick={() => setForm({ ...form, rating: n })}
+                    >
+                      ★
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="form-group">
+                <label htmlFor="review-quote">Your Review</label>
+                <textarea
+                  id="review-quote"
+                  rows={4}
+                  maxLength={1000}
+                  value={form.quote}
+                  onChange={(e) => setForm({ ...form, quote: e.target.value })}
+                  placeholder="What did you love about the book?"
+                  required
+                />
+                <span className="testimonials__hint">No website links, please — words only.</span>
+              </div>
+
+              {formError && (
+                <p className="testimonials__form-error" role="alert">{formError}</p>
+              )}
+
+              <button type="submit" className="btn btn-primary testimonials__form-submit" disabled={submitting}>
+                {submitting ? 'Submitting…' : <>Post my Review <span className="arrow">→</span></>}
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
