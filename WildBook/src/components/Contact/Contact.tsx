@@ -86,6 +86,21 @@ export default function Contact() {
 
           {/* Right - Contact Form */}
           <div className="contact__form-wrapper">
+            {status?.type === 'success' ? (
+              <div className="contact__success">
+                <div className="contact__success-icon">
+                  <svg viewBox="0 0 52 52" className="contact__success-svg">
+                    <circle className="contact__success-circle" cx="26" cy="26" r="24" fill="none" />
+                    <path className="contact__success-check" fill="none" d="M14 27l8 8 16-16" />
+                  </svg>
+                </div>
+                <h3 className="contact__success-title">Message Sent!</h3>
+                <p className="contact__success-text">{status.text}</p>
+                <button type="button" className="btn-ghost contact__success-again" onClick={() => setStatus(null)}>
+                  Send another message
+                </button>
+              </div>
+            ) : (
             <form className="contact__form" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label htmlFor="name">Name</label>
@@ -118,19 +133,16 @@ export default function Contact() {
               <button type="submit" className="btn btn-primary contact__submit" disabled={submitting}>
                 {submitting ? 'Sending…' : <>Send Message <span className="arrow">→</span></>}
               </button>
-              {status && (
+              {status?.type === 'error' && (
                 <p
                   role="status"
-                  style={{
-                    marginTop: '1rem',
-                    fontSize: '0.9rem',
-                    color: status.type === 'success' ? '#4caf50' : '#ef5350',
-                  }}
+                  style={{ marginTop: '1rem', fontSize: '0.9rem', color: '#ef5350' }}
                 >
                   {status.text}
                 </p>
               )}
             </form>
+            )}
           </div>
 
         </div>
