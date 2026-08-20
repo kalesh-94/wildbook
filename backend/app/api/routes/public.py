@@ -5,6 +5,7 @@ frontend currently hardcodes, so its components can be wired to the API later
 without backend changes. The contact endpoint backs the Contact form (which is
 currently a no-op alert).
 """
+import re
 from datetime import datetime
 from typing import List, Optional
 
@@ -20,7 +21,13 @@ from app.models.content import FAQ, GalleryImage, Testimonial, Video
 from app.schemas.book import BookOut
 from app.schemas.common import Message
 from app.schemas.contact import ContactCreate
-from app.schemas.content import FAQOut, GalleryOut, TestimonialOut, VideoOut
+from app.schemas.content import (
+    FAQOut,
+    GalleryOut,
+    TestimonialOut,
+    TestimonialSubmit,
+    VideoOut,
+)
 from app.models.base import OrderStatus
 from app.models.contact import ContactMessage
 from app.services import email_service, order_service
@@ -60,6 +67,49 @@ def list_testimonials(db: Session = Depends(get_db)):
         db.query(Testimonial).filter(Testimonial.is_active.is_(True))
         .order_by(Testimonial.sort_order, Testimonial.id).all()
     )
+
+
+# Detects links/URLs so visitors can't smuggle promotional or anonymous links
+# into a public review. Catches http(s)://, www., markdown/html anchors, and
+# bare domains ending in a common TLD.
+_LINK_RE = re.compile(
+    r"(https?://|www\.|<a\b|\]\(|\b[a-z0-9-]+\.(?:com|net|org|io|co|in|biz|info|"
+    r"xyz|ru|link|shop|store|site|online|app|me|tv|us|uk|dev|gg|to|cc)\b)",
+    re.IGNORECASE,
+)
+
+
+@router.post("/testimonials", response_model=TestimonialOut, status_code=status.HTTP_201_CREATED)
+@limiter.limit("5/minute")
+def submit_testimonial(
+    request: Request,
+    payload: TestimonialSubmit,
+    db: Session = Depends(get_db),
+):
+    """Visitor-submitted review. Auto-published (is_active=True) so it appears on
+    the site immediately; the admin can edit or remove it afterward. Rejects any
+    text containing a link to keep anonymous/promotional links off the site."""
+    for value in (payload.name, payload.role or "", payload.quote):
+        if _LINK_RE.search(value):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Links or website addresses aren't allowed in reviews. "
+                "Please share your thoughts in words only.",
+            )
+
+    obj = Testimonial(
+        name=payload.name.strip(),
+        role=(payload.role or "").strip() or None,
+        quote=payload.quote.strip(),
+        rating=payload.rating,
+        avatar_url=None,      # server-controlled; visitors can't set an avatar
+        sort_order=0,
+        is_active=True,
+    )
+    db.add(obj)
+    db.commit()
+    db.refresh(obj)
+    return obj
 
 
 @router.get("/faq", response_model=List[FAQOut])

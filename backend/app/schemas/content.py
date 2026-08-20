@@ -96,6 +96,19 @@ class TestimonialUpdate(BaseModel):
     is_active: Optional[bool] = None
 
 
+class TestimonialSubmit(BaseModel):
+    """Public review submission from a website visitor.
+
+    Deliberately narrow: visitors can only set name/role/quote/rating. Fields
+    like avatar_url, sort_order and is_active are server-controlled so a visitor
+    can't self-promote or hide a review. Link-spam is rejected in the route.
+    """
+    name: str = Field(min_length=1, max_length=120)
+    role: Optional[str] = Field(default=None, max_length=120)
+    quote: str = Field(min_length=4, max_length=1000)
+    rating: int = Field(default=5, ge=1, le=5)
+
+
 # ---------------- FAQ ----------------
 class FAQOut(BaseModel):
     id: int
