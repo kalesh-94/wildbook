@@ -24,8 +24,12 @@ import Checkout from './components/Checkout/Checkout';
 import AdminLogin from './components/Admin/AdminLogin';
 import AdminDashboard from './components/Admin/AdminDashboard';
 
+// Show the intro loader only once per session — not when navigating back to home
+// from checkout/cart (which re-mounts this layout). Resets on a full page reload.
+let loaderShownThisSession = false;
+
 function MainLayout() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !loaderShownThisSession);
   const [activeSection, setActiveSection] = useState('home');
 
   // Start the Welcome Tour on the first visit, once the loader is gone and the
@@ -57,7 +61,7 @@ function MainLayout() {
 
   return (
     <>
-      {loading && <Loader onComplete={() => setLoading(false)} />}
+      {loading && <Loader onComplete={() => { loaderShownThisSession = true; setLoading(false); }} />}
       <div className={`app-container ${loading ? 'overflow-hidden' : ''}`}>
         <Navbar onNavigate={handleNavigate} activeSection={activeSection} />
         
