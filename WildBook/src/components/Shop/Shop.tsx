@@ -16,7 +16,7 @@ const FALLBACK_PRICE = 2499;
 const FALLBACK_ORIGINAL = 3499;
 const FALLBACK_TITLE = 'TentNo9 — First Edition (Signed)';
 const FALLBACK_DESCRIPTION =
-  '312 pages · 220 photographs · Acid-free archival paper · Cloth-bound hardcover with gold foil stamping · Includes a handwritten note from the author.';
+  '296 pages · 290+ photographs · Acid-free archival paper · Cloth-bound hardcover with gold foil stamping · Includes a handwritten note from the author.';
 
 export default function Shop() {
   const { ref, isVisible } = useScrollAnimation(0.1);
@@ -28,25 +28,13 @@ export default function Shop() {
   const [book, setBook] = useState<any | null>(null);
 
   // Live product data (price/discount/description) set by the admin in the backend.
-  // Also refetch when the tab regains focus, so admin edits show without a reload.
   useEffect(() => {
     let cancelled = false;
-    const loadBook = () => {
-      fetch(`${API_URL}/api/book`)
-        .then((res) => (res.ok ? res.json() : Promise.reject()))
-        .then((data) => { if (!cancelled) setBook(data); })
-        .catch(() => { /* keep fallback values */ });
-    };
-    loadBook();
-    const onFocus = () => loadBook();
-    const onVisible = () => { if (document.visibilityState === 'visible') loadBook(); };
-    window.addEventListener('focus', onFocus);
-    document.addEventListener('visibilitychange', onVisible);
-    return () => {
-      cancelled = true;
-      window.removeEventListener('focus', onFocus);
-      document.removeEventListener('visibilitychange', onVisible);
-    };
+    fetch(`${API_URL}/api/book`)
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then((data) => { if (!cancelled) setBook(data); })
+      .catch(() => { /* keep fallback values */ });
+    return () => { cancelled = true; };
   }, []);
 
   const price = book?.price ?? FALLBACK_PRICE;

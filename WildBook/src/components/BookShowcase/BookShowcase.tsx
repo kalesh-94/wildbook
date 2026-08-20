@@ -23,7 +23,7 @@ export default function BookShowcase() {
     {
       icon: '✨',
       title: 'Premium Print Quality',
-      description: '312 pages of archival-quality prints on acid-free paper, wrapped in a cloth-bound hardcover with gold foil.',
+      description: '296 pages of archival-quality prints on acid-free paper, wrapped in a cloth-bound hardcover with gold foil.',
     },
   ];
 
