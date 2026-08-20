@@ -69,11 +69,11 @@ export default function Contact() {
             <div className="contact__details">
               <div className="contact__detail-item">
                 <span className="contact__detail-label">Email</span>
-                <a href="mailto:tentno09@gmail.com" className="contact__detail-value">tentno09@gmail.com</a>
+                <a href="mailto:tentno09@gmail.com" className="contact__detail-value" style={{ fontFamily: "'Courier New', ui-monospace, monospace", letterSpacing: '0.04em' }}>tentno09@gmail.com</a>
               </div>
               <div className="contact__detail-item">
                 <span className="contact__detail-label">Phone</span>
-                <a href="tel:+919870007123" className="contact__detail-value">+91 98700 7123</a>
+                <a href="tel:+918169086926" className="contact__detail-value">+91 816 908 6926</a>
               </div>
               <div className="contact__detail-item">
                 <span className="contact__detail-label">Studio</span>
