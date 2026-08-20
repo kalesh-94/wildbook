@@ -42,7 +42,7 @@ export default function Hero({ onNavigate }: HeroProps) {
         </h1>
         <p className="hero__subtitle">
           Premium Coffee Table Book.
-          Breathing wilderness of India.
+          Breathing wilderness of India &amp; Africa.
         </p>
         <div className="hero__actions">
           <button className="btn btn-primary" onClick={() => onNavigate('shop')}>

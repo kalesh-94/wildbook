@@ -16,7 +16,7 @@ export default function Footer({ onNavigate }: FooterProps) {
             </h3>
             <p className="footer__desc">
               Premium Coffee Table Book.
-              Breathing wilderness of India.
+              Breathing wilderness of India &amp; Africa.
             </p>
           </div>
 
