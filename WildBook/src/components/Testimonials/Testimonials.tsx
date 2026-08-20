@@ -103,6 +103,40 @@ export default function Testimonials() {
     setShowForm(true);
   };
 
+  // Once there are more than 4 voices, lay them out as a moving marquee strip
+  // so the section never looks crowded. At 4 or fewer, keep the static grid.
+  const isMarquee = testimonials.length > 4;
+
+  const renderCard = (testimonial: Review, index: number, marquee: boolean, dup = false) => (
+    <div
+      key={`${dup ? 'dup-' : ''}${index}`}
+      className={`testimonials__card ${
+        marquee
+          ? 'testimonials__card--marquee'
+          : index === activeIndex
+          ? 'testimonials__card--active'
+          : ''
+      }`}
+      onClick={marquee ? undefined : () => setActiveIndex(index)}
+      aria-hidden={dup || undefined}
+    >
+      <div className="testimonials__quote-icon">❝</div>
+      <blockquote className="testimonials__quote">{testimonial.quote}</blockquote>
+      <div className="testimonials__author">
+        <img src={testimonial.avatar} alt={testimonial.name} className="testimonials__avatar" />
+        <div className="testimonials__author-info">
+          <span className="testimonials__name">{testimonial.name}</span>
+          <span className="testimonials__role">{testimonial.role}</span>
+        </div>
+        <div className="stars">
+          {[...Array(testimonial.rating)].map((_, i) => (
+            <span key={i} className="star">★</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -160,37 +194,19 @@ export default function Testimonials() {
           </button>
         </div>
 
-        {/* Testimonial Cards */}
-        <div className="testimonials__grid">
-          {testimonials.map((testimonial, index) => (
-            <div
-              key={index}
-              className={`testimonials__card ${index === activeIndex ? 'testimonials__card--active' : ''}`}
-              onClick={() => setActiveIndex(index)}
-            >
-              <div className="testimonials__quote-icon">❝</div>
-              <blockquote className="testimonials__quote">
-                {testimonial.quote}
-              </blockquote>
-              <div className="testimonials__author">
-                <img
-                  src={testimonial.avatar}
-                  alt={testimonial.name}
-                  className="testimonials__avatar"
-                />
-                <div className="testimonials__author-info">
-                  <span className="testimonials__name">{testimonial.name}</span>
-                  <span className="testimonials__role">{testimonial.role}</span>
-                </div>
-                <div className="stars">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <span key={i} className="star">★</span>
-                  ))}
-                </div>
-              </div>
+        {/* Testimonial Cards — static grid up to 4, moving marquee beyond that */}
+        {isMarquee ? (
+          <div className="testimonials__marquee">
+            <div className="testimonials__track">
+              {testimonials.map((t, i) => renderCard(t, i, true, false))}
+              {testimonials.map((t, i) => renderCard(t, i, true, true))}
             </div>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <div className="testimonials__grid">
+            {testimonials.map((t, i) => renderCard(t, i, false, false))}
+          </div>
+        )}
       </div>
 
       {/* Success toast */}

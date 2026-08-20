@@ -86,6 +86,49 @@
   }
 }
 
+/* -------- Marquee (shown when there are more than 4 voices) -------- */
+.testimonials__marquee {
+  overflow: hidden;
+  position: relative;
+  /* Fade the strip in/out at both edges. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.testimonials__track {
+  display: flex;
+  width: max-content;
+  /* No flex gap — the per-card right margin below keeps the loop seamless. */
+  animation: testimonials-marquee 45s linear infinite;
+}
+
+.testimonials__marquee:hover .testimonials__track {
+  animation-play-state: paused;
+}
+
+.testimonials__card--marquee {
+  flex: 0 0 clamp(300px, 30vw, 380px);
+  margin-right: 1.5rem;
+  cursor: default;
+}
+
+@keyframes testimonials-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials__track {
+    animation: none;
+  }
+  .testimonials__marquee {
+    /* Fall back to a manually scrollable strip if motion is reduced. */
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* -------- Add your Voice button -------- */
 .testimonials__add-btn {
   margin-top: 1.75rem;
