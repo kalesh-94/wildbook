@@ -60,7 +60,7 @@ export default function Shop() {
 
   const checkDelivery = () => {
     if (pinCode.length === 6) {
-      setDeliveryInfo(`Delivery available! Estimated delivery in 5-7 business days. Free shipping on orders above ₹1,999.`);
+      setDeliveryInfo(`Delivery available! Estimated delivery in 5-7 business days.`);
     } else {
       setDeliveryInfo('Please enter a valid 6-digit PIN code.');
     }
