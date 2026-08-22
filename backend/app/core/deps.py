@@ -6,6 +6,7 @@ from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
+from app.core.rate_limit import real_client_ip
 from app.core.security import ACCESS_TOKEN_TYPE, decode_token_safe
 from app.models.user import User
 
@@ -94,8 +95,7 @@ def get_optional_customer(
 
 
 def client_ip(request: Request) -> str:
-    """Best-effort client IP, honouring a single proxy hop (X-Forwarded-For)."""
-    forwarded = request.headers.get("x-forwarded-for")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+    """Best-effort real client IP. Thin alias over ``real_client_ip`` (which only
+    trusts X-Forwarded-For from configured proxies) so existing imports
+    (``from app.core.deps import client_ip``) keep working unchanged."""
+    return real_client_ip(request)

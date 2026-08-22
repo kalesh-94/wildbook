@@ -71,6 +71,12 @@ class Settings(BaseSettings):
     # ---- Rate limiting ----
     rate_limit_default: str = "200/minute"
 
+    # ---- Reverse proxy ----
+    # Comma-separated IPs of trusted reverse proxies (e.g. nginx on the same
+    # host). X-Forwarded-For is honoured ONLY when the direct peer is one of
+    # these, so a directly-exposed app can't be tricked by a spoofed header.
+    trusted_proxy_ips: str = "127.0.0.1,::1"
+
     # ---- Customer auth ----
     # Base URL of the frontend, used to build password-reset links.
     frontend_url: str = "http://localhost:5173"
@@ -84,6 +90,10 @@ class Settings(BaseSettings):
     @property
     def cors_origins_list(self) -> List[str]:
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def trusted_proxy_ips_list(self) -> List[str]:
+        return [ip.strip() for ip in self.trusted_proxy_ips.split(",") if ip.strip()]
 
     @field_validator("jwt_secret_key")
     @classmethod
