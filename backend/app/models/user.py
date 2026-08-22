@@ -4,9 +4,10 @@ Only admin accounts are created for now (guest checkout for buyers), but the
 schema fully supports end-user accounts so the user-facing features can be
 added later without a migration to the core shape.
 """
+from datetime import datetime
 from typing import List, Optional
 
-from sqlalchemy import Boolean, ForeignKey, String
+from sqlalchemy import Boolean, DateTime, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
@@ -42,6 +43,13 @@ class User(Base, TimestampMixin):
     full_name: Mapped[Optional[str]] = mapped_column(String(255))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     is_verified: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Set whenever the password changes (incl. via reset). A password-reset token
+    # is only accepted if it was issued AFTER this time, making reset links
+    # single-use: performing a reset stamps this to now, invalidating that link
+    # (and any older outstanding ones). Null = never changed since account creation.
+    password_changed_at: Mapped[Optional[datetime]] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     role_id: Mapped[int] = mapped_column(ForeignKey("roles.id"), nullable=False, index=True)
     role: Mapped["Role"] = relationship(back_populates="users", lazy="joined")

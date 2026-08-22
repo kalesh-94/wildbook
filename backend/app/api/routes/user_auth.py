@@ -6,6 +6,7 @@ are untouched. Customer tokens carry role "user", so they can never reach
 admin-only endpoints (which require role "admin").
 """
 import logging
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
 from jose import JWTError
@@ -204,7 +205,16 @@ def reset_password(request: Request, payload: ResetPasswordRequest, db: Session 
     if user is None or not user.is_active:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid reset link")
 
+    # Single-use: reject a token issued at/before the last password change. A
+    # successful reset stamps password_changed_at below, so replaying this same
+    # link (or any older outstanding one) fails from then on.
+    issued_at = data.get("iat")
+    if user.password_changed_at is not None and issued_at is not None:
+        if int(issued_at) <= int(user.password_changed_at.timestamp()):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid or expired reset link")
+
     user.hashed_password = hash_password(payload.new_password)
+    user.password_changed_at = datetime.now(timezone.utc)
     db.commit()
     write_audit_log(db, action="user.password_reset", actor_user_id=user.id, actor_label=user.email)
     return {"message": "Password updated successfully. You can now log in."}
