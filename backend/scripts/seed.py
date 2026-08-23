@@ -58,14 +58,14 @@ def seed() -> None:
                 title="TentNo9 - First Edition (Signed)",
                 subtitle="Premium Coffee Table Book",
                 description=(
-                    "312 pages · 220 photographs · Acid-free archival paper · Cloth-bound "
+                    "296 pages · 290+ photographs · Acid-free archival paper · Cloth-bound "
                     "hardcover with gold foil stamping · Includes a handwritten note from the author."
                 ),
                 price=2499,
                 original_price=3499,
                 currency="INR",
                 stock=100,
-                pages=312,
+                pages=296,
                 edition="First Edition",
                 cover_image_url="/images/book-deer.png",
                 is_active=True,
