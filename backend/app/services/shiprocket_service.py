@@ -11,6 +11,7 @@ courier serviceability). Shipment-creation writes are added in a later step.
 import logging
 import threading
 import time
+from datetime import datetime, timezone
 from typing import Any, Optional
 
 import httpx
@@ -150,3 +151,100 @@ def check_serviceability(
     priced = [n for n in normalized if n["rate"] is not None]
     cheapest = min(priced, key=lambda n: n["rate"]) if priced else None
     return {"serviceable": bool(normalized), "couriers": normalized, "cheapest": cheapest}
+
+
+# ---------------- Write calls (create shipment -> AWB -> pickup) ----------------
+def _digits10(phone: str) -> str:
+    """Shiprocket wants a 10-digit phone; strip +91/spaces and keep the last 10."""
+    d = "".join(ch for ch in (phone or "") if ch.isdigit())
+    return d[-10:] if len(d) >= 10 else d
+
+
+def _build_order_payload(order: Any) -> dict:
+    """Build the /orders/create/adhoc payload from an Order row."""
+    items = [
+        {
+            "name": it.title,
+            "sku": f"book-{getattr(it, 'book_id', None) or 'x'}",
+            "units": it.quantity,
+            "selling_price": it.unit_price,
+        }
+        for it in order.items
+    ]
+    created = getattr(order, "created_at", None)
+    order_date = (created or datetime.now(timezone.utc)).strftime("%Y-%m-%d %H:%M")
+    return {
+        "order_id": order.order_number,
+        "order_date": order_date,
+        "pickup_location": settings.shiprocket_pickup_location,
+        "billing_customer_name": order.customer_name,
+        "billing_last_name": "",
+        "billing_address": order.address,
+        "billing_city": order.city,
+        "billing_pincode": order.pincode,
+        "billing_state": order.state,
+        "billing_country": "India",
+        "billing_email": order.customer_email,
+        "billing_phone": _digits10(order.customer_phone),
+        "shipping_is_billing": True,
+        "order_items": items,
+        "payment_method": "Prepaid",
+        "sub_total": order.subtotal,
+        "length": settings.package_length_cm,
+        "breadth": settings.package_breadth_cm,
+        "height": settings.package_height_cm,
+        "weight": settings.package_weight_kg,
+    }
+
+
+def create_shipment(order: Any) -> dict:
+    """Create a Shiprocket order (no charge until AWB). Returns ids + raw response."""
+    data = _request("POST", "/orders/create/adhoc", json=_build_order_payload(order))
+    return {
+        "shiprocket_order_id": str(data.get("order_id") or ""),
+        "shipment_id": str(data.get("shipment_id") or ""),
+        "status": data.get("status"),
+        "raw": data,
+    }
+
+
+def assign_awb(shipment_id: str, courier_id: Optional[int] = None) -> dict:
+    """Assign a courier + AWB to a shipment. THIS charges the wallet."""
+    payload: dict[str, Any] = {"shipment_id": shipment_id}
+    if courier_id is not None:
+        payload["courier_id"] = courier_id
+    data = _request("POST", "/courier/assign/awb", json=payload)
+    resp = (data.get("response") or {}).get("data") or {}
+    return {
+        "awb_code": resp.get("awb_code"),
+        "courier_name": resp.get("courier_name"),
+        "raw": data,
+    }
+
+
+def schedule_pickup(shipment_id: str) -> dict:
+    """Request a courier pickup for the shipment."""
+    return _request("POST", "/courier/generate/pickup", json={"shipment_id": [shipment_id]})
+
+
+def get_label(shipment_id: str) -> Optional[str]:
+    """Generate the shipping-label PDF; returns its URL if available."""
+    data = _request("POST", "/courier/generate/label", json={"shipment_id": [shipment_id]})
+    return data.get("label_url")
+
+
+def track(awb_code: str) -> dict:
+    """Live tracking for an AWB (normalised current status + raw)."""
+    data = _request("GET", f"/courier/track/awb/{awb_code}")
+    tracking = (data.get("tracking_data") or {})
+    return {
+        "current_status": tracking.get("shipment_track", [{}])[0].get("current_status")
+        if tracking.get("shipment_track") else None,
+        "track_url": tracking.get("track_url"),
+        "raw": data,
+    }
+
+
+def cancel_order(shiprocket_order_id: str) -> dict:
+    """Cancel a Shiprocket order (used to clean up test orders / cancellations)."""
+    return _request("POST", "/orders/cancel", json={"ids": [int(shiprocket_order_id)]})
