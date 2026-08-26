@@ -32,8 +32,8 @@ class Shipment(Base, TimestampMixin):
     status: Mapped[Optional[str]] = mapped_column(String(64))                 # raw Shiprocket status
     raw_response: Mapped[Optional[str]] = mapped_column(Text)
 
-    # One-directional link to the order (no change to the Order model needed).
-    order: Mapped["Order"] = relationship("Order")  # noqa: F821
+    # 1:1 link back to the order.
+    order: Mapped["Order"] = relationship("Order", back_populates="shipment")  # noqa: F821
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"<Shipment order_id={self.order_id} awb={self.awb_code}>"

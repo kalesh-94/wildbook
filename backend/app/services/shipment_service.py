@@ -41,6 +41,17 @@ def create_shipment_for_order(order_id: int) -> None:
         db.close()
 
 
+def ship_order(db: Session, order: Order) -> "Shipment":
+    """Synchronous shipment creation for the admin 'Ship'/retry button.
+
+    Returns the Shipment row (awb_code may be None if the AWB step couldn't
+    complete, e.g. empty wallet). Raises on a hard failure (e.g. create rejected)
+    so the admin sees the reason.
+    """
+    _process(db, order)
+    return db.query(Shipment).filter(Shipment.order_id == order.id).first()
+
+
 def _process(db: Session, order: Order) -> None:
     shipment = db.query(Shipment).filter(Shipment.order_id == order.id).first()
     if shipment and shipment.awb_code:

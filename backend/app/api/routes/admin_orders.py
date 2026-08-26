@@ -22,7 +22,7 @@ from app.models.order import Order
 from app.models.user import User
 from app.schemas.admin import AdminOrderListOut, AdminOrderOut, StatusUpdate
 from app.schemas.common import Message
-from app.services import order_service
+from app.services import order_service, shipment_service, shiprocket_service
 from app.services.invoice_service import generate_invoice_pdf
 
 router = APIRouter(prefix="/api/admin/orders", tags=["admin-orders"])
@@ -88,6 +88,51 @@ def update_status(
         detail={"from": old_status, "to": new_status.value},
     )
     return Message(message="Order status updated successfully")
+
+
+@router.post("/{order_id}/ship")
+def ship_order(
+    order_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+    admin: User = Depends(get_current_admin),
+):
+    """Manually create/retry the Shiprocket shipment for an order (admin button)."""
+    if not shiprocket_service.is_enabled():
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Shiprocket is not enabled")
+    order = _get_order_or_404(db, order_id)
+    try:
+        shipment = shipment_service.ship_order(db, order)
+    except Exception as exc:  # noqa: BLE001 - surface the reason to the admin
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"Shipment failed: {exc}")
+    write_audit_log(
+        db, action="order.ship", actor_user_id=admin.id, actor_label=admin.username,
+        entity_type="order", entity_id=order.order_number, ip_address=client_ip(request),
+        detail={"awb": shipment.awb_code if shipment else None},
+    )
+    has_awb = bool(shipment and shipment.awb_code)
+    return {
+        "awb_code": shipment.awb_code if shipment else None,
+        "courier_name": shipment.courier_name if shipment else None,
+        "tracking_url": shipment.tracking_url if shipment else None,
+        "shipment_status": shipment.status if shipment else None,
+        "message": "Shipment booked with tracking number." if has_awb
+        else "Order created in Shiprocket, but no AWB yet — check wallet balance and retry.",
+    }
+
+
+@router.get("/{order_id}/track")
+def track_order(order_id: int, db: Session = Depends(get_db), _: User = Depends(get_current_admin)):
+    """Live courier tracking for an order (admin)."""
+    order = _get_order_or_404(db, order_id)
+    sh = order.shipment
+    if not sh or not sh.awb_code:
+        return {"tracked": False, "message": "No tracking number yet for this order."}
+    try:
+        data = shiprocket_service.track(sh.awb_code)
+    except Exception as exc:  # noqa: BLE001
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"Tracking failed: {exc}")
+    return {"tracked": True, "awb_code": sh.awb_code, "courier_name": sh.courier_name, **data}
 
 
 @router.get("/{order_id}/invoice")

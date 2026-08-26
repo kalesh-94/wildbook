@@ -29,6 +29,13 @@ class AdminItemOut(BaseModel):
     quantity: int
 
 
+class AdminTrackingOut(BaseModel):
+    awb_code: Optional[str] = None
+    courier_name: Optional[str] = None
+    tracking_url: Optional[str] = None
+    shipment_status: Optional[str] = None
+
+
 class AdminOrderOut(BaseModel):
     # serialization_alias makes this render as "_id" in JSON (frontend reads order._id)
     id: int = Field(serialization_alias="_id")
@@ -41,9 +48,11 @@ class AdminOrderOut(BaseModel):
     total_price: int
     status: str
     created_at: datetime
+    tracking: Optional[AdminTrackingOut] = None
 
     @classmethod
     def from_order(cls, order: Order) -> "AdminOrderOut":
+        sh = order.shipment
         return cls(
             id=order.id,
             order_number=order.order_number,
@@ -66,6 +75,12 @@ class AdminOrderOut(BaseModel):
             total_price=order.total_amount,
             status=order.status.value,
             created_at=order.created_at,
+            tracking=AdminTrackingOut(
+                awb_code=sh.awb_code,
+                courier_name=sh.courier_name,
+                tracking_url=sh.tracking_url,
+                shipment_status=sh.status,
+            ) if sh else None,
         )
 
 

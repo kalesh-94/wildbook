@@ -62,6 +62,9 @@ class Order(Base, TimestampMixin):
         back_populates="order", cascade="all, delete-orphan",
         order_by="OrderStatusHistory.id", lazy="selectin",
     )
+    shipment: Mapped[Optional["Shipment"]] = relationship(  # noqa: F821
+        back_populates="order", uselist=False, cascade="all, delete-orphan", lazy="selectin",
+    )
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"<Order {self.order_number} {self.status}>"

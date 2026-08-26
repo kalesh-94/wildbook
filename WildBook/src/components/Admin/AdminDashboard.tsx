@@ -8,6 +8,7 @@ type Tab = 'orders' | 'book' | 'reviews';
 export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<Tab>('orders');
   const [orders, setOrders] = useState<any[]>([]);
+  const [shippingId, setShippingId] = useState<string | null>(null);
 
   // Book management state
   const [book, setBook] = useState<any | null>(null);
@@ -66,6 +67,26 @@ export default function AdminDashboard() {
       if (res.ok) fetchOrders(token!);
     } catch (err) {
       console.error('Failed to update status', err);
+    }
+  };
+
+  // Create / retry the Shiprocket shipment for an order (gets the tracking ID).
+  const shipOrder = async (orderId: string) => {
+    const token = getToken();
+    setShippingId(orderId);
+    try {
+      const res = await fetch(`${API_URL}/api/admin/orders/${orderId}/ship`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      alert(res.ok ? (data.message || 'Shipment requested.') : (data.detail || 'Failed to create shipment.'));
+      if (res.ok) fetchOrders(token!);
+    } catch (err) {
+      console.error('Failed to ship order', err);
+      alert('Could not reach the server.');
+    } finally {
+      setShippingId(null);
     }
   };
 
@@ -275,12 +296,13 @@ export default function AdminDashboard() {
                 <th>Total (₹)</th>
                 <th>Status</th>
                 <th>Action</th>
+                <th>Tracking</th>
                 <th>Invoice</th>
               </tr>
             </thead>
             <tbody>
               {orders.length === 0 ? (
-                <tr><td colSpan={7} style={{ textAlign: 'center' }}>No orders found.</td></tr>
+                <tr><td colSpan={8} style={{ textAlign: 'center' }}>No orders found.</td></tr>
               ) : orders.map(order => (
                 <tr key={order._id}>
                   <td className="admin-code">{order.razorpay_order_id}</td>
@@ -303,6 +325,29 @@ export default function AdminDashboard() {
                       <option value="Shipped">Shipped</option>
                       <option value="Delivered">Delivered</option>
                     </select>
+                  </td>
+                  <td>
+                    {order.tracking?.awb_code ? (
+                      <>
+                        <a
+                          href={order.tracking.tracking_url || '#'}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="admin-code"
+                        >
+                          {order.tracking.awb_code}
+                        </a>
+                        {order.tracking.courier_name && (<><br /><small>{order.tracking.courier_name}</small></>)}
+                      </>
+                    ) : (
+                      <button
+                        className="btn-link-gold"
+                        onClick={() => shipOrder(order._id)}
+                        disabled={shippingId === order._id}
+                      >
+                        {shippingId === order._id ? 'Shipping…' : 'Ship'}
+                      </button>
+                    )}
                   </td>
                   <td>
                     <button className="btn-link-gold" onClick={() => downloadInvoice(order._id, order.order_number)}>
