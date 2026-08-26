@@ -6,10 +6,11 @@ fallback the site used before, so the page never breaks.
 """
 import logging
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Header, HTTPException, Request, status
 
+from app.core.config import settings
 from app.core.rate_limit import limiter
-from app.services import shiprocket_service
+from app.services import shipment_service, shiprocket_service
 
 logger = logging.getLogger("shipping")
 router = APIRouter(prefix="/api/shipping", tags=["shipping"])
@@ -48,3 +49,28 @@ def serviceability(request: Request, pincode: str = ""):
         "cheapest": cheapest,
         "couriers": res["couriers"],
     }
+
+
+@router.post("/webhook")
+async def shiprocket_webhook(request: Request, x_api_key: str = Header(default="")):
+    """Shiprocket status webhook — verified by a shared token (x-api-key).
+
+    Maps the courier status onto our OrderStatus and updates the order. Always
+    returns 200 for authenticated calls so Shiprocket stops retrying.
+    """
+    token = settings.shiprocket_webhook_token
+    if not token or x_api_key != token:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid webhook token")
+
+    try:
+        body = await request.json()
+    except Exception:  # noqa: BLE001
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Malformed payload")
+
+    awb = str(body.get("awb") or "").strip()
+    raw_status = str(body.get("current_status") or body.get("shipment_status") or "").strip()
+    if awb and raw_status:
+        shipment_service.apply_tracking_update(awb, raw_status)
+    else:
+        logger.info("webhook: ignored payload missing awb/status: %s", str(body)[:200])
+    return {"status": "ok"}

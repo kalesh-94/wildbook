@@ -11,6 +11,7 @@ payment). Design guarantees:
 """
 import json
 import logging
+from typing import Optional
 
 from sqlalchemy.orm import Session
 
@@ -21,6 +22,61 @@ from app.models.shipment import Shipment
 from app.services import email_service, shiprocket_service
 
 logger = logging.getLogger("shipment")
+
+
+def map_shiprocket_status(raw_status: str) -> Optional[OrderStatus]:
+    """Map a raw Shiprocket status string onto our OrderStatus. None = ignore."""
+    s = (raw_status or "").strip().upper()
+    if not s:
+        return None
+    if "RTO" in s or "CANCEL" in s or "LOST" in s:
+        return OrderStatus.CANCELLED
+    if "DELIVERED" in s:
+        return OrderStatus.DELIVERED
+    if any(k in s for k in ("PICKED", "TRANSIT", "OUT FOR DELIVERY", "DISPATCH", "SHIPPED")):
+        return OrderStatus.SHIPPED
+    if any(k in s for k in ("PICKUP", "NEW", "PACK", "MANIFEST", "AWB")):
+        return OrderStatus.PACKED
+    return None
+
+
+def apply_tracking_update(awb_code: str, raw_status: str) -> bool:
+    """Apply a Shiprocket status webhook: update the shipment + order status.
+
+    Idempotent-ish (only writes a history row when the mapped status changes).
+    Resilient — never raises. Returns True if the order status was advanced.
+    """
+    db = SessionLocal()
+    try:
+        sh = db.query(Shipment).filter(Shipment.awb_code == awb_code).first()
+        if sh is None:
+            logger.info("webhook: no shipment for awb=%s", awb_code)
+            return False
+        sh.status = raw_status
+        order = sh.order
+        new_status = map_shiprocket_status(raw_status)
+        advanced = False
+        if new_status and order is not None and order.status != new_status:
+            order.status = new_status
+            order.status_history.append(
+                OrderStatusHistory(status=new_status, note=f"Shiprocket update: {raw_status}")
+            )
+            advanced = True
+        db.commit()
+        if advanced and order is not None:
+            try:
+                email_service.send_order_status_email(
+                    order.customer_email, order.customer_name, order.order_number, new_status.value
+                )
+            except Exception:  # noqa: BLE001
+                logger.warning("webhook: status email failed for %s", order.order_number)
+        return advanced
+    except Exception:  # noqa: BLE001
+        logger.exception("webhook: apply_tracking_update failed for awb=%s", awb_code)
+        db.rollback()
+        return False
+    finally:
+        db.close()
 
 
 def create_shipment_for_order(order_id: int) -> None:
