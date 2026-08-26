@@ -83,6 +83,23 @@ class Settings(BaseSettings):
     # Google OAuth web client id (verifies Google ID tokens). Blank = Google login disabled.
     google_client_id: str = ""
 
+    # ---- Shiprocket (delivery / courier) ----
+    # Feature flag: stays False until credentials are set and tested, so the app
+    # is safe to deploy with the whole integration dormant (no behaviour change).
+    shiprocket_enabled: bool = False
+    shiprocket_email: str = ""               # API user email (Shiprocket -> Settings -> API)
+    shiprocket_password: str = ""            # API user password
+    shiprocket_base_url: str = "https://apiv2.shiprocket.in/v1/external"
+    shiprocket_pickup_location: str = ""     # nickname of the pickup address in Shiprocket
+    shiprocket_channel_id: str = ""          # optional channel id
+    # Shared secret to verify incoming Shiprocket status webhooks.
+    shiprocket_webhook_token: str = ""
+    # Default parcel weight/dimensions, used when the book has none set.
+    package_weight_kg: float = 1.5
+    package_length_cm: float = 30.0
+    package_breadth_cm: float = 24.0
+    package_height_cm: float = 4.0
+
     @property
     def is_production(self) -> bool:
         return self.environment.lower() == "production"
