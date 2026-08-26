@@ -21,7 +21,9 @@ slowapi==0.1.9
 razorpay==1.4.1
 
 # ---- HTTP client (Shiprocket API calls) ----
-httpx>=0.27,<0.29
+# Pinned <0.28 to stay compatible with the pinned starlette 0.36.3 TestClient
+# (0.28 dropped the httpx `app=` shortcut). Runtime uses httpx directly.
+httpx>=0.27,<0.28
 
 # ---- Google OAuth (verify Google ID tokens) ----
 google-auth==2.29.0

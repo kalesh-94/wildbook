@@ -58,11 +58,20 @@ export default function Shop() {
     // In production, this would redirect to checkout
   };
 
-  const checkDelivery = () => {
-    if (pinCode.length === 6) {
-      setDeliveryInfo(`Delivery available! Estimated delivery in 5-7 business days.`);
-    } else {
+  const checkDelivery = async () => {
+    if (pinCode.length !== 6) {
       setDeliveryInfo('Please enter a valid 6-digit PIN code.');
+      return;
+    }
+    setDeliveryInfo('Checking availability…');
+    try {
+      const res = await fetch(`${API_URL}/api/shipping/serviceability?pincode=${pinCode}`);
+      const data = await res.json().catch(() => ({}));
+      // Backend returns a friendly message (real ETA when Shiprocket is on,
+      // a safe fallback when it's off) — just show it.
+      setDeliveryInfo(data.message || 'Delivery available! Estimated delivery in 5-7 business days.');
+    } catch {
+      setDeliveryInfo('Delivery available! Estimated delivery in 5-7 business days.');
     }
   };
 

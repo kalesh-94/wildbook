@@ -12,6 +12,7 @@ from app.api.routes import (
     auth,
     checkout,
     public,
+    shipping,
     user_auth,
 )
 
@@ -20,6 +21,7 @@ api_router = APIRouter()
 # Public + checkout
 api_router.include_router(public.router)
 api_router.include_router(checkout.router)
+api_router.include_router(shipping.router)
 
 # Customer auth
 api_router.include_router(user_auth.router)
