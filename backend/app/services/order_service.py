@@ -169,6 +169,11 @@ def mark_order_paid(
             email_service.send_order_confirmation_email,
             order.customer_email, order.customer_name, order.order_number, order.total_amount,
         )
+        # Auto-create the Shiprocket shipment (trigger = on payment). This is a
+        # no-op when shiprocket_enabled=false, and fully resilient — it can never
+        # break this already-confirmed order. Local import avoids import coupling.
+        from app.services import shipment_service
+        background_tasks.add_task(shipment_service.create_shipment_for_order, order.id)
     return True
 
 
