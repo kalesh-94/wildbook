@@ -173,6 +173,9 @@ class OrderTrackingOut(BaseModel):
     total_amount: int
     created_at: datetime
     history: List[OrderStatusEvent]
+    awb_code: Optional[str] = None
+    courier_name: Optional[str] = None
+    tracking_url: Optional[str] = None
 
 
 @router.get("/orders/track", response_model=OrderTrackingOut)
@@ -189,6 +192,7 @@ def track_order(request: Request, order_number: str, email: str, db: Session = D
     if order is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
 
+    sh = order.shipment
     return OrderTrackingOut(
         order_number=order.order_number,
         status=order.status.value,
@@ -198,4 +202,7 @@ def track_order(request: Request, order_number: str, email: str, db: Session = D
             OrderStatusEvent(status=h.status.value, note=h.note, created_at=h.created_at)
             for h in order.status_history
         ],
+        awb_code=sh.awb_code if sh else None,
+        courier_name=sh.courier_name if sh else None,
+        tracking_url=sh.tracking_url if sh else None,
     )
