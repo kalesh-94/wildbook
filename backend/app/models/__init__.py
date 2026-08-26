@@ -5,6 +5,7 @@ from app.models.contact import ContactMessage
 from app.models.content import FAQ, GalleryImage, Testimonial, Video
 from app.models.order import Order, OrderItem, OrderStatusHistory
 from app.models.payment import Payment
+from app.models.shipment import Shipment
 from app.models.user import Role, User
 
 __all__ = [
@@ -19,6 +20,7 @@ __all__ = [
     "OrderItem",
     "OrderStatusHistory",
     "Payment",
+    "Shipment",
     "Role",
     "User",
 ]
