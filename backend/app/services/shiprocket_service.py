@@ -141,6 +141,7 @@ def check_serviceability(
     couriers = (data.get("data") or {}).get("available_courier_companies") or []
     normalized = [
         {
+            "courier_id": c.get("courier_company_id"),
             "courier": c.get("courier_name"),
             "rate": c.get("rate"),
             "etd": c.get("etd"),
@@ -151,6 +152,16 @@ def check_serviceability(
     priced = [n for n in normalized if n["rate"] is not None]
     cheapest = min(priced, key=lambda n: n["rate"]) if priced else None
     return {"serviceable": bool(normalized), "couriers": normalized, "cheapest": cheapest}
+
+
+def cheapest_courier_id(delivery_pincode: str, weight: Optional[float] = None) -> Optional[int]:
+    """The cheapest serviceable courier's id (to assign explicitly, controlling cost)."""
+    w = weight if weight is not None else settings.package_weight_kg
+    res = check_serviceability(delivery_pincode=delivery_pincode, weight=w, pickup_pincode=get_pickup_pincode())
+    priced = [c for c in res["couriers"] if c.get("courier_id") and c.get("rate") is not None]
+    if not priced:
+        return None
+    return min(priced, key=lambda c: c["rate"])["courier_id"]
 
 
 # ---------------- Write calls (create shipment -> AWB -> pickup) ----------------

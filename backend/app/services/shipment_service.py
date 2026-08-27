@@ -125,9 +125,15 @@ def _process(db: Session, order: Order) -> None:
         shipment.raw_response = json.dumps(created["raw"], default=str)[:6000]
         db.commit()
 
-    # 2) Assign AWB (the tracking number) — THIS charges the wallet.
+    # 2) Assign AWB (the tracking number) — THIS charges the wallet. Assign the
+    #    cheapest serviceable courier explicitly to control cost.
     if shipment.shipment_id and not shipment.awb_code:
-        awb = shiprocket_service.assign_awb(shipment.shipment_id)
+        courier_id = None
+        try:
+            courier_id = shiprocket_service.cheapest_courier_id(order.pincode)
+        except Exception:  # noqa: BLE001
+            logger.warning("shipment: cheapest-courier lookup failed for %s", order.order_number)
+        awb = shiprocket_service.assign_awb(shipment.shipment_id, courier_id=courier_id)
         shipment.awb_code = awb.get("awb_code")
         shipment.courier_name = awb.get("courier_name")
         if shipment.awb_code:
