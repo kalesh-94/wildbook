@@ -23,7 +23,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
+  const navLinks: { id: string; label: string; route?: string }[] = [
     { id: 'home', label: 'Home' },
     { id: 'book', label: 'The Book' },
     { id: 'gallery', label: 'Gallery' },
@@ -31,11 +31,16 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
     { id: 'voices', label: 'Voices' },
     { id: 'author', label: 'Author' },
     { id: 'contact', label: 'Contact' },
+    { id: 'track', label: 'Track Order', route: '/account' },
   ];
 
-  const handleNav = (id: string) => {
-    onNavigate(id);
+  const handleNav = (id: string, route?: string) => {
     setMobileOpen(false);
+    if (route) {
+      navigate(route);       // route pages (e.g. Track Order -> My Orders)
+      return;
+    }
+    onNavigate(id);          // homepage section scroll
   };
 
   return (
@@ -61,7 +66,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
             <li key={link.id}>
               <button
                 className={`navbar__link ${activeSection === link.id ? 'navbar__link--active' : ''}`}
-                onClick={() => handleNav(link.id)}
+                onClick={() => handleNav(link.id, link.route)}
               >
                 {link.label}
               </button>
@@ -124,7 +129,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
             <li key={link.id} style={{ transitionDelay: `${i * 0.05}s` }}>
               <button
                 className={`navbar__mobile-link ${activeSection === link.id ? 'navbar__mobile-link--active' : ''}`}
-                onClick={() => handleNav(link.id)}
+                onClick={() => handleNav(link.id, link.route)}
               >
                 {link.label}
               </button>
