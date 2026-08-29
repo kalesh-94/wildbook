@@ -5,6 +5,7 @@ gracefully — when Shiprocket is disabled or errors, it returns the same friend
 fallback the site used before, so the page never breaks.
 """
 import logging
+import math
 
 from fastapi import APIRouter, Header, HTTPException, Request, status
 
@@ -23,22 +24,27 @@ _FALLBACK_MSG = "Delivery available! Estimated delivery in 5-7 business days."
 def serviceability(request: Request, pincode: str = ""):
     pin = (pincode or "").strip()
     if not (pin.isdigit() and len(pin) == 6):
-        return {"serviceable": None, "message": "Please enter a valid 6-digit PIN code.", "couriers": []}
+        return {"serviceable": None, "message": "Please enter a valid 6-digit PIN code.", "couriers": [], "shipping_fee": None}
 
-    # Feature-flag off -> behave exactly like the old hardcoded check.
+    # Feature-flag off -> behave exactly like the old hardcoded check (flat fee).
     if not shiprocket_service.is_enabled():
-        return {"serviceable": True, "message": _FALLBACK_MSG, "couriers": []}
+        return {"serviceable": True, "message": _FALLBACK_MSG, "couriers": [], "shipping_fee": settings.shipping_fallback_fee}
 
     try:
         res = shiprocket_service.serviceability(pin)
     except Exception:  # noqa: BLE001 - never break the page on a Shiprocket hiccup
         logger.exception("serviceability check failed for pincode=%s", pin)
-        return {"serviceable": True, "message": _FALLBACK_MSG, "couriers": []}
+        return {"serviceable": True, "message": _FALLBACK_MSG, "couriers": [], "shipping_fee": settings.shipping_fallback_fee}
 
     if not res["serviceable"]:
-        return {"serviceable": False, "message": "Sorry, delivery isn't available to this PIN code yet.", "couriers": []}
+        return {"serviceable": False, "message": "Sorry, delivery isn't available to this PIN code yet.", "couriers": [], "shipping_fee": None}
 
     cheapest = res["cheapest"]
+    # Delivery fee shown to the buyer = the fee the backend will actually charge.
+    if cheapest and cheapest.get("rate") is not None:
+        shipping_fee = int(math.ceil(float(cheapest["rate"])))
+    else:
+        shipping_fee = settings.shipping_fallback_fee
     if cheapest and cheapest.get("estimated_days"):
         msg = f"Delivery available! Estimated {cheapest['estimated_days']} business days."
     else:
@@ -48,6 +54,7 @@ def serviceability(request: Request, pincode: str = ""):
         "message": msg,
         "cheapest": cheapest,
         "couriers": res["couriers"],
+        "shipping_fee": shipping_fee,
     }
 
 

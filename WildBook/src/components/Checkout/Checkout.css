@@ -124,3 +124,15 @@
 }
 .checkout-auth-gate h2 { font-family: var(--font-serif); font-size: 1.8rem; }
 .checkout-auth-gate p { color: var(--color-text-secondary); font-size: 0.95rem; }
+
+/* Order-summary line items (Subtotal / Shipping) */
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.55rem 0;
+  color: var(--color-text-muted, #9fb0a5);
+  font-size: 0.92rem;
+}
+.summary-line span:last-child { color: var(--color-text-heading, #f2f5f2); font-weight: 500; }
+.summary-note { color: #ef5350; font-size: 0.82rem; margin: 0.3rem 0 0; }

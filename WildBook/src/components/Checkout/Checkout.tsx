@@ -21,6 +21,9 @@ export default function Checkout() {
   });
   const [loading, setLoading] = useState(false);
   const [phoneError, setPhoneError] = useState('');
+  const [shippingFee, setShippingFee] = useState<number | null>(null);
+  const [shippingMsg, setShippingMsg] = useState('');
+  const [serviceable, setServiceable] = useState<boolean | null>(null);
 
   useEffect(() => {
     if (items.length === 0) {
@@ -46,6 +49,43 @@ export default function Checkout() {
       }));
     }
   }, [user]);
+
+  // Fetch the live delivery fee when a valid 6-digit PIN is entered.
+  useEffect(() => {
+    const pin = shipping.pincode.trim();
+    if (!/^\d{6}$/.test(pin)) {
+      setShippingFee(null);
+      setShippingMsg('');
+      setServiceable(null);
+      return;
+    }
+    let cancelled = false;
+    setShippingMsg('Checking delivery…');
+    fetch(`${API_URL}/api/shipping/serviceability?pincode=${pin}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (cancelled) return;
+        if (d.serviceable === false) {
+          setServiceable(false);
+          setShippingFee(null);
+          setShippingMsg(d.message || 'Delivery is not available to this PIN code yet.');
+        } else {
+          setServiceable(true);
+          setShippingFee(typeof d.shipping_fee === 'number' ? d.shipping_fee : null);
+          setShippingMsg(d.message || '');
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setServiceable(null);
+          setShippingFee(null);
+          setShippingMsg('');
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [shipping.pincode]);
 
   // Accepts a 10-digit Indian mobile (starting 6–9), optionally prefixed with +91 / 91.
   const isValidPhone = (raw: string) => {
@@ -169,6 +209,8 @@ export default function Checkout() {
     }
   };
 
+  const computedTotal = totalPrice + (shippingFee ?? 0);
+
   if (items.length === 0) return null;
 
   // Auth gate: don't show the checkout form until the user is logged in.
@@ -236,8 +278,8 @@ export default function Checkout() {
               <input type="text" name="pincode" value={shipping.pincode} onChange={handleInputChange} required />
             </div>
             
-            <button type="submit" className="btn btn-primary cta-btn" disabled={loading}>
-              {loading ? "Processing..." : `Pay ₹${totalPrice.toLocaleString()}`}
+            <button type="submit" className="btn btn-primary cta-btn" disabled={loading || serviceable === false}>
+              {loading ? "Processing..." : `Pay ₹${computedTotal.toLocaleString()}`}
             </button>
           </form>
         </div>
@@ -256,9 +298,28 @@ export default function Checkout() {
               </div>
             ))}
           </div>
+          <div className="summary-line">
+            <span>Subtotal</span>
+            <span>₹{totalPrice.toLocaleString()}</span>
+          </div>
+          <div className="summary-line">
+            <span>Shipping</span>
+            <span>
+              {shippingFee !== null
+                ? `₹${shippingFee.toLocaleString()}`
+                : serviceable === false
+                ? '—'
+                : /^\d{6}$/.test(shipping.pincode)
+                ? 'Checking…'
+                : 'Enter PIN code'}
+            </span>
+          </div>
+          {serviceable === false && shippingMsg && (
+            <p className="summary-note">{shippingMsg}</p>
+          )}
           <div className="summary-total">
             <h3>Total</h3>
-            <h3>₹{totalPrice.toLocaleString()}</h3>
+            <h3>₹{computedTotal.toLocaleString()}</h3>
           </div>
         </div>
       </div>
