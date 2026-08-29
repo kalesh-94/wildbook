@@ -32,10 +32,12 @@ from app.models.order import Order
 from app.models.user import Role, User
 from app.schemas.user_auth import (
     AccessToken,
+    ChangePasswordRequest,
     ForgotPasswordRequest,
     GoogleLoginRequest,
     ResetPasswordRequest,
     TokenRefreshRequest,
+    UpdateProfileRequest,
     UserLogin,
     UserOrderEvent,
     UserOrderItemOut,
@@ -144,6 +146,54 @@ def refresh(request: Request, body: TokenRefreshRequest, db: Session = Depends(g
 @router.get("/me", response_model=UserOut)
 def me(current_user: User = Depends(get_current_customer)):
     return current_user
+
+
+@router.put("/me", response_model=UserOut)
+def update_profile(
+    payload: UpdateProfileRequest,
+    current_user: User = Depends(get_current_customer),
+    db: Session = Depends(get_db),
+):
+    """Update the logged-in user's profile (name / phone)."""
+    if payload.full_name is not None:
+        current_user.full_name = payload.full_name
+    if payload.phone is not None:
+        clash = (
+            db.query(User)
+            .filter(User.phone == payload.phone, User.id != current_user.id)
+            .first()
+        )
+        if clash is not None:
+            raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="That phone number is already in use")
+        current_user.phone = payload.phone
+    db.commit()
+    db.refresh(current_user)
+    return current_user
+
+
+@router.post("/me/change-password")
+@limiter.limit("10/minute")
+def change_password(
+    request: Request,
+    payload: ChangePasswordRequest,
+    current_user: User = Depends(get_current_customer),
+    db: Session = Depends(get_db),
+):
+    """Change the logged-in user's password. Verifies the current password when
+    the account has one (Google-only accounts can set one without it)."""
+    if current_user.hashed_password:
+        if not payload.current_password or not verify_password(
+            payload.current_password, current_user.hashed_password
+        ):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Current password is incorrect")
+
+    current_user.hashed_password = hash_password(payload.new_password)
+    # Stamp so outstanding password-reset links are invalidated too (see SEC-6).
+    current_user.password_changed_at = datetime.now(timezone.utc)
+    db.commit()
+    write_audit_log(db, action="user.password_change", actor_user_id=current_user.id, actor_label=current_user.email,
+                    ip_address=client_ip(request))
+    return {"message": "Password changed successfully."}
 
 
 @router.get("/me/orders", response_model=list[UserOrderOut])

@@ -79,6 +79,22 @@ class GoogleLoginRequest(BaseModel):
     credential: str = Field(description="Google ID token (JWT) from the frontend")
 
 
+class UpdateProfileRequest(BaseModel):
+    full_name: Optional[str] = Field(default=None, min_length=1, max_length=255)
+    phone: Optional[str] = None
+
+    @field_validator("phone")
+    @classmethod
+    def _phone(cls, v: Optional[str]) -> Optional[str]:
+        return _normalize_phone(v)
+
+
+class ChangePasswordRequest(BaseModel):
+    # Optional because Google-only accounts have no current password to verify.
+    current_password: Optional[str] = None
+    new_password: str = Field(min_length=8, max_length=128)
+
+
 class UserOrderItemOut(BaseModel):
     title: str
     quantity: int
