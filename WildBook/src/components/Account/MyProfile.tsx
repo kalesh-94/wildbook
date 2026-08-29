@@ -73,12 +73,11 @@ export default function MyProfile() {
           <div className="profile-card">
             <h3 className="profile-card-title">Account details</h3>
 
-            <div className="profile-readonly">
-              <span>Email</span>
-              <strong>{user?.email}</strong>
-            </div>
-
             <form onSubmit={saveProfile} className="profile-form">
+              <label>
+                Email
+                <div className="profile-readbox">{user?.email}</div>
+              </label>
               <label>
                 Full name
                 <input value={fullName} onChange={(e) => setFullName(e.target.value)} maxLength={255} placeholder="Your name" />

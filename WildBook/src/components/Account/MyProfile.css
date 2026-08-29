@@ -35,23 +35,16 @@
   margin: 0 0 1.75rem;
 }
 
-.profile-readonly {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+/* Read-only value box (Email) — styled to match the input fields below. */
+.profile-readbox {
   padding: 0.95rem 1.1rem;
-  margin-bottom: 1.6rem;
   background: var(--color-bg-primary, #0f1512);
   border: 1px solid var(--color-border-light, #26332b);
   border-radius: var(--radius-sm, 8px);
+  color: var(--color-text-heading, #f2f5f2);
+  font-size: 1rem;
+  text-align: left;
 }
-.profile-readonly span {
-  font-size: 0.74rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted, #9fb0a5);
-}
-.profile-readonly strong { color: var(--color-text-heading, #f2f5f2); font-weight: 500; font-size: 1.02rem; }
 
 .profile-form { display: flex; flex-direction: column; gap: 1.4rem; }
 .profile-form label {
