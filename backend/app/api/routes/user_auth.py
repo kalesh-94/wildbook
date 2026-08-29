@@ -37,8 +37,10 @@ from app.schemas.user_auth import (
     ResetPasswordRequest,
     TokenRefreshRequest,
     UserLogin,
+    UserOrderEvent,
     UserOrderItemOut,
     UserOrderOut,
+    UserOrderTracking,
     UserOut,
     UserRegister,
     UserToken,
@@ -163,6 +165,15 @@ def my_orders(current_user: User = Depends(get_current_customer), db: Session = 
                                  unit_price=i.unit_price, line_total=i.line_total)
                 for i in o.items
             ],
+            history=[
+                UserOrderEvent(status=h.status.value, note=h.note, created_at=h.created_at)
+                for h in o.status_history
+            ],
+            tracking=UserOrderTracking(
+                awb_code=o.shipment.awb_code,
+                courier_name=o.shipment.courier_name,
+                tracking_url=o.shipment.tracking_url,
+            ) if o.shipment else None,
         )
         for o in orders
     ]

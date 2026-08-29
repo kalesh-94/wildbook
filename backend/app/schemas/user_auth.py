@@ -86,9 +86,23 @@ class UserOrderItemOut(BaseModel):
     line_total: int
 
 
+class UserOrderEvent(BaseModel):
+    status: str
+    note: Optional[str] = None
+    created_at: datetime
+
+
+class UserOrderTracking(BaseModel):
+    awb_code: Optional[str] = None
+    courier_name: Optional[str] = None
+    tracking_url: Optional[str] = None
+
+
 class UserOrderOut(BaseModel):
     order_number: str
     status: str
     total_amount: int
     created_at: datetime
     items: List[UserOrderItemOut]
+    history: List[UserOrderEvent] = []
+    tracking: Optional[UserOrderTracking] = None
