@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
@@ -12,6 +12,8 @@ interface NavbarProps {
 export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const accountRef = useRef<HTMLDivElement>(null);
   const { totalItems, setIsCartOpen } = useCart();
   const { isAuthenticated, user, openAuth, logout } = useAuth();
   const navigate = useNavigate();
@@ -23,6 +25,16 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close the account dropdown on an outside click.
+  useEffect(() => {
+    if (!accountOpen) return;
+    const onClick = (e: MouseEvent) => {
+      if (accountRef.current && !accountRef.current.contains(e.target as Node)) setAccountOpen(false);
+    };
+    document.addEventListener('mousedown', onClick);
+    return () => document.removeEventListener('mousedown', onClick);
+  }, [accountOpen]);
+
   const navLinks: { id: string; label: string; route?: string }[] = [
     { id: 'home', label: 'Home' },
     { id: 'book', label: 'The Book' },
@@ -31,7 +43,6 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
     { id: 'voices', label: 'Voices' },
     { id: 'author', label: 'Author' },
     { id: 'contact', label: 'Contact' },
-    { id: 'track', label: 'Track Order', route: '/account' },
   ];
 
   const handleNav = (id: string, route?: string) => {
@@ -77,15 +88,23 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
         {/* Auth, Cart & Mobile Toggle */}
         <div className="navbar__actions">
           {isAuthenticated ? (
-            <div className="navbar__account">
+            <div className="navbar__account" ref={accountRef}>
               <button
                 className="navbar__account-name"
-                title="View my orders"
-                onClick={() => navigate('/account')}
+                onClick={() => setAccountOpen((o) => !o)}
+                aria-haspopup="true"
+                aria-expanded={accountOpen}
               >
-                Hi, {firstName}
+                Hi, {firstName} <span className={`navbar__caret ${accountOpen ? 'navbar__caret--up' : ''}`}>▾</span>
               </button>
-              <button className="navbar__auth-btn" onClick={logout}>Logout</button>
+              {accountOpen && (
+                <div className="navbar__dropdown" role="menu">
+                  <button className="navbar__dropdown-item" onClick={() => { setAccountOpen(false); navigate('/profile'); }}>My Profile</button>
+                  <button className="navbar__dropdown-item" onClick={() => { setAccountOpen(false); navigate('/account'); }}>My Orders</button>
+                  <button className="navbar__dropdown-item" onClick={() => { setAccountOpen(false); handleNav('contact'); }}>Customer Care</button>
+                  <button className="navbar__dropdown-item navbar__dropdown-logout" onClick={() => { setAccountOpen(false); logout(); }}>Logout</button>
+                </div>
+              )}
             </div>
           ) : (
             <button className="navbar__auth-btn" onClick={() => openAuth()} id="login-button">

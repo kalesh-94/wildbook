@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import { maybeStartWelcomeTour, startWelcomeTour } from './tour/welcomeTour';
 
@@ -9,7 +9,6 @@ import AuthModal from './components/Auth/AuthModal';
 import ResetPassword from './components/Auth/ResetPassword';
 import MyOrders from './components/Account/MyOrders';
 import MyProfile from './components/Account/MyProfile';
-import TrackOrder from './components/Track/TrackOrder';
 import Loader from './components/Loader/Loader';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
@@ -95,7 +94,8 @@ function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/account" element={<MyOrders />} />
           <Route path="/profile" element={<MyProfile />} />
-          <Route path="/track" element={<TrackOrder />} />
+          {/* Old guest track page retired -> use the logged-in My Orders tracking */}
+          <Route path="/track" element={<Navigate to="/account" replace />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
         </Routes>
