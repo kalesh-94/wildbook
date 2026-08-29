@@ -11,6 +11,7 @@ Payment-trust model (per spec — never trust the frontend):
 """
 import json
 import logging
+import math
 import secrets
 from datetime import datetime, timezone
 from typing import Optional
@@ -18,6 +19,7 @@ from typing import Optional
 from fastapi import BackgroundTasks
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.models.base import OrderStatus, PaymentStatus
 from app.models.book import Book
 from app.models.order import Order, OrderItem, OrderStatusHistory
@@ -27,8 +29,26 @@ from app.services import email_service
 
 logger = logging.getLogger("orders")
 
-FREE_SHIPPING_THRESHOLD = 1999   # INR (mirrors the frontend copy)
-SHIPPING_FEE = 0                 # flat free shipping for now
+
+def compute_shipping_fee(pincode: str, weight: Optional[float] = None) -> int:
+    """Delivery fee (integer INR) for a pincode, from the live courier rate.
+
+    Uses the real cheapest serviceable courier for the destination. Falls back to
+    a flat fee (`settings.shipping_fallback_fee`) if Shiprocket is disabled or the
+    lookup fails/errors — so checkout is never blocked.
+    """
+    from app.services import shiprocket_service  # lazy to avoid import coupling
+
+    if not shiprocket_service.is_enabled():
+        return settings.shipping_fallback_fee
+    try:
+        res = shiprocket_service.serviceability(pincode, weight=weight)
+        cheapest = res.get("cheapest")
+        if cheapest and cheapest.get("rate") is not None:
+            return int(math.ceil(float(cheapest["rate"])))
+    except Exception:  # noqa: BLE001 - never break checkout on a Shiprocket hiccup
+        logger.warning("shipping fee lookup failed for pincode=%s; using fallback", pincode)
+    return settings.shipping_fallback_fee
 
 
 def generate_order_number() -> str:
@@ -59,7 +79,8 @@ def create_pending_order(
     """
     quantity = max(1, quantity)
     subtotal = book.price * quantity
-    shipping_fee = SHIPPING_FEE
+    # Real-time delivery fee for the destination pincode (server-authoritative).
+    shipping_fee = compute_shipping_fee(shipping.pincode, weight=settings.package_weight_kg * quantity)
     total = subtotal + shipping_fee
 
     order = Order(

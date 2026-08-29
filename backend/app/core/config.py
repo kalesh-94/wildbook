@@ -100,6 +100,11 @@ class Settings(BaseSettings):
     package_breadth_cm: float = 24.0
     package_height_cm: float = 4.0
 
+    # ---- Shipping fee ----
+    # Flat fallback delivery fee (INR), used ONLY if the live courier-rate lookup
+    # fails or Shiprocket is disabled at checkout — so a customer is never blocked.
+    shipping_fallback_fee: int = 120
+
     @property
     def is_production(self) -> bool:
         return self.environment.lower() == "production"
