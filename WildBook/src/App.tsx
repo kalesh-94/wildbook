@@ -8,6 +8,7 @@ import { AuthProvider } from './context/AuthContext';
 import AuthModal from './components/Auth/AuthModal';
 import ResetPassword from './components/Auth/ResetPassword';
 import MyOrders from './components/Account/MyOrders';
+import MyProfile from './components/Account/MyProfile';
 import TrackOrder from './components/Track/TrackOrder';
 import Loader from './components/Loader/Loader';
 import Navbar from './components/Navbar/Navbar';
@@ -93,6 +94,7 @@ function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/account" element={<MyOrders />} />
+          <Route path="/profile" element={<MyProfile />} />
           <Route path="/track" element={<TrackOrder />} />
           <Route path="/admin" element={<AdminLogin />} />
           <Route path="/admin/dashboard" element={<AdminDashboard />} />

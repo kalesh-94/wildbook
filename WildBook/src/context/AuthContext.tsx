@@ -36,6 +36,7 @@ interface AuthContextType {
   register: (data: RegisterData) => Promise<void>;
   googleLogin: (credential: string) => Promise<void>;
   logout: () => void;
+  reloadUser: () => Promise<void>;   // refresh the current user (e.g. after profile edit)
   // Modal control (shared by Navbar + Checkout gate)
   authModalOpen: boolean;
   openAuth: (onSuccess?: () => void) => void;
@@ -194,6 +195,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         register,
         googleLogin,
         logout,
+        reloadUser: loadMe,
         authModalOpen,
         openAuth,
         closeAuth,

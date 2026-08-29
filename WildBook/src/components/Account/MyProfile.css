@@ -1,0 +1,88 @@
+.profile-page {
+  min-height: 100vh;
+  background: var(--color-bg-primary, #0f1512);
+  padding: 3rem 1.25rem 4rem;
+}
+.profile-inner { max-width: 900px; margin: 0 auto; }
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.profile-title {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--color-text-heading, #f2f5f2);
+  margin: 0.4rem 0 0;
+}
+.profile-title em { color: var(--color-gold, #c8a951); font-style: italic; }
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.profile-card {
+  background: var(--color-bg-card, #16201b);
+  border: 1px solid var(--color-border-light, #26332b);
+  border-radius: var(--radius-md, 14px);
+  padding: 1.75rem;
+}
+.profile-card-title {
+  font-size: 1.05rem;
+  color: var(--color-text-heading, #f2f5f2);
+  margin: 0 0 1.25rem;
+}
+
+.profile-readonly {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 1.1rem;
+  background: var(--color-bg-primary, #0f1512);
+  border: 1px solid var(--color-border-light, #26332b);
+  border-radius: var(--radius-sm, 8px);
+}
+.profile-readonly span {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted, #9fb0a5);
+}
+.profile-readonly strong { color: var(--color-text-heading, #f2f5f2); font-weight: 500; }
+
+.profile-form { display: flex; flex-direction: column; gap: 1rem; }
+.profile-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--color-text-muted, #9fb0a5);
+}
+.profile-form input {
+  padding: 0.75rem 0.9rem;
+  background: var(--color-bg-primary, #0f1512);
+  border: 1px solid var(--color-border-light, #26332b);
+  border-radius: var(--radius-sm, 8px);
+  color: var(--color-text-primary, #e7ede8);
+  font-size: 0.95rem;
+}
+.profile-form input:focus { outline: none; border-color: var(--color-gold, #c8a951); }
+.profile-form .btn { margin-top: 0.4rem; align-self: flex-start; }
+
+.profile-msg { margin: 0.4rem 0 0; font-size: 0.88rem; }
+.profile-msg--ok { color: #6bd07a; }
+.profile-msg--err { color: #ef8a88; }
+
+.profile-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--color-text-muted, #9fb0a5);
+}
+.profile-empty .btn { margin-top: 1rem; }
