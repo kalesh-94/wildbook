@@ -283,6 +283,8 @@
 .btn-link-danger { color: var(--color-error); }
 .btn-link-gold:hover,
 .btn-link-danger:hover { text-decoration: underline; }
+.btn-link-gold:disabled,
+.btn-link-danger:disabled { opacity: 0.55; cursor: default; text-decoration: none; }
 
 @media (max-width: 600px) {
   .admin-card-form .form-grid { grid-template-columns: 1fr; }

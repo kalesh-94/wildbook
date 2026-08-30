@@ -9,6 +9,7 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<Tab>('orders');
   const [orders, setOrders] = useState<any[]>([]);
   const [shippingId, setShippingId] = useState<string | null>(null);
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
 
   // Book management state
   const [book, setBook] = useState<any | null>(null);
@@ -87,6 +88,28 @@ export default function AdminDashboard() {
       alert('Could not reach the server.');
     } finally {
       setShippingId(null);
+    }
+  };
+
+  // Cancel a pre-ship order: server refunds the customer, cancels the Shiprocket
+  // shipment and restores stock. Only offered for Pending/Confirmed/Packed orders.
+  const cancelOrder = async (orderId: string) => {
+    if (!window.confirm('Cancel this order? The customer will be refunded.')) return;
+    const token = getToken();
+    setCancellingId(orderId);
+    try {
+      const res = await fetch(`${API_URL}/api/admin/orders/${orderId}/cancel`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      alert(res.ok ? (data.message || 'Order cancelled.') : (data.detail || 'Could not cancel this order.'));
+      if (res.ok) fetchOrders(token!);
+    } catch (err) {
+      console.error('Failed to cancel order', err);
+      alert('Could not reach the server.');
+    } finally {
+      setCancellingId(null);
     }
   };
 
@@ -325,6 +348,15 @@ export default function AdminDashboard() {
                       <option value="Shipped">Shipped</option>
                       <option value="Delivered">Delivered</option>
                     </select>
+                    {['pending', 'confirmed', 'packed'].includes(order.status.toLowerCase()) && (
+                      <button
+                        className="btn-link-danger"
+                        onClick={() => cancelOrder(order._id)}
+                        disabled={cancellingId === order._id}
+                      >
+                        {cancellingId === order._id ? 'Cancelling…' : 'Cancel & refund'}
+                      </button>
+                    )}
                   </td>
                   <td>
                     {order.tracking?.awb_code ? (

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { API_URL } from '../../config';
@@ -49,6 +49,29 @@ export default function MyOrders() {
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
+
+  const loadOrders = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const token = localStorage.getItem('user_token');
+      const res = await fetch(`${API_URL}/api/auth/me/orders`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.status === 401) {
+        openAuth();
+        return;
+      }
+      if (!res.ok) throw new Error('Could not load your orders');
+      const data = await res.json();
+      setOrders(Array.isArray(data) ? data : []);
+    } catch (e: any) {
+      setError(e.message || 'Could not load your orders');
+    } finally {
+      setLoading(false);
+    }
+  }, [openAuth]);
 
   useEffect(() => {
     if (authLoading) return;
@@ -57,28 +80,29 @@ export default function MyOrders() {
       openAuth(); // prompt login; page re-renders once authenticated
       return;
     }
-    let cancelled = false;
-    (async () => {
-      try {
-        const token = localStorage.getItem('user_token');
-        const res = await fetch(`${API_URL}/api/auth/me/orders`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.status === 401) {
-          if (!cancelled) openAuth();
-          return;
-        }
-        if (!res.ok) throw new Error('Could not load your orders');
-        const data = await res.json();
-        if (!cancelled) setOrders(Array.isArray(data) ? data : []);
-      } catch (e: any) {
-        if (!cancelled) setError(e.message || 'Could not load your orders');
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [authLoading, isAuthenticated, openAuth]);
+    loadOrders();
+  }, [authLoading, isAuthenticated, openAuth, loadOrders]);
+
+  const cancelOrder = async (orderNumber: string) => {
+    if (!window.confirm('Cancel this order? Your payment will be refunded.')) return;
+    setCancellingId(orderNumber);
+    try {
+      const token = localStorage.getItem('user_token');
+      const res = await fetch(`${API_URL}/api/auth/me/orders/${orderNumber}/cancel`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      alert(res.ok ? (data.message || 'Order cancelled.') : (data.detail || 'Could not cancel this order.'));
+      if (res.ok) await loadOrders();
+    } catch {
+      alert('Could not reach the server. Please try again.');
+    } finally {
+      setCancellingId(null);
+    }
+  };
+
+  const CANCELLABLE = ['pending', 'confirmed', 'packed'];
 
   const formatDate = (iso: string) => {
     try {
@@ -192,6 +216,15 @@ export default function MyOrders() {
                     <span>Total</span>
                     <span>₹{o.total_amount.toLocaleString()}</span>
                   </div>
+                  {CANCELLABLE.includes(o.status.toLowerCase()) && (
+                    <button
+                      className="btn-ghost myorders-cancel"
+                      onClick={() => cancelOrder(o.order_number)}
+                      disabled={cancellingId === o.order_number}
+                    >
+                      {cancellingId === o.order_number ? 'Cancelling…' : 'Cancel order'}
+                    </button>
+                  )}
                 </div>
               );
             })}
