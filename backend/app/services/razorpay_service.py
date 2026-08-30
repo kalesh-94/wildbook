@@ -31,6 +31,12 @@ def create_razorpay_order(amount_paise: int, currency: str = "INR", receipt: str
     )
 
 
+def refund_payment(razorpay_payment_id: str, amount_paise: int) -> dict:
+    """Refund a captured payment (full amount, in paise). Raises on failure so the
+    caller does not mark the order cancelled if the money didn't go back."""
+    return client.payment.refund(razorpay_payment_id, {"amount": amount_paise, "speed": "normal"})
+
+
 def verify_payment_signature(razorpay_order_id: str, razorpay_payment_id: str, razorpay_signature: str) -> bool:
     """Verify the checkout handler signature (order_id|payment_id)."""
     try:

@@ -224,3 +224,79 @@ def update_order_status(
             order.customer_email, order.customer_name, order.order_number, new_status.value,
         )
     return order
+
+
+# Orders can be cancelled only before they're handed to the courier.
+CANCELLABLE_STATUSES = (OrderStatus.PENDING, OrderStatus.CONFIRMED, OrderStatus.PACKED)
+
+
+def cancel_order(
+    db: Session,
+    order: Order,
+    *,
+    changed_by_user_id: Optional[int] = None,
+    reason: Optional[str] = None,
+    background_tasks: Optional[BackgroundTasks] = None,
+) -> Order:
+    """Cancel a pre-ship order: refund (if paid), cancel the Shiprocket shipment,
+    restore stock, mark Cancelled, email the buyer.
+
+    - Idempotent: already-Cancelled returns as-is; refund only fires while the
+      payment is still PAID (a REFUNDED payment is skipped), so a retry can't
+      double-refund.
+    - Order of operations: refund FIRST and commit it (lock the money state);
+      then Shiprocket-cancel (best-effort); then stock + status in one commit.
+    - Raises ValueError if the order is past cancellation (shipped/delivered).
+    """
+    from app.services import razorpay_service, shiprocket_service
+
+    if order.status == OrderStatus.CANCELLED:
+        return order
+    if order.status not in CANCELLABLE_STATUSES:
+        raise ValueError("This order can no longer be cancelled (it has already shipped).")
+
+    payment = order.payment
+    stock_was_decremented = order.status in (OrderStatus.CONFIRMED, OrderStatus.PACKED)
+
+    # 1) Refund first, then lock the REFUNDED state before touching anything else.
+    if payment and payment.status == PaymentStatus.PAID and payment.razorpay_payment_id:
+        refund = razorpay_service.refund_payment(payment.razorpay_payment_id, payment.amount)
+        payment.status = PaymentStatus.REFUNDED
+        try:
+            prev = json.loads(payment.raw_response) if payment.raw_response else {}
+        except (ValueError, TypeError):
+            prev = {}
+        payment.raw_response = json.dumps({"payment": prev, "refund": refund}, default=str)[:6000]
+        db.commit()
+
+    # 2) Cancel the Shiprocket shipment (best-effort — never blocks the refund).
+    if order.shipment and order.shipment.shiprocket_order_id:
+        try:
+            shiprocket_service.cancel_order(order.shipment.shiprocket_order_id)
+        except Exception:  # noqa: BLE001
+            logger.warning("cancel: Shiprocket shipment cancel failed for %s", order.order_number)
+
+    # 3) Restore stock (only if it was decremented at confirm) + mark Cancelled — one commit.
+    if stock_was_decremented:
+        for item in order.items:
+            if item.book_id:
+                book = db.get(Book, item.book_id)
+                if book is not None:
+                    book.stock += item.quantity
+    order.status = OrderStatus.CANCELLED
+    order.status_history.append(
+        OrderStatusHistory(
+            status=OrderStatus.CANCELLED,
+            note=reason or "Order cancelled",
+            changed_by_user_id=changed_by_user_id,
+        )
+    )
+    db.commit()
+    db.refresh(order)
+
+    if background_tasks is not None:
+        background_tasks.add_task(
+            email_service.send_order_status_email,
+            order.customer_email, order.customer_name, order.order_number, OrderStatus.CANCELLED.value,
+        )
+    return order
