@@ -145,3 +145,23 @@
     text-align: center;
   }
 }
+
+/* Legal / policy links row */
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  justify-content: center;
+  padding: 1.4rem 0 0.2rem;
+  border-top: 1px solid var(--color-border-light);
+  margin-top: 1.5rem;
+}
+.footer__legal a {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.footer__legal a:hover {
+  color: var(--color-gold);
+}

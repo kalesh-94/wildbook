@@ -1,4 +1,5 @@
 import "./Footer.css";
+import { Link } from "react-router-dom";
 
 interface FooterProps {
   onNavigate: (section: string) => void;
@@ -61,6 +62,13 @@ export default function Footer({ onNavigate }: FooterProps) {
             </form>
           </div>
         </div>
+
+        <nav className="footer__legal" aria-label="Legal">
+          <Link to="/terms">Terms &amp; Conditions</Link>
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/refund-cancellation">Refund &amp; Cancellation</Link>
+          <Link to="/shipping">Shipping &amp; Delivery</Link>
+        </nav>
 
         <div className="footer__bottom">
           <p className="footer__copyright">

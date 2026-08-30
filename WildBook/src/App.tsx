@@ -9,6 +9,7 @@ import AuthModal from './components/Auth/AuthModal';
 import ResetPassword from './components/Auth/ResetPassword';
 import MyOrders from './components/Account/MyOrders';
 import MyProfile from './components/Account/MyProfile';
+import LegalPage from './components/Legal/LegalPage';
 import Loader from './components/Loader/Loader';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
@@ -94,6 +95,11 @@ function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/account" element={<MyOrders />} />
           <Route path="/profile" element={<MyProfile />} />
+          {/* Legal / policy pages (required by Razorpay + good practice) */}
+          <Route path="/privacy" element={<LegalPage slug="privacy" />} />
+          <Route path="/terms" element={<LegalPage slug="terms" />} />
+          <Route path="/refund-cancellation" element={<LegalPage slug="refund" />} />
+          <Route path="/shipping" element={<LegalPage slug="shipping" />} />
           {/* Old guest track page retired -> use the logged-in My Orders tracking */}
           <Route path="/track" element={<Navigate to="/account" replace />} />
           <Route path="/admin" element={<AdminLogin />} />
