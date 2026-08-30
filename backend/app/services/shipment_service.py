@@ -148,19 +148,24 @@ def _process(db: Session, order: Order) -> None:
         except Exception:  # noqa: BLE001
             logger.warning("shipment: pickup scheduling failed for %s", order.order_number)
 
-    # 4) Once an AWB exists, move the order to Shipped and email the buyer.
-    if shipment.awb_code and order.status != OrderStatus.SHIPPED:
-        order.status = OrderStatus.SHIPPED
+    # 4) Once an AWB (tracking label) exists, the order is PACKED — ready to ship,
+    #    label generated — NOT yet Shipped. It only becomes Shipped when the courier
+    #    actually picks it up (Shiprocket 'PICKED'/'TRANSIT' webhook -> SHIPPED via
+    #    apply_tracking_update). Keeping it at PACKED preserves the customer's
+    #    cancellation window (cancel is allowed up to the moment of pickup).
+    if shipment.awb_code and order.status not in (OrderStatus.PACKED, OrderStatus.SHIPPED, OrderStatus.DELIVERED):
+        order.status = OrderStatus.PACKED
         order.status_history.append(
             OrderStatusHistory(
-                status=OrderStatus.SHIPPED,
-                note=f"Shipped via {shipment.courier_name} (AWB {shipment.awb_code})",
+                status=OrderStatus.PACKED,
+                note=f"Packed - label generated via {shipment.courier_name} "
+                f"(AWB {shipment.awb_code}); awaiting courier pickup",
             )
         )
         db.commit()
         try:
             email_service.send_order_status_email(
-                order.customer_email, order.customer_name, order.order_number, OrderStatus.SHIPPED.value
+                order.customer_email, order.customer_name, order.order_number, OrderStatus.PACKED.value
             )
         except Exception:  # noqa: BLE001
-            logger.warning("shipment: tracking email failed for %s", order.order_number)
+            logger.warning("shipment: packed email failed for %s", order.order_number)
