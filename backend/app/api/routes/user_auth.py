@@ -47,7 +47,7 @@ from app.schemas.user_auth import (
     UserRegister,
     UserToken,
 )
-from app.services import email_service
+from app.services import email_service, order_service
 
 logger = logging.getLogger("user-auth")
 router = APIRouter(prefix="/api/auth", tags=["user-auth"])
@@ -227,6 +227,39 @@ def my_orders(current_user: User = Depends(get_current_customer), db: Session = 
         )
         for o in orders
     ]
+
+
+@router.post("/me/orders/{order_number}/cancel")
+@limiter.limit("10/minute")
+def cancel_my_order(
+    request: Request,
+    order_number: str,
+    background_tasks: BackgroundTasks,
+    current_user: User = Depends(get_current_customer),
+    db: Session = Depends(get_db),
+):
+    """Customer cancels their OWN order (scoped by user_id). Only before it ships."""
+    order = (
+        db.query(Order)
+        .filter(Order.order_number == order_number, Order.user_id == current_user.id)
+        .first()
+    )
+    if order is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Order not found")
+    try:
+        order_service.cancel_order(
+            db, order, changed_by_user_id=current_user.id,
+            reason="Cancelled by customer", background_tasks=background_tasks,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc))
+    except Exception as exc:  # noqa: BLE001 - refund/gateway failure
+        logger.exception("customer cancel failed for %s", order_number)
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Could not cancel the order right now. Please try again or contact support.")
+    write_audit_log(db, action="order.cancel.customer", actor_user_id=current_user.id,
+                    actor_label=current_user.email, entity_type="order", entity_id=order_number,
+                    ip_address=client_ip(request))
+    return {"message": "Order cancelled. Your refund has been initiated."}
 
 
 @router.post("/forgot-password")

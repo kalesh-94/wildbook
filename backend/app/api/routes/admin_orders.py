@@ -135,6 +135,32 @@ def track_order(order_id: int, db: Session = Depends(get_db), _: User = Depends(
     return {"tracked": True, "awb_code": sh.awb_code, "courier_name": sh.courier_name, **data}
 
 
+@router.post("/{order_id}/cancel", response_model=Message)
+def cancel_order_admin(
+    order_id: int,
+    request: Request,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    admin: User = Depends(get_current_admin),
+):
+    """Admin cancels an order (refund + shipment cancel + stock restore). Pre-ship only."""
+    order = _get_order_or_404(db, order_id)
+    try:
+        order_service.cancel_order(
+            db, order, changed_by_user_id=admin.id,
+            reason=f"Cancelled by admin {admin.username}", background_tasks=background_tasks,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc))
+    except Exception as exc:  # noqa: BLE001 - refund/gateway failure
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail=f"Could not cancel: {exc}")
+    write_audit_log(
+        db, action="order.cancel.admin", actor_user_id=admin.id, actor_label=admin.username,
+        entity_type="order", entity_id=order.order_number, ip_address=client_ip(request),
+    )
+    return Message(message="Order cancelled and refund initiated.")
+
+
 @router.get("/{order_id}/invoice")
 def download_invoice(order_id: int, db: Session = Depends(get_db), _: User = Depends(get_current_admin)):
     order = _get_order_or_404(db, order_id)
