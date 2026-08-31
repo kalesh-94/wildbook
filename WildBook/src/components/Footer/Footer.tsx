@@ -64,10 +64,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <nav className="footer__legal" aria-label="Legal">
-          <Link to="/terms">Terms &amp; Conditions</Link>
-          <Link to="/privacy">Privacy Policy</Link>
-          <Link to="/refund-cancellation">Refund &amp; Cancellation</Link>
-          <Link to="/shipping">Shipping &amp; Delivery</Link>
+          <Link to="/policies">Policies</Link>
         </nav>
 
         <div className="footer__bottom">

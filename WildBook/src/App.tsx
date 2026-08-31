@@ -95,7 +95,8 @@ function App() {
           <Route path="/reset-password" element={<ResetPassword />} />
           <Route path="/account" element={<MyOrders />} />
           <Route path="/profile" element={<MyProfile />} />
-          {/* Legal / policy pages (required by Razorpay + good practice) */}
+          {/* Legal / policy pages — one consolidated page; named routes scroll to their section */}
+          <Route path="/policies" element={<LegalPage />} />
           <Route path="/privacy" element={<LegalPage slug="privacy" />} />
           <Route path="/terms" element={<LegalPage slug="terms" />} />
           <Route path="/refund-cancellation" element={<LegalPage slug="refund" />} />
