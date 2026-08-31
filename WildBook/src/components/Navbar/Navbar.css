@@ -120,7 +120,9 @@
 }
 .navbar__account-name:hover { color: var(--color-gold); }
 
-@media (max-width: 600px) {
+/* On hamburger widths, the account lives inside the mobile menu instead of
+   the top bar (avoids a duplicate account dropdown on tablets). */
+@media (max-width: 900px) {
   .navbar__account-name { display: none; }
 }
 
@@ -197,6 +199,7 @@
   visibility: hidden;
   transition: all var(--transition-base);
   padding-top: 80px;
+  overflow-y: auto;
 }
 .navbar__mobile--open {
   opacity: 1;
@@ -289,4 +292,34 @@
   border-top: 1px solid var(--color-border-light, #2a3630);
   margin-top: 0.25rem;
   color: var(--color-text-muted, #9fb0a5);
+}
+
+/* -------- Account / auth section inside the mobile menu -------- */
+.navbar__mobile-account {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 2rem 2.5rem;
+  padding-top: 1.3rem;
+  border-top: 1px solid var(--color-border-light);
+}
+.navbar__mobile-greeting {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+  margin: 0.3rem 0 0.9rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all var(--transition-base);
+}
+.navbar__mobile--open .navbar__mobile-greeting {
+  opacity: 1;
+  transform: translateY(0);
+}
+.navbar__mobile-link--acct {
+  font-size: 1.3rem;
+}
+.navbar__mobile-logout {
+  color: var(--color-text-muted);
 }

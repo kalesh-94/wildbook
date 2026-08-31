@@ -155,6 +155,21 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
             </li>
           ))}
         </ul>
+
+        {/* Account / auth section (mobile) */}
+        <div className="navbar__mobile-account">
+          {isAuthenticated ? (
+            <>
+              <p className="navbar__mobile-greeting">Hi, {firstName}</p>
+              <button className="navbar__mobile-link navbar__mobile-link--acct" onClick={() => { setMobileOpen(false); navigate('/profile'); }}>My Profile</button>
+              <button className="navbar__mobile-link navbar__mobile-link--acct" onClick={() => { setMobileOpen(false); navigate('/account'); }}>My Orders</button>
+              <button className="navbar__mobile-link navbar__mobile-link--acct" onClick={() => { setMobileOpen(false); handleNav('contact'); }}>Customer Care</button>
+              <button className="navbar__mobile-link navbar__mobile-link--acct navbar__mobile-logout" onClick={() => { setMobileOpen(false); logout(); }}>Logout</button>
+            </>
+          ) : (
+            <button className="navbar__mobile-link navbar__mobile-link--acct" onClick={() => { setMobileOpen(false); openAuth(); }}>Login / Sign Up</button>
+          )}
+        </div>
       </div>
     </nav>
   );
