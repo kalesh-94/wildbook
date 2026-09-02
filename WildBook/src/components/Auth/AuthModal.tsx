@@ -61,6 +61,11 @@ export default function AuthModal() {
       setError('Password must be at least 8 characters');
       return;
     }
+    // Phone is optional, but if provided it must be a valid 10-digit Indian mobile.
+    if (phone && !/^[6-9]\d{9}$/.test(phone)) {
+      setError('Please enter a valid 10-digit mobile number, or leave it blank.');
+      return;
+    }
     setSubmitting(true);
     try {
       await register({ full_name: fullName, email, phone: phone || undefined, password });
@@ -157,7 +162,14 @@ export default function AuthModal() {
             </div>
             <div className="auth-field">
               <label>Phone Number <span className="auth-optional">(optional)</span></label>
-              <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} />
+              <input
+                type="tel"
+                inputMode="numeric"
+                placeholder="10-digit mobile"
+                maxLength={10}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
+              />
             </div>
             <div className="auth-field">
               <label>Password</label>
