@@ -24,7 +24,8 @@ export default function Shop() {
   const [quantity, setQuantity] = useState(1);
   const [activeImage, setActiveImage] = useState(0);
   const [pinCode, setPinCode] = useState('');
-  const [deliveryInfo, setDeliveryInfo] = useState<string | null>(null);
+  // ok: true = deliverable (green), false = not deliverable / invalid (red), null = checking
+  const [deliveryInfo, setDeliveryInfo] = useState<{ msg: string; ok: boolean | null } | null>(null);
   const [book, setBook] = useState<any | null>(null);
 
   // Live product data (price/discount/description) set by the admin in the backend.
@@ -60,18 +61,22 @@ export default function Shop() {
 
   const checkDelivery = async () => {
     if (pinCode.length !== 6) {
-      setDeliveryInfo('Please enter a valid 6-digit PIN code.');
+      setDeliveryInfo({ msg: 'Please enter a valid 6-digit PIN code.', ok: false });
       return;
     }
-    setDeliveryInfo('Checking availability…');
+    setDeliveryInfo({ msg: 'Checking availability…', ok: null });
     try {
       const res = await fetch(`${API_URL}/api/shipping/serviceability?pincode=${pinCode}`);
       const data = await res.json().catch(() => ({}));
-      // Backend returns a friendly message (real ETA when Shiprocket is on,
-      // a safe fallback when it's off) — just show it.
-      setDeliveryInfo(data.message || 'Delivery available! Estimated delivery in 5-7 business days.');
+      // Backend tells us if it's serviceable + a friendly message (real ETA when
+      // Shiprocket is on, a safe fallback when it's off).
+      if (data.serviceable === false) {
+        setDeliveryInfo({ msg: data.message || 'Sorry, delivery is not available to this PIN code.', ok: false });
+      } else {
+        setDeliveryInfo({ msg: data.message || 'Delivery available! Estimated 5-7 business days.', ok: true });
+      }
     } catch {
-      setDeliveryInfo('Delivery available! Estimated delivery in 5-7 business days.');
+      setDeliveryInfo({ msg: 'Delivery available! Estimated 5-7 business days.', ok: true });
     }
   };
 
@@ -161,7 +166,7 @@ export default function Shop() {
             <div className="shop__delivery">
               <span className="shop__delivery-label">Delivery Estimate</span>
               <p className="shop__delivery-desc">
-                Enter your PIN code to check serviceability and shipping cost.
+                Enter your PIN code to check serviceability.
               </p>
               <div className="shop__pin-input">
                 <input
@@ -177,7 +182,15 @@ export default function Shop() {
                 </button>
               </div>
               {deliveryInfo && (
-                <p className="shop__delivery-result">{deliveryInfo}</p>
+                <p
+                  className={
+                    'shop__delivery-result' +
+                    (deliveryInfo.ok === false ? ' shop__delivery-result--error' : '') +
+                    (deliveryInfo.ok === null ? ' shop__delivery-result--checking' : '')
+                  }
+                >
+                  {deliveryInfo.msg}
+                </p>
               )}
             </div>
 

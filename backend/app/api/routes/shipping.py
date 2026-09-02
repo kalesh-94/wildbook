@@ -45,8 +45,18 @@ def serviceability(request: Request, pincode: str = ""):
         shipping_fee = int(math.ceil(float(cheapest["rate"])))
     else:
         shipping_fee = settings.shipping_fallback_fee
-    if cheapest and cheapest.get("estimated_days"):
-        msg = f"Delivery available! Estimated {cheapest['estimated_days']} business days."
+    # Reliable ETA: use the real courier transit days, but floor it (a book from
+    # our Mumbai pickup is never a same-day delivery) and show a small range so we
+    # under-promise rather than over-promise. Falls back to the flat message when
+    # the courier gives no ETA.
+    try:
+        days = int(cheapest["estimated_days"]) if cheapest and cheapest.get("estimated_days") else None
+    except (TypeError, ValueError):
+        days = None
+    if days:
+        low = max(days, 3)
+        high = low + 2
+        msg = f"Delivery available! Estimated {low}-{high} business days."
     else:
         msg = _FALLBACK_MSG
     return {
