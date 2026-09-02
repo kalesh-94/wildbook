@@ -45,7 +45,7 @@ export default function BookShowcase() {
           <div className="book-showcase__book-wrapper">
             <div className="book-showcase__book">
               <div className="book-showcase__book-cover">
-                <img src="/book_cover_rect.jpeg" alt="Book cover" />
+                <img src="/book_cover.jpeg" alt="Book cover" />
                 <div className="book-showcase__book-spine" />
               </div>
             </div>

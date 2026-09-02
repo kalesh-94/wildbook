@@ -1,12 +1,16 @@
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { FaInstagram, FaFacebookF, FaYoutube, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
+import { FaInstagram, FaWhatsapp, FaFacebookF, FaYoutube, FaLinkedinIn, FaXTwitter } from 'react-icons/fa6';
 import './Author.css';
+
+// TODO: replace the WhatsApp number once the client provides it (format: wa.me/<countrycode><number>, no +/spaces).
+const WHATSAPP_URL = 'https://wa.me/91XXXXXXXXXX';
 
 export default function Author() {
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   const socialLinks = [
     { name: 'Instagram', Icon: FaInstagram, url: 'https://www.instagram.com/tentno9/' },
+    { name: 'WhatsApp', Icon: FaWhatsapp, url: WHATSAPP_URL },
     { name: 'Facebook', Icon: FaFacebookF, url: 'https://www.facebook.com/profile.php?id=61590538935729' },
     { name: 'YouTube', Icon: FaYoutube, url: 'https://www.youtube.com/channel/UCLQ63M5hOxiP4_dHFz7XztQ' },
     { name: 'LinkedIn', Icon: FaLinkedinIn, url: 'https://www.linkedin.com/in/tentno-9-153215417/' },
@@ -24,21 +28,6 @@ export default function Author() {
             alt="Sanjay Rohida — Wildlife Photographer"
             className="author__image"
           />
-          <div className="author__social">
-            {socialLinks.map((link, index) => (
-              <a
-                key={index}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="author__social-link"
-                title={link.name}
-                aria-label={link.name}
-              >
-                <link.Icon />
-              </a>
-            ))}
-          </div>
         </div>
 
         {/* Author Content */}
@@ -72,6 +61,22 @@ export default function Author() {
             <p className="author__quote">
               <em>“Life is one, live it to the fullest.”</em>
             </p>
+          </div>
+
+          <div className="author__social">
+            {socialLinks.map((link, index) => (
+              <a
+                key={index}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="author__social-link"
+                title={link.name}
+                aria-label={link.name}
+              >
+                <link.Icon />
+              </a>
+            ))}
           </div>
         </div>
       </div>

@@ -23,12 +23,13 @@
 
 .author__social {
   display: flex;
-  gap: 1rem;
-  margin-top: 1.5rem;
+  gap: 1.3rem;
+  margin-top: 2rem;
+  justify-content: flex-end;
 }
 
 .author__social-link {
-  font-size: 1.2rem;
+  font-size: 1.6rem;
   opacity: 0.6;
   transition: all var(--transition-fast);
   text-decoration: none;
@@ -89,5 +90,8 @@
   }
   .author__image-wrapper {
     max-width: 400px;
+  }
+  .author__social {
+    justify-content: center;
   }
 }

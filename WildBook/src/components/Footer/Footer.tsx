@@ -4,7 +4,10 @@ import { Link } from "react-router-dom";
 interface FooterProps {
   onNavigate: (section: string) => void;
 }
-import { FaInstagram, FaYoutube, FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { FaInstagram, FaWhatsapp, FaYoutube, FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+
+// TODO: replace the WhatsApp number once the client provides it.
+const WHATSAPP_URL = "https://wa.me/91XXXXXXXXXX";
 
 export default function Footer({ onNavigate }: FooterProps) {
   return (
@@ -80,6 +83,15 @@ export default function Footer({ onNavigate }: FooterProps) {
               aria-label="Instagram"
             >
               <FaInstagram />
+            </a>
+
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <FaWhatsapp />
             </a>
 
             <a

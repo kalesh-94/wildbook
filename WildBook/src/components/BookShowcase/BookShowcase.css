@@ -28,8 +28,8 @@
 }
 
 .book-showcase__book {
-  width: 260px;
-  height: 360px;
+  width: 440px;
+  height: 330px;
   transform: rotateY(-20deg) rotateX(5deg);
   transform-style: preserve-3d;
   transition: transform 0.6s ease;
@@ -66,7 +66,7 @@
 }
 
 .book-showcase__book-shadow {
-  width: 200px;
+  width: 360px;
   height: 20px;
   background: radial-gradient(ellipse, rgba(0,0,0,0.4) 0%, transparent 70%);
   margin: 1.5rem auto 0;
@@ -188,5 +188,13 @@
 @media (max-width: 600px) {
   .book-showcase__features {
     grid-template-columns: 1fr;
+  }
+  /* Scale the landscape book down so it fits narrow phones */
+  .book-showcase__book {
+    width: 300px;
+    height: 225px;
+  }
+  .book-showcase__book-shadow {
+    width: 240px;
   }
 }

@@ -4,6 +4,7 @@ import Lightbox from '../Lightbox/Lightbox';
 import './Gallery.css';
 
 const galleryImages = [
+  /* Removed per request — off-theme / placeholder stock photos:
   {
     src: '/images/gallery-tiger.png',
     title: 'Morning Vigil',
@@ -39,14 +40,16 @@ const galleryImages = [
     category: 'Birds',
     size: 'medium',
   },
-  {
-    src: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=800&q=80',
-    title: 'Forest Path',
-    location: 'Bandipur, Karnataka',
-    category: 'Landscapes',
-    size: 'tall',
-  },
+  */
+  // {
+  //   src: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=800&q=80',
+  //   title: 'Forest Path',
+  //   location: 'Bandipur, Karnataka',
+  //   category: 'Landscapes',
+  //   size: 'tall',
+  // },
 
+  /* Removed per request — off-theme (panda):
   {
     src: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?w=800&q=80',
     title: 'Silent Observer',
@@ -54,13 +57,14 @@ const galleryImages = [
     category: 'Birds',
     size: 'large',
   },
-  {
-    src: 'https://www.sundarbantourism.in/blog/wp-content/uploads/2025/10/sundarbantrip.jpg',
-    title: 'Dawn Patrol',
-    location: 'Sundarbans, West Bengal',
-    category: 'Conservation',
-    size: 'wide',
-  },
+  */
+  // {
+  //   src: 'https://www.sundarbantourism.in/blog/wp-content/uploads/2025/10/sundarbantrip.jpg',
+  //   title: 'Dawn Patrol',
+  //   location: 'Sundarbans, West Bengal',
+  //   category: 'Conservation',
+  //   size: 'wide',
+  // },
 
   // --- New wildlife captures (optimized) ---
   { src: '/images/gallery/animals1.jpg', title: 'Eyes of the Wild', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'large' },

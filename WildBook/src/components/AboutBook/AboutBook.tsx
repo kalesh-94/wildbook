@@ -8,6 +8,9 @@ export default function AboutBook() {
     <section className="about-book section" id="book-section">
       <div className="glow-line" />
       <div className={`about-book__inner container fade-in ${isVisible ? 'visible' : ''}`} ref={sectionRef}>
+        <span className="section-label about-book__section-label">About the Book</span>
+
+        <div className="about-book__grid">
         {/* Left - Book Image */}
         <div className="about-book__image-wrapper">
           <div className="about-book__image-container">
@@ -25,7 +28,6 @@ export default function AboutBook() {
 
         {/* Right - Content */}
         <div className="about-book__content">
-          <span className="section-label">About the Book</span>
           <h2 className="section-title">
             TentNo9
           </h2>
@@ -75,6 +77,7 @@ export default function AboutBook() {
           <button className="btn-ghost" onClick={() => document.getElementById('shop-section')?.scrollIntoView({ behavior: 'smooth' })}>
             Read the full story <span className="arrow">↗</span>
           </button>
+        </div>
         </div>
       </div>
     </section>
