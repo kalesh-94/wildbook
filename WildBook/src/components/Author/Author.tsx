@@ -3,7 +3,7 @@ import { FaInstagram, FaWhatsapp, FaFacebookF, FaYoutube, FaLinkedinIn, FaXTwitt
 import './Author.css';
 
 // TODO: replace the WhatsApp number once the client provides it (format: wa.me/<countrycode><number>, no +/spaces).
-const WHATSAPP_URL = 'https://wa.me/91XXXXXXXXXX';
+const WHATSAPP_URL = 'https://wa.me/919809807575';
 
 export default function Author() {
   const { ref, isVisible } = useScrollAnimation(0.1);

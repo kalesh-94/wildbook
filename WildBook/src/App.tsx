@@ -46,6 +46,27 @@ function MainLayout() {
     return () => clearTimeout(timer);
   }, [loading]);
 
+  // Scrollspy — keep the navbar highlight in sync with the section in view.
+  useEffect(() => {
+    const ids = ['home', 'book', 'gallery', 'shop', 'voices', 'author', 'contact'];
+    const onScroll = () => {
+      const line = 100; // just below the fixed navbar
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(`${id}-section`);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      // At the very bottom, force the last section active (it may be short).
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        current = ids[ids.length - 1];
+      }
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const handleNavigate = (sectionId: string) => {
     setActiveSection(sectionId);
     const element = document.getElementById(`${sectionId}-section`);

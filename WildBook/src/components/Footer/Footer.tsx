@@ -7,7 +7,7 @@ interface FooterProps {
 import { FaInstagram, FaWhatsapp, FaYoutube, FaFacebookF, FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
 
 // TODO: replace the WhatsApp number once the client provides it.
-const WHATSAPP_URL = "https://wa.me/91XXXXXXXXXX";
+const WHATSAPP_URL = "https://wa.me/919809807575";
 
 export default function Footer({ onNavigate }: FooterProps) {
   return (
