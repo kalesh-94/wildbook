@@ -22,6 +22,7 @@ import Author from './components/Author/Author';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import Cart from './components/Cart/Cart';
+import FloatingWhatsApp from './components/FloatingWhatsApp/FloatingWhatsApp';
 import Checkout from './components/Checkout/Checkout';
 import AdminLogin from './components/Admin/AdminLogin';
 import AdminDashboard from './components/Admin/AdminDashboard';
@@ -102,6 +103,7 @@ function MainLayout() {
         <Footer onNavigate={handleNavigate} />
         <Cart />
       </div>
+      <FloatingWhatsApp />
     </>
   );
 }
