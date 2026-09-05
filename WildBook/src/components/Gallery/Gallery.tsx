@@ -76,10 +76,9 @@ const galleryImages = [
   // --- Birds ---
   { src: '/images/gallery/owl.jpg', title: 'Night Watch', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
   { src: '/images/gallery/lilac-roller.jpg', title: 'Lilac-breasted Roller', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
-  { src: '/images/gallery/bee-eater.jpg', title: 'Little Bee-eater', location: 'Serengeti, Tanzania', category: 'Birds', size: 'medium' },
+  { src: '/images/gallery/bee-eater.jpg', title: 'Little Bee-eater', location: 'Serengeti, Tanzania', category: 'Birds', size: 'tall' },
   { src: '/images/gallery/roller.jpg', title: 'First Light Roller', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
   { src: '/images/gallery/stilt.jpg', title: 'Black-winged Stilt', location: 'Bharatpur, India', category: 'Birds', size: 'tall' },
-  { src: '/images/gallery/peacock.jpg', title: 'The Grand Display', location: 'Ranthambore, India', category: 'Birds', size: 'wide' },
   { src: '/images/gallery/bulbul.jpg', title: 'Red-vented Bulbul', location: 'Pune, India', category: 'Birds', size: 'medium' },
   { src: '/images/gallery/babbler.jpg', title: 'The Babbler', location: 'Gir Forest, India', category: 'Birds', size: 'wide' },
 
