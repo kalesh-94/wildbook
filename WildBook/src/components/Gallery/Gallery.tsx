@@ -73,6 +73,23 @@ const galleryImages = [
   { src: '/images/gallery/animals4.jpg', title: 'Stillness', location: 'Kaziranga, India', category: 'Mammals', size: 'medium' },
   { src: '/images/gallery/animals7.jpg', title: 'Wild Horizon', location: 'Bandhavgarh, India', category: 'Mammals', size: 'medium' },
 
+  // --- Birds ---
+  { src: '/images/gallery/owl.jpg', title: 'Night Watch', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/lilac-roller.jpg', title: 'Lilac-breasted Roller', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/bee-eater.jpg', title: 'Little Bee-eater', location: 'Serengeti, Tanzania', category: 'Birds', size: 'medium' },
+  { src: '/images/gallery/roller.jpg', title: 'First Light Roller', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/stilt.jpg', title: 'Black-winged Stilt', location: 'Bharatpur, India', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/peacock.jpg', title: 'The Grand Display', location: 'Ranthambore, India', category: 'Birds', size: 'wide' },
+  { src: '/images/gallery/bulbul.jpg', title: 'Red-vented Bulbul', location: 'Pune, India', category: 'Birds', size: 'medium' },
+  { src: '/images/gallery/babbler.jpg', title: 'The Babbler', location: 'Gir Forest, India', category: 'Birds', size: 'wide' },
+
+  // --- More mammals ---
+  { src: '/images/gallery/spotted-deer.jpg', title: 'The Herd', location: 'Ranthambore, India', category: 'Mammals', size: 'wide' },
+  { src: '/images/gallery/elephant-new.jpg', title: 'The Gentle Giant', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'large' },
+  { src: '/images/gallery/zebra.jpg', title: 'Stripes of the Savanna', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/impala.jpg', title: 'Golden Impala', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
+  { src: '/images/gallery/baboons.jpg', title: 'Young Explorers', location: 'Lake Manyara, Tanzania', category: 'Mammals', size: 'tall' },
+
   // --- The author in the field ---
   { src: '/images/gallery/author1.jpg', title: 'In the Field', location: 'On Expedition', category: 'Author in Action', size: 'medium' },
   { src: '/images/gallery/author2.jpg', title: 'Behind the Lens', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'large' },
