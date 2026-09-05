@@ -1,32 +1,35 @@
-/* Floating WhatsApp button — fixed to the right edge, always visible on scroll */
+/* Floating WhatsApp button — fixed on the right edge, vertically centered,
+   styled to match the site's gold theme. Always visible on scroll. */
 .floating-wa {
   position: fixed;
   right: 1.25rem;
-  bottom: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 1500;
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: #25D366;
-  color: #fff;
+  background: var(--color-gold);
+  color: var(--color-bg-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.9rem;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   animation: floating-wa-pulse 2.6s ease-in-out infinite;
 }
 
 .floating-wa:hover {
-  color: #fff;
-  transform: scale(1.08);
-  box-shadow: 0 8px 26px rgba(37, 211, 102, 0.5);
+  background: var(--color-gold-light);
+  color: var(--color-bg-primary);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 8px 26px rgba(200, 169, 81, 0.5);
 }
 
 @keyframes floating-wa-pulse {
-  0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.45); }
-  50% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 0 12px rgba(37, 211, 102, 0); }
+  0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 0 0 rgba(200, 169, 81, 0.5); }
+  50% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 0 12px rgba(200, 169, 81, 0); }
 }
 
 @media (max-width: 600px) {
@@ -35,6 +38,5 @@
     height: 50px;
     font-size: 1.7rem;
     right: 1rem;
-    bottom: 1rem;
   }
 }
