@@ -16,7 +16,7 @@ const FALLBACK_PRICE = 2499;
 const FALLBACK_ORIGINAL = 3499;
 const FALLBACK_TITLE = 'TentNo9 — First Edition (Signed)';
 const FALLBACK_DESCRIPTION =
-  '296 pages · 290+ photographs · Acid-free archival paper · Cloth-bound hardcover with gold foil stamping · Includes a handwritten note from the author.';
+  '188 pages · 210+ photographs · Acid-free archival paper · Hardcover with gold foil stamping · Includes a handwritten note from the author.';
 
 export default function Shop() {
   const { ref, isVisible } = useScrollAnimation(0.1);

@@ -23,7 +23,7 @@ export default function BookShowcase() {
     {
       icon: '✨',
       title: 'Premium Print Quality',
-      description: '296 pages of archival-quality prints on acid-free paper, wrapped in a cloth-bound hardcover with gold foil.',
+      description: '188 pages of archival-quality prints on acid-free paper, wrapped in a hardcover with gold foil.',
     },
   ];
 
@@ -66,31 +66,6 @@ export default function BookShowcase() {
               <p className="book-showcase__feature-desc">{feature.description}</p>
             </div>
           ))}
-        </div>
-
-        {/* Sample Spreads */}
-        <div className="book-showcase__spreads">
-          <span className="section-label">Inside Pages</span>
-          <div className="book-showcase__spreads-grid">
-            <div className="book-showcase__spread">
-              <img src="/images/gallery-tiger.png" alt="Tiger spread" />
-              <div className="book-showcase__spread-overlay">
-                <span>Chapter 3 — Ranthambore</span>
-              </div>
-            </div>
-            <div className="book-showcase__spread">
-              <img src="/images/gallery-leopard.png" alt="Leopard spread" />
-              <div className="book-showcase__spread-overlay">
-                <span>Chapter 7 — The Golden Light</span>
-              </div>
-            </div>
-            <div className="book-showcase__spread">
-              <img src="/images/hero-elephant.png" alt="Elephant spread" />
-              <div className="book-showcase__spread-overlay">
-                <span>Chapter 12 — Last Giants</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>

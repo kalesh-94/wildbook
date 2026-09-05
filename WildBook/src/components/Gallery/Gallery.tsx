@@ -62,7 +62,7 @@ const galleryImages = [
   //   src: 'https://www.sundarbantourism.in/blog/wp-content/uploads/2025/10/sundarbantrip.jpg',
   //   title: 'Dawn Patrol',
   //   location: 'Sundarbans, West Bengal',
-  //   category: 'Conservation',
+  //   category: 'Author in Action',
   //   size: 'wide',
   // },
 
@@ -71,22 +71,20 @@ const galleryImages = [
   { src: '/images/gallery/animals2.jpg', title: 'Quiet Majesty', location: 'Ranthambore, India', category: 'Mammals', size: 'medium' },
   { src: '/images/gallery/animals3.jpg', title: 'The Open Plains', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'wide' },
   { src: '/images/gallery/animals4.jpg', title: 'Stillness', location: 'Kaziranga, India', category: 'Mammals', size: 'medium' },
-  { src: '/images/gallery/animals5.jpg', title: 'The Watcher', location: 'Gir Forest, India', category: 'Mammals', size: 'tall' },
-  { src: '/images/gallery/animals6.jpg', title: 'Golden Savannah', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
   { src: '/images/gallery/animals7.jpg', title: 'Wild Horizon', location: 'Bandhavgarh, India', category: 'Mammals', size: 'medium' },
 
   // --- The author in the field ---
-  { src: '/images/gallery/author1.jpg', title: 'In the Field', location: 'On Expedition', category: 'Conservation', size: 'medium' },
-  { src: '/images/gallery/author2.jpg', title: 'Behind the Lens', location: 'Maasai Mara, Kenya', category: 'Conservation', size: 'large' },
-  { src: '/images/gallery/author3.jpg', title: 'The Long Wait', location: 'On Location', category: 'Conservation', size: 'wide' },
-  { src: '/images/gallery/author4.jpg', title: 'Chasing Light', location: 'In the Wild', category: 'Conservation', size: 'tall' },
-  { src: '/images/gallery/author5.jpg', title: 'The Naturalist', location: 'On Expedition', category: 'Conservation', size: 'tall' },
-  { src: '/images/gallery/author6.jpg', title: 'Frames of Patience', location: 'In the Field', category: 'Conservation', size: 'medium' },
-  { src: '/images/gallery/author7.jpg', title: 'Into the Wilderness', location: 'On Location', category: 'Conservation', size: 'wide' },
-  { src: '/images/gallery/author8.jpg', title: 'The Storyteller', location: 'On Expedition', category: 'Conservation', size: 'medium' },
+  { src: '/images/gallery/author1.jpg', title: 'In the Field', location: 'On Expedition', category: 'Author in Action', size: 'medium' },
+  { src: '/images/gallery/author2.jpg', title: 'Behind the Lens', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'large' },
+  { src: '/images/gallery/author3.jpg', title: 'The Long Wait', location: 'On Location', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author4.jpg', title: 'Chasing Light', location: 'In the Wild', category: 'Author in Action', size: 'tall' },
+  { src: '/images/gallery/author5.jpg', title: 'The Naturalist', location: 'On Expedition', category: 'Author in Action', size: 'tall' },
+  { src: '/images/gallery/author6.jpg', title: 'Frames of Patience', location: 'In the Field', category: 'Author in Action', size: 'medium' },
+  { src: '/images/gallery/author7.jpg', title: 'Into the Wilderness', location: 'On Location', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author8.jpg', title: 'The Storyteller', location: 'On Expedition', category: 'Author in Action', size: 'medium' },
 ];
 
-const categories = ['All', 'Mammals', 'Birds', 'Landscapes', 'Conservation'];
+const categories = ['All', 'Mammals', 'Birds', 'Landscapes', 'Author in Action'];
 
 export default function Gallery() {
   const { ref, isVisible } = useScrollAnimation(0.05);

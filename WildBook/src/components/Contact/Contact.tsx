@@ -9,7 +9,7 @@ export default function Contact() {
     name: '',
     email: '',
     phone: '',
-    subject: 'General Inquiry',
+    subject: 'General Enquiry',
     message: ''
   });
   const [submitting, setSubmitting] = useState(false);
@@ -63,7 +63,7 @@ export default function Contact() {
               Let's <em>talk.</em>
             </h2>
             <p className="contact__text">
-              Whether you're interested in purchasing a custom print, booking a workshop, or inquiring about bulk orders, I'd love to hear from you.
+              Whether you're interested in purchasing a custom print book for corporate or personal gifting or bulk orders or booking a workshop, I'd love to hear from you.
             </p>
             
             <div className="contact__details">
@@ -119,11 +119,11 @@ export default function Contact() {
               <div className="form-group">
                 <label htmlFor="subject">Subject</label>
                 <select id="subject" name="subject" value={formData.subject} onChange={handleChange}>
-                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="General Enquiry">General Enquiry</option>
+                  <option value="Corporate/Personal Gifting">Corporate/Personal Gifting</option>
                   <option value="Bulk Order">Bulk Order</option>
-                  <option value="Collaboration">Collaboration</option>
-                  <option value="Media/Press">Media/Press</option>
                   <option value="Workshop Booking">Workshop Booking</option>
+                  <option value="Media/Press">Media/Press</option>
                 </select>
               </div>
               <div className="form-group">

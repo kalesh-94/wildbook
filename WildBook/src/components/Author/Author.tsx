@@ -45,8 +45,8 @@ export default function Author() {
               Sanjay Rohida is the Founder of <em>Aryans Properties</em>, a leading
               corporate real estate consultancy with over three decades of experience
               in commercial real estate. A successful entrepreneur, he has facilitated
-              transactions exceeding 1.50 million square feet for over 1000 multinational
-              corporations and reputed Indian companies.
+              transactions exceeding 15 million square feet servicing over 1000 multinational
+              corporates and reputed Indian companies.
             </p>
             <p>
               Beyond business, Sanjay is a wildlife enthusiast, photographer, conservation
