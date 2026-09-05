@@ -49,14 +49,10 @@ export default function Author() {
               corporates and reputed Indian companies.
             </p>
             <p>
-              Beyond business, Sanjay is a wildlife enthusiast, photographer, conservation
-              supporter, amateur singer, and founder of <em>Nirvana Musical Group</em>. He
-              is also a committed philanthropist, leading community initiatives through the
-              Rotary Club of Chandivali Mumbai, the Nirvana Foundation, and the annual Daan
-              Utsav Grain Collection Drive supporting tribal families in rural Maharashtra.
-            </p>
-            <p>
-              At present, he is a member at the Rotary Club of Mumbai Parleshwar.
+              Beyond business, Sanjay is a wildlife enthusiast, Amateur wildlife
+              photographer, conservation supporter, amateur singer, and founder of{' '}
+              <em>Nirvana Musical Group</em>. He is also a committed philanthropist,
+              leading community initiatives through the Rotary Club of Mumbai Parleshwar.
             </p>
             <p className="author__quote">
               <em>“Life is one, live it to the fullest.”</em>
