@@ -47,23 +47,6 @@ export default function Footer({ onNavigate }: FooterProps) {
               </li>
             </ul>
           </div>
-
-          <div className="footer__newsletter">
-            <h4 className="footer__heading">Newsletter</h4>
-            <p className="footer__desc">
-              Subscribe to receive field notes and new print releases.
-            </p>
-            <form
-              className="footer__form"
-              onSubmit={(e) => {
-                e.preventDefault();
-                alert("Subscribed!");
-              }}
-            >
-              <input type="email" placeholder="Email address" required />
-              <button type="submit">→</button>
-            </form>
-          </div>
         </div>
 
         <nav className="footer__legal" aria-label="Legal">

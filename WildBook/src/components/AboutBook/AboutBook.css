@@ -4,7 +4,7 @@
 
 .about-book__inner {
   padding-top: var(--section-padding);
-  padding-bottom: var(--section-padding);
+  padding-bottom: clamp(30px, 4vw, 60px);
 }
 
 .about-book__section-label {
