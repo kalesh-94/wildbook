@@ -11,18 +11,16 @@ export default function AboutBook() {
         <span className="section-label about-book__section-label">About the Book</span>
 
         <div className="about-book__grid">
-        {/* Left - Book Image */}
-        <div className="about-book__image-wrapper">
-          <div className="about-book__image-container">
-            <img
-              src="/images/cover1.jpeg"
-              alt="TentNo9 — book cover"
-              className="about-book__image"
-            />
-            <div className="about-book__badge">
-              <span className="about-book__badge-label">First Edition</span>
-              <span className="about-book__badge-text">Signed</span>
+        {/* Left - 3D Book Mockup (moved from the old Book Preview section) */}
+        <div className="about-book__book-3d">
+          <div className="about-book__book-wrapper">
+            <div className="about-book__book">
+              <div className="about-book__book-cover">
+                <img src="/book_cover.jpeg" alt="TentNo9 book cover" />
+                <div className="about-book__book-spine" />
+              </div>
             </div>
+            <div className="about-book__book-shadow" />
           </div>
         </div>
 

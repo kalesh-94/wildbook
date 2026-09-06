@@ -14,7 +14,6 @@ import Loader from './components/Loader/Loader';
 import Navbar from './components/Navbar/Navbar';
 import Hero from './components/Hero/Hero';
 import AboutBook from './components/AboutBook/AboutBook';
-import BookShowcase from './components/BookShowcase/BookShowcase';
 import Gallery from './components/Gallery/Gallery';
 import Testimonials from './components/Testimonials/Testimonials';
 import Shop from './components/Shop/Shop';
@@ -92,7 +91,6 @@ function MainLayout() {
         <main>
           <Hero onNavigate={handleNavigate} />
           <AboutBook />
-          <BookShowcase />
           <Gallery />
           <Shop />
           <Testimonials />
