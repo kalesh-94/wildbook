@@ -45,15 +45,6 @@ export default function AboutBook() {
             Not a guidebook. Not polished for spectacle. Just the wild, exactly as it
             revealed itself.
           </p>
-          <p
-            className="about-book__description"
-            style={{ borderLeft: '2px solid var(--color-gold)', paddingLeft: '1rem', fontStyle: 'italic' }}
-          >
-            This book exists because of one guide, Alfonso, who said at a departing airstrip:
-            "When you die, your stories die with you. Leave them behind for wildlife lovers
-            to enjoy."
-          </p>
-
           {/* Book Details Grid */}
           <div className="about-book__details">
             <div className="about-book__detail">
@@ -74,9 +65,6 @@ export default function AboutBook() {
             </div>
           </div>
 
-          <button className="btn-ghost" onClick={() => document.getElementById('shop-section')?.scrollIntoView({ behavior: 'smooth' })}>
-            Read the full story <span className="arrow">↗</span>
-          </button>
         </div>
         </div>
       </div>

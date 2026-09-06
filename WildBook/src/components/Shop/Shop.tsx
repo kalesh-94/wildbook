@@ -22,7 +22,6 @@ export default function Shop() {
   const { ref, isVisible } = useScrollAnimation(0.1);
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
-  const [activeImage, setActiveImage] = useState(0);
   const [pinCode, setPinCode] = useState('');
   // ok: true = deliverable (green), false = not deliverable / invalid (red), null = checking
   const [deliveryInfo, setDeliveryInfo] = useState<{ msg: string; ok: boolean | null } | null>(null);
@@ -89,21 +88,10 @@ export default function Shop() {
           <div className="shop__images">
             <div className="shop__main-image">
               <img
-                src={productImages[activeImage]}
+                src={productImages[0]}
                 alt="TentNo9 Book Cover"
                 className="shop__main-img"
               />
-            </div>
-            <div className="shop__thumbnails">
-              {productImages.map((img, index) => (
-                <button
-                  key={index}
-                  className={`shop__thumbnail ${index === activeImage ? 'shop__thumbnail--active' : ''}`}
-                  onClick={() => setActiveImage(index)}
-                >
-                  <img src={img} alt={`Product view ${index + 1}`} />
-                </button>
-              ))}
             </div>
           </div>
 
