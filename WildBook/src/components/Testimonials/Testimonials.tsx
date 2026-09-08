@@ -269,30 +269,17 @@ export default function Testimonials() {
             </p>
 
             <form className="testimonials__form" onSubmit={handleSubmitReview}>
-              <div className="testimonials__form-grid">
-                <div className="form-group">
-                  <label htmlFor="review-name">Your Name</label>
-                  <input
-                    id="review-name"
-                    type="text"
-                    maxLength={120}
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="e.g. Aarti Menon"
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label htmlFor="review-role">Title / Role <span className="testimonials__optional">(optional)</span></label>
-                  <input
-                    id="review-role"
-                    type="text"
-                    maxLength={120}
-                    value={form.role}
-                    onChange={(e) => setForm({ ...form, role: e.target.value })}
-                    placeholder="e.g. Wildlife Enthusiast"
-                  />
-                </div>
+              <div className="form-group">
+                <label htmlFor="review-name">Your Name</label>
+                <input
+                  id="review-name"
+                  type="text"
+                  maxLength={120}
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  placeholder="e.g. Aarti Menon"
+                  required
+                />
               </div>
 
               <div className="form-group">
