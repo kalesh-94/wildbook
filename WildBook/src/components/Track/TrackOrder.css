@@ -4,17 +4,26 @@
   padding: 3rem 0 5rem;
 }
 .track-inner { max-width: 720px; }
-.track-back { margin-bottom: 1.4rem; }
+/* Back to Home on its own line (top-left) so it never overlaps the label. */
+.track-back { display: block; width: fit-content; margin-bottom: 1.6rem; }
 
+/* Centered header. */
+.track-inner .section-label { display: block; text-align: center; }
 .track-title {
   font-family: var(--font-serif);
   color: var(--color-text-heading);
   font-size: 2.4rem;
   line-height: 1.1;
   margin: 0.4rem 0 0.5rem;
+  text-align: center;
 }
 .track-title em { font-style: italic; color: var(--color-gold); }
-.track-sub { color: var(--color-text-secondary); font-size: 0.98rem; margin-bottom: 2rem; }
+.track-sub {
+  color: var(--color-text-secondary);
+  font-size: 0.98rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
 
 /* Phone form */
 .track-form {
