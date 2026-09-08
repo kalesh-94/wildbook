@@ -37,7 +37,7 @@ export default function AboutBook() {
             "TentNo9" is Sanjay Rohida's raw, personal
             account of solo wildlife encounters — from Ranthambore in 2011 to the Maasai
             Mara in 2025. Thirty chapters. Thirty unforgettable moments. A tiger 40 to 50
-            metres away. A lion at the tent door at midnight. The Great Mara Crossing and its heartbreak.
+            metres away. A lion at the tent door in midnight. The Great Mara Crossing and its heartbreak.
           </p>
           <p className="about-book__description">
             Not a guidebook. Not polished for spectacle. Just the wild, exactly as it
