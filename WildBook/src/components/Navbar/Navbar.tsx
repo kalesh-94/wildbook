@@ -40,7 +40,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
     { id: 'book', label: 'The Book' },
     { id: 'gallery', label: 'Gallery' },
     { id: 'shop', label: 'Shop' },
-    { id: 'voices', label: 'Voices' },
+    { id: 'voices', label: 'Reviews' },
     { id: 'author', label: 'Author' },
     { id: 'contact', label: 'Contact' },
   ];

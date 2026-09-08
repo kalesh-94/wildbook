@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { API_URL } from '../../config';
 import './Testimonials.css';
@@ -46,6 +46,16 @@ export default function Testimonials() {
   const { ref, isVisible } = useScrollAnimation(0.1);
   const [activeIndex, setActiveIndex] = useState(0);
   const [testimonials, setTestimonials] = useState<Review[]>(fallbackTestimonials);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  // Manual carousel: scroll the track one card left/right on button click.
+  const scrollByCard = (dir: number) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const card = track.querySelector('.testimonials__card') as HTMLElement | null;
+    const amount = card ? card.offsetWidth + 24 : track.clientWidth * 0.85;
+    track.scrollBy({ left: dir * amount, behavior: 'smooth' });
+  };
 
   // "Add your Voice" modal + form state
   const [showForm, setShowForm] = useState(false);
@@ -185,21 +195,38 @@ export default function Testimonials() {
     <section className="testimonials section" id="voices-section">
       <div className={`testimonials__inner container fade-in ${isVisible ? 'visible' : ''}`} ref={ref}>
         <div className="testimonials__header">
-          <span className="section-label">Reader Voices</span>
+          <span className="section-label">Reader Reviews</span>
           <h2 className="section-title">
             What readers <em>are saying</em>
           </h2>
           <button type="button" className="btn btn-primary testimonials__add-btn" onClick={openForm}>
-            <span className="testimonials__add-icon">＋</span> Add your Voice
+            <span className="testimonials__add-icon">＋</span> Add your Review
           </button>
         </div>
 
-        {/* Testimonial Cards — static grid up to 4, moving marquee beyond that */}
+        {/* Testimonial Cards — static grid up to 4, manual carousel beyond that */}
         {isMarquee ? (
-          <div className="testimonials__marquee">
-            <div className="testimonials__track">
+          <div className="testimonials__carousel">
+            <div className="testimonials__carousel-track" ref={trackRef}>
               {testimonials.map((t, i) => renderCard(t, i, true, false))}
-              {testimonials.map((t, i) => renderCard(t, i, true, true))}
+            </div>
+            <div className="testimonials__carousel-nav">
+              <button
+                type="button"
+                className="testimonials__nav-btn"
+                onClick={() => scrollByCard(-1)}
+                aria-label="Previous reviews"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="testimonials__nav-btn"
+                onClick={() => scrollByCard(1)}
+                aria-label="Next reviews"
+              >
+                ›
+              </button>
             </div>
           </div>
         ) : (
@@ -235,7 +262,7 @@ export default function Testimonials() {
             >
               ×
             </button>
-            <span className="section-label">Reader Voices</span>
+            <span className="section-label">Reader Reviews</span>
             <h3 className="testimonials__modal-title">Share your <em>experience</em></h3>
             <p className="testimonials__modal-sub">
               Tell fellow readers what this book meant to you.
