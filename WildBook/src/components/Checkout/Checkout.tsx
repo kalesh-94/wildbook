@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
 import { API_URL } from '../../config';
+import CheckoutSuccess from './CheckoutSuccess';
 import './Checkout.css';
 
 export default function Checkout() {
@@ -24,6 +25,8 @@ export default function Checkout() {
   const [shippingFee, setShippingFee] = useState<number | null>(null);
   const [shippingMsg, setShippingMsg] = useState('');
   const [serviceable, setServiceable] = useState<boolean | null>(null);
+  // Set after a verified payment -> shows the Thank You screen in place of the form.
+  const [success, setSuccess] = useState<{ orderNumber: string; total: number; itemLabel: string } | null>(null);
 
   useEffect(() => {
     if (items.length === 0) {
@@ -177,9 +180,15 @@ export default function Checkout() {
             const verifyData = await verifyRes.json();
             
             if (verifyRes.ok) {
-              alert("Payment Successful! Order securely saved.");
+              // Capture order details before clearing the cart, then show Thank You.
+              const itemLabel = items.map((it) => `${it.title} × ${it.quantity}`).join(' · ');
+              setSuccess({
+                orderNumber: orderData.order_number,
+                total: orderData.amount / 100,
+                itemLabel,
+              });
               clearCart();
-              navigate("/");
+              window.scrollTo(0, 0);
             } else {
               alert("Payment verification failed: " + verifyData.detail);
             }
@@ -210,6 +219,19 @@ export default function Checkout() {
   };
 
   const computedTotal = totalPrice + (shippingFee ?? 0);
+
+  // After a verified payment, show the Thank You screen (cart is now empty).
+  if (success) {
+    return (
+      <CheckoutSuccess
+        orderNumber={success.orderNumber}
+        total={success.total}
+        itemLabel={success.itemLabel}
+        onTrack={() => navigate('/account')}
+        onHome={() => navigate('/')}
+      />
+    );
+  }
 
   if (items.length === 0) return null;
 
