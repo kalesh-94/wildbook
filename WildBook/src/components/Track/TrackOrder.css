@@ -1,0 +1,158 @@
+.track-page {
+  min-height: 100vh;
+  background: var(--color-bg-primary);
+  padding: 3rem 0 5rem;
+}
+.track-inner { max-width: 720px; }
+.track-back { margin-bottom: 1.4rem; }
+
+.track-title {
+  font-family: var(--font-serif);
+  color: var(--color-text-heading);
+  font-size: 2.4rem;
+  line-height: 1.1;
+  margin: 0.4rem 0 0.5rem;
+}
+.track-title em { font-style: italic; color: var(--color-gold); }
+.track-sub { color: var(--color-text-secondary); font-size: 0.98rem; margin-bottom: 2rem; }
+
+/* Phone form */
+.track-form {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+.track-input {
+  flex: 1;
+  min-width: 200px;
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm, 8px);
+  color: var(--color-text-primary);
+  padding: 0.9rem 1.1rem;
+  font-size: 1rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.05em;
+}
+.track-input:focus { outline: none; border-color: var(--color-gold); }
+.track-btn { white-space: nowrap; }
+
+.track-error { color: var(--color-error); font-size: 0.88rem; margin-top: 0.9rem; }
+
+.track-empty {
+  margin-top: 2.5rem;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+.track-empty-hint { font-size: 0.85rem; color: var(--color-text-muted); margin-top: 0.4rem; }
+
+.track-results { margin-top: 2.2rem; }
+.track-count {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+/* Order card */
+.track-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md, 14px);
+  padding: 1.5rem 1.6rem;
+  margin-bottom: 1.4rem;
+}
+.track-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.track-order-no {
+  display: block;
+  font-family: 'Courier New', monospace;
+  color: var(--color-gold-light);
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+.track-order-date { font-size: 0.78rem; color: var(--color-text-muted); }
+
+.track-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+.track-badge--gold { background: var(--color-gold-bg); color: var(--color-gold); border: 1px solid var(--color-border); }
+.track-badge--green { background: rgba(76, 175, 80, 0.12); color: var(--color-success); border: 1px solid rgba(76, 175, 80, 0.3); }
+.track-badge--red { background: rgba(239, 83, 80, 0.12); color: var(--color-error); border: 1px solid rgba(239, 83, 80, 0.3); }
+.track-badge--neutral { background: rgba(255, 255, 255, 0.05); color: var(--color-text-secondary); border: 1px solid var(--color-border-light); }
+
+/* Fields */
+.track-fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.4rem 0 1.6rem;
+}
+.track-field { display: flex; flex-direction: column; gap: 0.25rem; }
+.track-field-label { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); }
+.track-field-value { font-size: 0.92rem; color: var(--color-text-primary); }
+.track-mono { font-family: 'Courier New', monospace; color: var(--color-gold-light); font-size: 0.85rem; word-break: break-all; }
+
+/* Progress bar */
+.track-progress {
+  display: flex;
+  margin-top: 0.5rem;
+}
+.track-step {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.track-line {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--color-border-light);
+}
+.track-line--done { background: var(--color-gold); }
+.track-step--green .track-line--done { background: var(--color-success); }
+.track-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-bg-card);
+  border: 2px solid var(--color-border-light);
+  z-index: 1;
+  margin-bottom: 0.5rem;
+}
+.track-step--done .track-dot { border-color: var(--color-gold); background: var(--color-gold); }
+.track-step--green.track-step--done .track-dot { border-color: var(--color-success); background: var(--color-success); }
+.track-step-label { font-size: 0.72rem; color: var(--color-text-muted); }
+.track-step--done .track-step-label { color: var(--color-text-secondary); }
+
+.track-cancelled {
+  color: var(--color-error);
+  font-size: 0.9rem;
+  padding: 0.6rem 0;
+}
+
+.track-live-btn { margin-top: 1.5rem; display: inline-flex; }
+
+@media (max-width: 560px) {
+  .track-title { font-size: 1.9rem; }
+  .track-fields { grid-template-columns: 1fr; gap: 0.7rem; }
+  .track-step-label { font-size: 0.62rem; }
+}

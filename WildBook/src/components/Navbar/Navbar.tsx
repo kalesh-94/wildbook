@@ -26,6 +26,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
     { id: 'voices', label: 'Reviews' },
     { id: 'author', label: 'Author' },
     { id: 'contact', label: 'Contact' },
+    { id: 'track', label: 'Track Order', route: '/track' },
   ];
 
   const handleNav = (id: string, route?: string) => {

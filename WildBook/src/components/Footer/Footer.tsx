@@ -48,6 +48,9 @@ export default function Footer({ onNavigate }: FooterProps) {
               <li>
                 <button onClick={() => onNavigate("contact")}>Contact</button>
               </li>
+              <li>
+                <Link to="/track" className="footer__quick-link">Track Order</Link>
+              </li>
             </ul>
           </div>
         </div>

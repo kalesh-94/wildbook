@@ -49,15 +49,19 @@
   gap: 0.8rem;
 }
 
-.footer__links button {
+.footer__links button,
+.footer__quick-link {
   color: var(--color-text-secondary);
   font-size: 0.9rem;
   transition: color var(--transition-fast);
   padding: 0;
   text-align: left;
+  text-decoration: none;
+  display: inline-block;
 }
 
-.footer__links button:hover {
+.footer__links button:hover,
+.footer__quick-link:hover {
   color: var(--color-gold);
 }
 

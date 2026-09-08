@@ -16,6 +16,7 @@ import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp/FloatingWhatsApp';
 import Checkout from './components/Checkout/Checkout';
+import TrackOrder from './components/Track/TrackOrder';
 import AdminLogin from './components/Admin/AdminLogin';
 import AdminDashboard from './components/Admin/AdminDashboard';
 
@@ -109,8 +110,9 @@ function App() {
       <Route path="/terms" element={<LegalPage slug="terms" />} />
       <Route path="/refund-cancellation" element={<LegalPage slug="refund" />} />
       <Route path="/shipping" element={<LegalPage slug="shipping" />} />
+      {/* Public order tracking — phone-based, no login */}
+      <Route path="/track" element={<TrackOrder />} />
       {/* Retired customer account routes -> home (kept as redirects so old links don't 404) */}
-      <Route path="/track" element={<Navigate to="/" replace />} />
       <Route path="/account" element={<Navigate to="/" replace />} />
       <Route path="/profile" element={<Navigate to="/" replace />} />
       <Route path="/reset-password" element={<Navigate to="/" replace />} />
