@@ -68,10 +68,10 @@ const galleryImages = [
 
   // --- New wildlife captures (optimized) ---
   { src: '/images/gallery/animals1.jpg', title: 'Eyes of the Wild', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'large' },
-  { src: '/images/gallery/animals2.jpg', title: 'Quiet Majesty', location: 'Ranthambore, India', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/animals2.jpg', title: 'Quiet Majesty', location: 'Ranthambore, India', category: 'Birds', size: 'medium' },
   { src: '/images/gallery/animals3.jpg', title: 'The Open Plains', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'wide' },
   { src: '/images/gallery/animals4.jpg', title: 'Stillness', location: 'Kaziranga, India', category: 'Mammals', size: 'medium' },
-  { src: '/images/gallery/animals7.jpg', title: 'Wild Horizon', location: 'Bandhavgarh, India', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/animals7.jpg', title: 'Wild Horizon', location: 'Bandhavgarh, India', category: 'Birds', size: 'medium' },
 
   // --- Birds ---
   { src: '/images/gallery/owl.jpg', title: 'Night Watch', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
