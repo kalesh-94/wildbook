@@ -40,6 +40,9 @@ export default function Footer({ onNavigate }: FooterProps) {
                 <button onClick={() => onNavigate("shop")}>Shop</button>
               </li>
               <li>
+                <button onClick={() => onNavigate("voices")}>Reviews</button>
+              </li>
+              <li>
                 <button onClick={() => onNavigate("author")}>Author</button>
               </li>
               <li>
