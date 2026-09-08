@@ -26,25 +26,9 @@ const steps: DriveStep[] = [
     popover: {
       title: '1. Buy the Book',
       description:
-        'Choose your quantity, then tap <b>Add to Cart</b> or <b>Buy Now</b>. It’s a signed First Edition, delivered to your door.',
+        'Choose your quantity, then tap <b>Buy Now</b> to check out securely (UPI, cards, net banking). It’s a signed First Edition, delivered to your door.',
       side: 'top',
       align: 'center',
-    },
-  },
-  {
-    element: '#cart-button',
-    onHighlightStarted: (el) => {
-      el?.classList.add('tour-glow');
-    },
-    onDeselected: (el) => {
-      el?.classList.remove('tour-glow');
-    },
-    popover: {
-      title: 'Your Cart',
-      description:
-        'Your items collect here. Open the cart and hit <b>Proceed to Checkout</b> to pay securely (UPI, cards, net banking).',
-      side: 'bottom',
-      align: 'end',
     },
   },
   {

@@ -3,12 +3,6 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 import { maybeStartWelcomeTour, startWelcomeTour } from './tour/welcomeTour';
 
-import { CartProvider } from './context/CartContext';
-import { AuthProvider } from './context/AuthContext';
-import AuthModal from './components/Auth/AuthModal';
-import ResetPassword from './components/Auth/ResetPassword';
-import MyOrders from './components/Account/MyOrders';
-import MyProfile from './components/Account/MyProfile';
 import LegalPage from './components/Legal/LegalPage';
 import Loader from './components/Loader/Loader';
 import Navbar from './components/Navbar/Navbar';
@@ -20,7 +14,6 @@ import Shop from './components/Shop/Shop';
 import Author from './components/Author/Author';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
-import Cart from './components/Cart/Cart';
 import FloatingWhatsApp from './components/FloatingWhatsApp/FloatingWhatsApp';
 import Checkout from './components/Checkout/Checkout';
 import AdminLogin from './components/Admin/AdminLogin';
@@ -99,7 +92,6 @@ function MainLayout() {
         </main>
 
         <Footer onNavigate={handleNavigate} />
-        <Cart />
       </div>
       <FloatingWhatsApp />
     </>
@@ -108,29 +100,24 @@ function MainLayout() {
 
 function App() {
   return (
-    <AuthProvider>
-      <CartProvider>
-        <Routes>
-          <Route path="/" element={<MainLayout />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/reset-password" element={<ResetPassword />} />
-          <Route path="/account" element={<MyOrders />} />
-          <Route path="/profile" element={<MyProfile />} />
-          {/* Legal / policy pages — one consolidated page; named routes scroll to their section */}
-          <Route path="/policies" element={<LegalPage />} />
-          <Route path="/privacy" element={<LegalPage slug="privacy" />} />
-          <Route path="/terms" element={<LegalPage slug="terms" />} />
-          <Route path="/refund-cancellation" element={<LegalPage slug="refund" />} />
-          <Route path="/shipping" element={<LegalPage slug="shipping" />} />
-          {/* Old guest track page retired -> use the logged-in My Orders tracking */}
-          <Route path="/track" element={<Navigate to="/account" replace />} />
-          <Route path="/admin" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
-        </Routes>
-        {/* Global auth modal — opened from Navbar / checkout gate */}
-        <AuthModal />
-      </CartProvider>
-    </AuthProvider>
+    <Routes>
+      <Route path="/" element={<MainLayout />} />
+      <Route path="/checkout" element={<Checkout />} />
+      {/* Legal / policy pages — one consolidated page; named routes scroll to their section */}
+      <Route path="/policies" element={<LegalPage />} />
+      <Route path="/privacy" element={<LegalPage slug="privacy" />} />
+      <Route path="/terms" element={<LegalPage slug="terms" />} />
+      <Route path="/refund-cancellation" element={<LegalPage slug="refund" />} />
+      <Route path="/shipping" element={<LegalPage slug="shipping" />} />
+      {/* Retired customer account routes -> home (kept as redirects so old links don't 404) */}
+      <Route path="/track" element={<Navigate to="/" replace />} />
+      <Route path="/account" element={<Navigate to="/" replace />} />
+      <Route path="/profile" element={<Navigate to="/" replace />} />
+      <Route path="/reset-password" element={<Navigate to="/" replace />} />
+      {/* Admin — auth REQUIRED (separate from customers) */}
+      <Route path="/admin" element={<AdminLogin />} />
+      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+    </Routes>
   );
 }
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
-import { useCart } from '../../context/CartContext';
 import { API_URL } from '../../config';
 import './Shop.css';
 
@@ -14,13 +14,12 @@ const productImages = [
 // Fallbacks used only if the backend is unreachable — keeps the section rendering.
 const FALLBACK_PRICE = 2499;
 const FALLBACK_ORIGINAL = 3499;
-const FALLBACK_TITLE = 'TentNo9 — First Edition (Signed)';
 const FALLBACK_DESCRIPTION =
   '188 pages · 210+ photographs · Acid-free archival paper · Hardcover with gold foil stamping · Includes a handwritten note from the author.';
 
 export default function Shop() {
   const { ref, isVisible } = useScrollAnimation(0.1);
-  const { addItem } = useCart();
+  const navigate = useNavigate();
   const [quantity, setQuantity] = useState(1);
   const [pinCode, setPinCode] = useState('');
   // ok: true = deliverable (green), false = not deliverable / invalid (red), null = checking
@@ -39,23 +38,11 @@ export default function Shop() {
 
   const price = book?.price ?? FALLBACK_PRICE;
   const originalPrice = book?.original_price ?? FALLBACK_ORIGINAL;
-  const title = book?.title ?? FALLBACK_TITLE;
   const description = book?.description ?? FALLBACK_DESCRIPTION;
 
-  const handleAddToCart = () => {
-    for (let i = 0; i < quantity; i++) {
-      addItem({
-        id: 'echoes-of-the-wild-book',
-        title,
-        price,
-        image: productImages[0],
-      });
-    }
-  };
-
   const handleBuyNow = () => {
-    handleAddToCart();
-    // In production, this would redirect to checkout
+    // Direct checkout — no cart. Pass the chosen quantity to the checkout page.
+    navigate('/checkout', { state: { quantity } });
   };
 
   const checkDelivery = async () => {
@@ -137,14 +124,6 @@ export default function Shop() {
 
             {/* Actions */}
             <div className="shop__actions">
-              <button className="btn btn-outline shop__add-cart" onClick={handleAddToCart} id="add-to-cart">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
-                  <line x1="3" y1="6" x2="21" y2="6" />
-                  <path d="M16 10a4 4 0 01-8 0" />
-                </svg>
-                Add to Cart
-              </button>
               <button className="btn btn-primary shop__buy-now" onClick={handleBuyNow} id="buy-now">
                 Buy Now
               </button>

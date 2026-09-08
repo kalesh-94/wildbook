@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useCart } from '../../context/CartContext';
-import { useAuth } from '../../context/AuthContext';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { API_URL } from '../../config';
 import CheckoutSuccess from './CheckoutSuccess';
 import './Checkout.css';
 
 export default function Checkout() {
-  const { items, totalPrice, clearCart } = useCart();
-  const { isAuthenticated, user, openAuth, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  // Direct checkout: quantity comes from "Buy Now"; the book is fetched below.
+  const quantity = Math.max(1, Number((location.state as { quantity?: number } | null)?.quantity) || 1);
+  const [book, setBook] = useState<{ title: string; price: number } | null>(null);
 
   const [shipping, setShipping] = useState({
     name: '',
@@ -28,30 +28,15 @@ export default function Checkout() {
   // Set after a verified payment -> shows the Thank You screen in place of the form.
   const [success, setSuccess] = useState<{ orderNumber: string; total: number; itemLabel: string } | null>(null);
 
+  // Load the live product (server-authoritative price/title) for the summary.
   useEffect(() => {
-    if (items.length === 0) {
-      navigate('/');
-    }
-  }, [items, navigate]);
-
-  // Require login to checkout — open the auth modal if not logged in.
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      openAuth();
-    }
-  }, [authLoading, isAuthenticated, openAuth]);
-
-  // Prefill shipping from the logged-in profile (without overwriting edits).
-  useEffect(() => {
-    if (user) {
-      setShipping(prev => ({
-        ...prev,
-        name: prev.name || user.full_name || '',
-        email: prev.email || user.email || '',
-        phone: prev.phone || user.phone || '',
-      }));
-    }
-  }, [user]);
+    let cancelled = false;
+    fetch(`${API_URL}/api/book`)
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => { if (!cancelled) setBook({ title: d.title, price: d.price }); })
+      .catch(() => { if (!cancelled) setBook({ title: 'TentNo9 — First Edition (Signed)', price: 0 }); });
+    return () => { cancelled = true; };
+  }, []);
 
   // Fetch the live delivery fee when a valid 6-digit PIN is entered.
   useEffect(() => {
@@ -135,17 +120,13 @@ export default function Checkout() {
     try {
       // 1. Ask Backend to create Razorpay Order.
       // Send the user token so the order links to the logged-in account.
-      const token = localStorage.getItem('user_token');
       const orderResponse = await fetch(`${API_URL}/api/checkout/create-order`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          items,
+          items: apiItems,
           shipping,
-          total_price: totalPrice
+          total_price: computedTotal
         })
       });
       const orderData = await orderResponse.json();
@@ -172,22 +153,19 @@ export default function Checkout() {
                 razorpay_order_id: response.razorpay_order_id,
                 razorpay_payment_id: response.razorpay_payment_id,
                 razorpay_signature: response.razorpay_signature,
-                items,
+                items: apiItems,
                 shipping,
-                total_price: totalPrice
+                total_price: computedTotal
               })
             });
             const verifyData = await verifyRes.json();
             
             if (verifyRes.ok) {
-              // Capture order details before clearing the cart, then show Thank You.
-              const itemLabel = items.map((it) => `${it.title} × ${it.quantity}`).join(' · ');
               setSuccess({
                 orderNumber: orderData.order_number,
                 total: orderData.amount / 100,
-                itemLabel,
+                itemLabel: `${title} × ${quantity}`,
               });
-              clearCart();
               window.scrollTo(0, 0);
             } else {
               alert("Payment verification failed: " + verifyData.detail);
@@ -218,33 +196,30 @@ export default function Checkout() {
     }
   };
 
-  const computedTotal = totalPrice + (shippingFee ?? 0);
+  const PRODUCT_IMAGE = '/book_cover.jpeg';
+  const title = book?.title ?? 'TentNo9 — First Edition (Signed)';
+  const unitPrice = book?.price ?? 0;
+  const subtotal = unitPrice * quantity;
+  const apiItems = [{ id: 'echoes-of-the-wild-book', title, price: unitPrice, quantity, image: PRODUCT_IMAGE }];
+  const computedTotal = subtotal + (shippingFee ?? 0);
 
-  // After a verified payment, show the Thank You screen (cart is now empty).
+  // After a verified payment, show the Thank You screen.
   if (success) {
     return (
       <CheckoutSuccess
         orderNumber={success.orderNumber}
         total={success.total}
         itemLabel={success.itemLabel}
-        onTrack={() => navigate('/account')}
         onHome={() => navigate('/')}
       />
     );
   }
 
-  if (items.length === 0) return null;
-
-  // Auth gate: don't show the checkout form until the user is logged in.
-  if (!isAuthenticated) {
+  // Wait for the live product price before showing the form.
+  if (!book) {
     return (
       <div className="checkout-page container section fade-in visible">
-        <div className="checkout-auth-gate">
-          <h2>Please log in to continue</h2>
-          <p>You need an account to complete your purchase. It only takes a moment.</p>
-          <button className="btn btn-primary" onClick={() => openAuth()}>Login / Sign Up</button>
-          <button className="btn-ghost" onClick={() => navigate('/')}>‹ Back to Home</button>
-        </div>
+        <div className="checkout-auth-gate"><p>Loading…</p></div>
       </div>
     );
   }
@@ -309,20 +284,18 @@ export default function Checkout() {
         <div className="checkout-summary">
           <h2>Order Summary</h2>
           <div className="summary-items">
-            {items.map(item => (
-              <div key={item.id} className="summary-item">
-                <img src={item.image} alt={item.title} />
-                <div className="summary-details">
-                  <h4>{item.title}</h4>
-                  <p>Qty: {item.quantity}</p>
-                  <p className="summary-price">₹{(item.price * item.quantity).toLocaleString()}</p>
-                </div>
+            <div className="summary-item">
+              <img src={PRODUCT_IMAGE} alt={title} />
+              <div className="summary-details">
+                <h4>{title}</h4>
+                <p>Qty: {quantity}</p>
+                <p className="summary-price">₹{subtotal.toLocaleString()}</p>
               </div>
-            ))}
+            </div>
           </div>
           <div className="summary-line">
             <span>Subtotal</span>
-            <span>₹{totalPrice.toLocaleString()}</span>
+            <span>₹{subtotal.toLocaleString()}</span>
           </div>
           <div className="summary-line">
             <span>Shipping</span>
