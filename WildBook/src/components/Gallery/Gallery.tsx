@@ -163,6 +163,7 @@ export default function Gallery() {
                 src={image.src}
                 alt={image.title}
                 loading="lazy"
+                decoding="async"
                 className="gallery__image"
               />
             </div>
