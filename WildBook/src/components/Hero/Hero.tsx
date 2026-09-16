@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './Hero.css';
+import Brand from '../Brand/Brand';
 
 interface HeroProps {
   onNavigate: (section: string) => void;
@@ -38,7 +39,7 @@ export default function Hero({ onNavigate }: HeroProps) {
       <div className={`hero__content ${loaded ? 'hero__content--visible' : ''}`}>
         {/* <span className="hero__label">A Wildlife Photography Book</span> */}
         <h1 className="hero__title">
-          Welcome to TentNo9
+          Welcome to <Brand />
         </h1>
         <p className="hero__subtitle">
           Premium Coffee Table Book.

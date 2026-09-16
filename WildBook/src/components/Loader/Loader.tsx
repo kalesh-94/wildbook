@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './Loader.css';
+import Brand from '../Brand/Brand';
 
 export default function Loader({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0);
@@ -37,7 +38,7 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
           ))}
         </div>
         <div className="loader__text">
-          <span className="loader__title">Welcome to TentNo9</span>
+          <span className="loader__title">Welcome to <Brand /></span>
           <div className="loader__bar">
             <div className="loader__bar-fill" style={{ width: `${progress}%` }} />
           </div>

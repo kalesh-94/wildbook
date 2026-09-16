@@ -1,0 +1,4 @@
+/* Gold "9" to match the book-cover wordmark (dark "TentNo" + gold "9"). */
+.brand-9 {
+  color: var(--color-gold);
+}

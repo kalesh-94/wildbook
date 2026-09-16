@@ -1,5 +1,6 @@
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import './AboutBook.css';
+import Brand from '../Brand/Brand';
 
 export default function AboutBook() {
   const { ref: sectionRef, isVisible } = useScrollAnimation(0.1);
@@ -27,14 +28,14 @@ export default function AboutBook() {
         {/* Right - Content */}
         <div className="about-book__content">
           <h2 className="section-title">
-            TentNo9
+            <Brand />
           </h2>
           <p className="about-book__tagline">
             What begins as a simple desire — to see a big cat in the wild — becomes a
             fourteen-year obsession across India and Africa.
           </p>
           <p className="about-book__description">
-            "TentNo9" is Sanjay Rohida's raw, personal
+            "<Brand />" is Sanjay Rohida's raw, personal
             account of solo wildlife encounters — from Ranthambore in 2011 to the Maasai
             Mara in 2025. Thirty chapters. Thirty unforgettable moments. A tiger 40 to 50
             metres away. A lion at the tent door in midnight. The Great Mara Crossing and its heartbreak.

@@ -1,5 +1,6 @@
 import "./Footer.css";
 import { Link } from "react-router-dom";
+import Brand from "../Brand/Brand";
 
 interface FooterProps {
   onNavigate: (section: string) => void;
@@ -16,7 +17,7 @@ export default function Footer({ onNavigate }: FooterProps) {
         <div className="footer__top">
           <div className="footer__brand">
             <h3 className="footer__logo">
-              TentNo9
+              <Brand />
             </h3>
             <p className="footer__desc">
               Premium Coffee Table Book.
@@ -61,7 +62,7 @@ export default function Footer({ onNavigate }: FooterProps) {
 
         <div className="footer__bottom">
           <p className="footer__copyright">
-            &copy; {new Date().getFullYear()} TentNo9. All rights
+            &copy; {new Date().getFullYear()} <Brand />. All rights
             reserved.
           </p>
           <div className="footer__social">

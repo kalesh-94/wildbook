@@ -1,4 +1,5 @@
 import './CheckoutSuccess.css';
+import Brand from '../Brand/Brand';
 
 const WHATSAPP_URL = 'https://wa.me/919809807575';
 
@@ -24,7 +25,7 @@ export default function CheckoutSuccess({ orderNumber, total, itemLabel, onHome 
         <h1 className="cosuccess__title">Thank <em>You!</em></h1>
         <p className="cosuccess__sub">
           Your order has been placed successfully. A confirmation email is on its way, and
-          we'll notify you the moment your copy of <strong>TentNo9</strong> ships.
+          we'll notify you the moment your copy of <strong><Brand /></strong> ships.
         </p>
 
         <div className="cosuccess__order">

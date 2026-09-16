@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { API_URL } from '../../config';
 import './Shop.css';
+import Brand from '../Brand/Brand';
 
 const productImages = [
   '/book_cover.jpeg',
@@ -86,7 +87,7 @@ export default function Shop() {
           <div className="shop__info">
             <span className="section-label">Shop</span>
             <h2 className="shop__title">
-              TentNo9
+              <Brand />
             </h2>
             <p className="shop__edition">First Edition · Signed · Hardbound</p>
 

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Navbar.css';
+import Brand from '../Brand/Brand';
 
 interface NavbarProps {
   onNavigate: (section: string) => void;
@@ -50,7 +51,7 @@ export default function Navbar({ onNavigate, activeSection }: NavbarProps) {
             </svg>
           </div>
           <span className="navbar__logo-text">
-            TentNo9
+            <Brand />
           </span>
         </button>
 
