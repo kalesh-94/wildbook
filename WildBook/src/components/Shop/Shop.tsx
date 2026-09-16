@@ -133,7 +133,7 @@ export default function Shop() {
             <div className="shop__delivery">
               <span className="shop__delivery-label">Delivery Estimate</span>
               <p className="shop__delivery-desc">
-                Enter your PIN code to check serviceability.
+                Enter your City PIN code to check serviceability.
               </p>
               <div className="shop__pin-input">
                 <input
