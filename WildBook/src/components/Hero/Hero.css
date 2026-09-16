@@ -76,6 +76,7 @@
   line-height: 1;
   color: var(--color-text-heading);
   margin-bottom: 2rem;
+  transition: color 0.35s ease;
 }
 
 .hero__title em {
@@ -87,6 +88,15 @@
 /* Home hero only — make the brand "9" a touch larger than the rest of the word. */
 .hero__title .brand-9 {
   font-size: 1.25em;
+  transition: color 0.35s ease;
+}
+
+/* Hover the whole line: white text -> gold, and the gold "9" -> white. */
+.hero__title:hover {
+  color: var(--color-gold);
+}
+.hero__title:hover .brand-9 {
+  color: var(--color-text-heading);
 }
 
 .hero__subtitle {
