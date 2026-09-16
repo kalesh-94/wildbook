@@ -84,6 +84,11 @@
   font-size: 0.85em;
 }
 
+/* Home hero only — make the brand "9" a touch larger than the rest of the word. */
+.hero__title .brand-9 {
+  font-size: 1.25em;
+}
+
 .hero__subtitle {
   font-size: clamp(1rem, 1.4vw, 1.2rem);
   color: var(--color-text-secondary);
