@@ -55,12 +55,20 @@ export default function AboutBook() {
               <span className="about-book__detail-value">14</span>
             </div>
             <div className="about-book__detail">
-              <span className="about-book__detail-label">Span</span>
+              <span className="about-book__detail-label">Year</span>
               <span className="about-book__detail-value">2011–2025</span>
             </div>
             <div className="about-book__detail">
-              <span className="about-book__detail-label">Publisher</span>
-              <span className="about-book__detail-value">Bhabad International Publication</span>
+              <span className="about-book__detail-label">Pages</span>
+              <span className="about-book__detail-value">198</span>
+            </div>
+            <div className="about-book__detail">
+              <span className="about-book__detail-label">Photographs</span>
+              <span className="about-book__detail-value">210+</span>
+            </div>
+            <div className="about-book__detail">
+              <span className="about-book__detail-label">Hard Bound Cover</span>
+              <span className="about-book__detail-value">170 GSM</span>
             </div>
           </div>
 
