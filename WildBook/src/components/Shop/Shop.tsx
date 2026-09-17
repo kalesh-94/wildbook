@@ -123,14 +123,8 @@ export default function Shop() {
               </button>
             </div>
 
-            {/* Actions */}
-            <div className="shop__actions">
-              <button className="btn btn-primary shop__buy-now" onClick={handleBuyNow} id="buy-now">
-                Buy Now
-              </button>
-            </div>
-
-            {/* Delivery Check */}
+            {/* Delivery Check — shown above Buy Now so the customer checks
+                serviceability before purchasing. */}
             <div className="shop__delivery">
               <span className="shop__delivery-label">Delivery Estimate</span>
               <p className="shop__delivery-desc">
@@ -160,6 +154,13 @@ export default function Shop() {
                   {deliveryInfo.msg}
                 </p>
               )}
+            </div>
+
+            {/* Actions */}
+            <div className="shop__actions">
+              <button className="btn btn-primary shop__buy-now" onClick={handleBuyNow} id="buy-now">
+                Buy Now
+              </button>
             </div>
 
             {/* Payment Info */}
