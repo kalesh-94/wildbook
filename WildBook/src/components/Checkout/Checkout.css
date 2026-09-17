@@ -136,3 +136,6 @@
 }
 .summary-line span:last-child { color: var(--color-text-heading, #f2f5f2); font-weight: 500; }
 .summary-note { color: #ef5350; font-size: 0.82rem; margin: 0.3rem 0 0; }
+
+/* Red asterisk marking required checkout fields. */
+.req-star { color: var(--color-error, #ef5350); }

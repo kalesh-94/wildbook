@@ -234,16 +234,16 @@ export default function Checkout() {
           <h2>Shipping Address</h2>
           <form className="checkout-form" onSubmit={handlePayment}>
             <div className="form-group">
-              <label>Full Name</label>
+              <label>Full Name <span className="req-star">*</span></label>
               <input type="text" name="name" value={shipping.name} onChange={handleInputChange} required />
             </div>
             <div className="form-grid">
               <div className="form-group">
-                <label>Email</label>
+                <label>Email <span className="req-star">*</span></label>
                 <input type="email" name="email" value={shipping.email} onChange={handleInputChange} required />
               </div>
               <div className="form-group">
-                <label>Phone</label>
+                <label>Mobile No. (10 digit mobile no) <span className="req-star">*</span></label>
                 <input
                   type="tel" name="phone" value={shipping.phone} onChange={handleInputChange}
                   required inputMode="numeric" maxLength={15}
@@ -257,21 +257,21 @@ export default function Checkout() {
               </div>
             </div>
             <div className="form-group">
-              <label>Address</label>
+              <label>Address <span className="req-star">*</span></label>
               <input type="text" name="address" value={shipping.address} onChange={handleInputChange} required />
             </div>
             <div className="form-grid">
               <div className="form-group">
-                <label>City</label>
+                <label>City <span className="req-star">*</span></label>
                 <input type="text" name="city" value={shipping.city} onChange={handleInputChange} required />
               </div>
               <div className="form-group">
-                <label>State</label>
+                <label>State <span className="req-star">*</span></label>
                 <input type="text" name="state" value={shipping.state} onChange={handleInputChange} required />
               </div>
             </div>
             <div className="form-group">
-              <label>PIN Code</label>
+              <label>PIN Code <span className="req-star">*</span></label>
               <input type="text" name="pincode" value={shipping.pincode} onChange={handleInputChange} required />
             </div>
             
