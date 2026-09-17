@@ -52,9 +52,9 @@
 
 .author__tagline {
   font-family: var(--font-serif);
-  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
   font-style: italic;
-  color: var(--color-text-muted);
+  color: var(--color-text-heading);
   margin-bottom: 2rem;
 }
 
