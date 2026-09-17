@@ -134,7 +134,9 @@ button {
 }
 
 .section {
-  padding: var(--section-padding) 0;
+  /* Small top padding so a nav-click lands close to the heading (no big empty
+     gap under the navbar); full bottom padding keeps sections separated. */
+  padding: clamp(24px, 3vw, 44px) 0 var(--section-padding);
 }
 
 .section-label {

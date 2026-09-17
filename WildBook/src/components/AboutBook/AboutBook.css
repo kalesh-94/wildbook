@@ -3,7 +3,9 @@
 }
 
 .about-book__inner {
-  padding-top: var(--section-padding);
+  /* `.section` already provides the top padding; keep only a small internal gap
+     here (was var(--section-padding), which double-padded this section). */
+  padding-top: 1rem;
   padding-bottom: clamp(30px, 4vw, 60px);
 }
 
