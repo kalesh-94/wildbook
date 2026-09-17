@@ -15,8 +15,8 @@ const productImages = [
 // Fallbacks used only if the backend is unreachable — keeps the section rendering.
 const FALLBACK_PRICE = 2499;
 const FALLBACK_ORIGINAL = 3499;
-const FALLBACK_DESCRIPTION =
-  '188 pages · 210+ photographs · Acid-free archival paper · Hardcover with gold foil stamping · Includes a handwritten note from the author.';
+// const FALLBACK_DESCRIPTION =
+  // '188 pages · 210+ photographs · Acid-free archival paper · Hardcover with gold foil stamping · Includes a handwritten note from the author.';
 
 export default function Shop() {
   const { ref, isVisible } = useScrollAnimation(0.1);
@@ -39,7 +39,7 @@ export default function Shop() {
 
   const price = book?.price ?? FALLBACK_PRICE;
   const originalPrice = book?.original_price ?? FALLBACK_ORIGINAL;
-  const description = book?.description ?? FALLBACK_DESCRIPTION;
+  // const description = book?.description ?? FALLBACK_DESCRIPTION;
 
   const handleBuyNow = () => {
     // Direct checkout — no cart. Pass the chosen quantity to the checkout page.
@@ -99,7 +99,7 @@ export default function Shop() {
               </span>
             </div>
 
-            <p className="shop__description">{description}</p>
+            {/* <p className="shop__description">{description}</p> */}
 
             <div className="shop__stock">
               <span className="shop__stock-dot" />

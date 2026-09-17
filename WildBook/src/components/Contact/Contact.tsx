@@ -72,12 +72,12 @@ export default function Contact() {
                 <a href="mailto:tentno09@gmail.com" className="contact__detail-value" style={{ fontFamily: "'Courier New', ui-monospace, monospace", letterSpacing: '0.04em' }}>tentno09@gmail.com</a>
               </div>
               <div className="contact__detail-item">
-                <span className="contact__detail-label">Phone</span>
+                <span className="contact__detail-label">Mobile No.</span>
                 <a href="tel:+919809807575" className="contact__detail-value" style={{ fontFamily: "'Courier New', ui-monospace, monospace", letterSpacing: '0.03em' }}>+91 9809807575</a>
               </div>
               <div className="contact__detail-item">
                 <span className="contact__detail-label">Studio</span>
-                <p className="contact__detail-value">304, Saurabh Building<br />Above Union Bank, near Popular Car Bazar, Andheri - Kurla Road, Andheri (E). <br /> Mumbai - 400093. India</p>
+                <p className="contact__detail-value">304, Saurabh Building<br />Above Union Bank, near Popular Car Bazar, Andheri - Kurla Road, Chakala, Andheri East. <br /> Mumbai - 400093. India</p>
               
               </div>
               
@@ -112,7 +112,7 @@ export default function Contact() {
                   <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required />
                 </div>
                 <div className="form-group">
-                  <label htmlFor="phone">Phone</label>
+                  <label htmlFor="phone">Mobile No.</label>
                   <input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleChange} />
                 </div>
               </div>

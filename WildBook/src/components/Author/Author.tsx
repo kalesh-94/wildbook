@@ -9,8 +9,8 @@ export default function Author() {
   const { ref, isVisible } = useScrollAnimation(0.1);
 
   const socialLinks = [
+     { name: 'WhatsApp', Icon: FaWhatsapp, url: WHATSAPP_URL },
     { name: 'Instagram', Icon: FaInstagram, url: 'https://www.instagram.com/tentno9/' },
-    { name: 'WhatsApp', Icon: FaWhatsapp, url: WHATSAPP_URL },
     { name: 'Facebook', Icon: FaFacebookF, url: 'https://www.facebook.com/profile.php?id=61590538935729' },
     { name: 'YouTube', Icon: FaYoutube, url: 'https://www.youtube.com/channel/UCLQ63M5hOxiP4_dHFz7XztQ' },
     { name: 'LinkedIn', Icon: FaLinkedinIn, url: 'https://www.linkedin.com/in/tentno-9-153215417/' },

@@ -66,6 +66,14 @@ export default function Footer({ onNavigate }: FooterProps) {
             reserved.
           </p>
           <div className="footer__social">
+             <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+            >
+              <FaWhatsapp />
+            </a>
             <a
               href="https://www.instagram.com/tentno9/"
               target="_blank"
@@ -73,15 +81,6 @@ export default function Footer({ onNavigate }: FooterProps) {
               aria-label="Instagram"
             >
               <FaInstagram />
-            </a>
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-            >
-              <FaWhatsapp />
             </a>
 
             <a
