@@ -41,6 +41,12 @@ export default function Shop() {
   const originalPrice = book?.original_price ?? FALLBACK_ORIGINAL;
   // const description = book?.description ?? FALLBACK_DESCRIPTION;
 
+  // Live line total — recomputes each render so the shown price tracks the
+  // quantity stepper. Unit price still comes from the backend (admin-editable),
+  // so this never affects the server-authoritative amount charged at checkout.
+  const lineTotal = price * quantity;
+  const lineOriginal = originalPrice * quantity;
+
   const handleBuyNow = () => {
     // Direct checkout — no cart. Pass the chosen quantity to the checkout page.
     navigate('/checkout', { state: { quantity } });
@@ -92,8 +98,8 @@ export default function Shop() {
             <p className="shop__edition">First Edition · Signed · Hardbound</p>
 
             <div className="shop__price-block">
-              <span className="shop__price">₹{price.toLocaleString()}</span>
-              <span className="shop__original-price">₹{originalPrice.toLocaleString()}</span>
+              <span className="shop__price">₹{lineTotal.toLocaleString()}</span>
+              <span className="shop__original-price">₹{lineOriginal.toLocaleString()}</span>
               <span className="shop__discount">
                 {Math.round((1 - price / originalPrice) * 100)}% OFF
               </span>
