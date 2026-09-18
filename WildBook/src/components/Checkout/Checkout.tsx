@@ -298,7 +298,7 @@ export default function Checkout() {
             <span>₹{subtotal.toLocaleString()}</span>
           </div>
           <div className="summary-line">
-            <span>Shipping</span>
+            <span>Shipping Charges</span>
             <span>
               {shippingFee !== null
                 ? `₹${shippingFee.toLocaleString()}`
@@ -306,7 +306,7 @@ export default function Checkout() {
                 ? '—'
                 : /^\d{6}$/.test(shipping.pincode)
                 ? 'Checking…'
-                : 'Enter PIN code'}
+                : '—'}
             </span>
           </div>
           {serviceable === false && shippingMsg && (
