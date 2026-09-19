@@ -98,6 +98,35 @@ const galleryImages = [
   { src: '/images/gallery/author6.jpg', title: 'Frames of Patience', location: 'In the Field', category: 'Author in Action', size: 'medium' },
   { src: '/images/gallery/author7.jpg', title: 'Into the Wilderness', location: 'On Location', category: 'Author in Action', size: 'wide' },
   { src: '/images/gallery/author8.jpg', title: 'The Storyteller', location: 'On Expedition', category: 'Author in Action', size: 'medium' },
+
+  // --- New feedback images (added Sep 2026) ---
+  // Mammals
+  { src: '/images/gallery/lions-pair.jpg', title: "The Pride's Bond", location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
+  { src: '/images/gallery/leopard.jpg', title: 'The Watchful Eye', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/white-rhino.jpg', title: 'Armoured Giant', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/black-rhino.jpg', title: 'The Black Rhino', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
+  { src: '/images/gallery/hyena.jpg', title: 'The Opportunist', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'tall' },
+  { src: '/images/gallery/hippo.jpg', title: 'River Guardian', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/buffalo.jpg', title: 'Old Warrior', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/baboon-tree.jpg', title: 'The Climber', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'tall' },
+  { src: '/images/gallery/dikdik.jpg', title: 'The Smallest Antelope', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/giraffe.jpg', title: 'Above the Canopy', location: 'Kapama, South Africa', category: 'Mammals', size: 'tall' },
+  { src: '/images/gallery/jackal.jpg', title: 'Black-backed Jackal', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'medium' },
+  { src: '/images/gallery/lion-male.jpg', title: "The King's Walk", location: 'Madikwe, South Africa', category: 'Mammals', size: 'tall' },
+  { src: '/images/gallery/giraffe-sunset.jpg', title: 'Silhouette at Dusk', location: 'Madikwe, South Africa', category: 'Mammals', size: 'wide' },
+  { src: '/images/gallery/warthogs.jpg', title: 'Warthog Siblings', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
+  { src: '/images/gallery/wildebeest.jpg', title: 'The Great Migration', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'wide' },
+  // Birds
+  { src: '/images/gallery/egyptian-goose.jpg', title: 'Egyptian Goose', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/grey-heron.jpg', title: 'Grey Heron', location: 'Maasai Mara, Kenya', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/hornbill.jpg', title: 'Yellow-billed Hornbill', location: 'Kapama, South Africa', category: 'Birds', size: 'medium' },
+  { src: '/images/gallery/guineafowl.jpg', title: 'Helmeted Guineafowl', location: 'Madikwe, South Africa', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/perched-bird.jpg', title: 'Perched at First Light', location: 'Madikwe, South Africa', category: 'Birds', size: 'tall' },
+  { src: '/images/gallery/superb-starling.jpg', title: 'Superb Starling', location: 'Serengeti, Tanzania', category: 'Birds', size: 'tall' },
+  // Author in Action
+  { src: '/images/gallery/author9.jpg', title: 'Beside the Mara', location: 'On Expedition', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author10.jpg', title: 'Weight of the Wild', location: 'On Expedition', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author11.jpg', title: 'The Long View', location: 'On Location', category: 'Author in Action', size: 'wide' },
 ];
 
 const categories = ['All', 'Mammals', 'Birds', 'Author in Action'];
