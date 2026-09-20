@@ -19,7 +19,6 @@ export default function Author() {
 
   return (
     <section className="author section" id="author-section">
-      <div className="glow-line" />
       <div className={`author__inner container fade-in ${isVisible ? 'visible' : ''}`} ref={ref}>
         {/* Author Photo */}
         <div className="author__image-wrapper">
