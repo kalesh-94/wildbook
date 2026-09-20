@@ -89,6 +89,21 @@
 .hero__title .brand-9 {
   font-size: 1.25em;
   transition: color 0.35s ease;
+  position: relative;
+}
+
+/* Lion's-paw accent on the hero "9" only (gold, background removed).
+   Sized/positioned in em so it scales with the title; tweak the two vars. */
+.hero__title .brand-9::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: var(--hero-paw-top, 0.2em);
+  width: var(--hero-paw-size, 0.4em);
+  aspect-ratio: 242 / 264;
+  transform: translateX(-50%);
+  background: url('/paw-gold.png') no-repeat center / contain;
+  pointer-events: none;
 }
 
 /* Hover the whole line: white text -> gold, and the gold "9" -> white. */
