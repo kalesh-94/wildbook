@@ -98,11 +98,11 @@
   content: '';
   position: absolute;
   left: 50%;
-  top: var(--hero-paw-top, 0.2em);
-  width: var(--hero-paw-size, 0.4em);
+  top: var(--hero-paw-top, 0.22em);
+  width: var(--hero-paw-size, 0.22em);
   aspect-ratio: 242 / 264;
   transform: translateX(-50%);
-  background: url('/paw-gold.png') no-repeat center / contain;
+  background: url('/paw-black.png') no-repeat center / contain;
   pointer-events: none;
 }
 
