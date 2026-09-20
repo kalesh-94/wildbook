@@ -98,8 +98,8 @@
   content: '';
   position: absolute;
   left: 50%;
-  top: var(--hero-paw-top, 0.22em);
-  width: var(--hero-paw-size, 0.22em);
+  top: var(--hero-paw-top, 0.34em);
+  width: var(--hero-paw-size, 0.18em);
   aspect-ratio: 242 / 264;
   transform: translateX(-50%);
   background: url('/paw-black.png') no-repeat center / contain;
