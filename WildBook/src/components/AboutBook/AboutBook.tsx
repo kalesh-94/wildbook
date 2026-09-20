@@ -44,6 +44,9 @@ export default function AboutBook() {
             Not a guidebook. Not polished for spectacle. Just the wild, exactly as it
             revealed itself.
           </p>
+          <p className="about-book__description">
+            Paper Quality: Matte Paper · Lovely Book Mark · Strong Dust Jacket · Author's Signature (Limited to first edition).
+          </p>
           {/* Book Details Grid */}
           <div className="about-book__details">
             <div className="about-book__detail">
