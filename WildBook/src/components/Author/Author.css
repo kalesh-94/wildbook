@@ -90,6 +90,12 @@
   font-style: italic;
 }
 
+/* Subtle highlight on the "He Believes in" lead-in. */
+.author__believes {
+  color: var(--color-text-heading);
+  font-weight: 500;
+}
+
 @media (max-width: 768px) {
   .author__inner {
     grid-template-columns: 1fr;

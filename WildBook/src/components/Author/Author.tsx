@@ -54,7 +54,7 @@ export default function Author() {
               leading community initiatives through the Rotary Club of Mumbai Parleshwar.
             </p>
             <p className="author__quote">
-              He Believes in<br />
+              <span className="author__believes">He Believes in</span><br />
               <em>“Life is one, live it to the fullest.”</em>
             </p>
           </div>
