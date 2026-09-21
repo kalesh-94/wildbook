@@ -71,6 +71,12 @@
   color: var(--color-text-primary);
 }
 
+/* Highlight company names in the bio: medium (semi-bold) + brightest text. */
+.author__bio em.author__brand {
+  font-weight: 600;
+  color: var(--color-text-heading);
+}
+
 .author__quote {
   margin-top: 1.75rem !important;
   padding-top: 1.5rem;

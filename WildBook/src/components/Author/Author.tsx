@@ -41,7 +41,7 @@ export default function Author() {
 
           <div className="author__bio">
             <p>
-              Sanjay Rohida is the Founder of <em>Aryans Properties</em>, a leading
+              Sanjay Rohida is the Founder of <em className="author__brand">Aryans Properties</em>, a leading
               corporate real estate consultancy with over three decades of experience
               in commercial real estate. A successful entrepreneur, he has facilitated
               transactions exceeding 15 million square feet servicing over 1000 multinational
@@ -50,7 +50,7 @@ export default function Author() {
             <p>
               Beyond business, Sanjay is a wildlife enthusiast, Amateur wildlife
               photographer, conservation supporter, amateur singer, and founder of{' '}
-              <em>Nirvana Musical Group</em>. He is also a committed philanthropist,
+              <em className="author__brand">Nirvana Musical Group</em>. He is also a committed philanthropist,
               leading community initiatives through the Rotary Club of Mumbai Parleshwar.
             </p>
             <p className="author__quote">
