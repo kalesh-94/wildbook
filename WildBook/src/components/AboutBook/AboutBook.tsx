@@ -43,7 +43,6 @@ export default function AboutBook() {
           <p className="about-book__description">
             Not a guidebook. Not polished for spectacle. Just the wild, exactly as it
             revealed itself.
-            Paper Quality is Matte Paper with Lovely Book Mark, Strong Dust Jacket and Author's Signature (Limited to first edition).
           </p>
          
           {/* Book Details Grid */}
@@ -71,6 +70,22 @@ export default function AboutBook() {
             <div className="about-book__detail">
               <span className="about-book__detail-label">Hard Bound Cover</span>
               <span className="about-book__detail-value">170 GSM</span>
+            </div>
+            <div className="about-book__detail">
+              <span className="about-book__detail-label">Paper Quality</span>
+              <span className="about-book__detail-value">Matte Paper</span>
+            </div>
+            <div className="about-book__detail">
+              <span className="about-book__detail-label">Bookmark</span>
+              <span className="about-book__detail-value">Lovely Bookmark</span>
+            </div>
+            <div className="about-book__detail">
+              <span className="about-book__detail-label">Dust Jacket</span>
+              <span className="about-book__detail-value">Strong Dust Jacket</span>
+            </div>
+            <div className="about-book__detail">
+              <span className="about-book__detail-label">Author's Signature</span>
+              <span className="about-book__detail-value">Limited to First Edition</span>
             </div>
           </div>
 
