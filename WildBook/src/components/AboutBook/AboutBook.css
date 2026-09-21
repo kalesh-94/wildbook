@@ -111,13 +111,18 @@
   border-left: 1px solid var(--color-border);
 }
 
+/* Make "TentNo" white in the body text while the .brand-9 stays gold. */
+.brand-white {
+  color: var(--color-text-heading);
+}
+
 .about-book__detail-label {
   display: block;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-bottom: 0.5rem;
 }
 

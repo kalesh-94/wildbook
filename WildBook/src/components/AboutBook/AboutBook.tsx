@@ -35,7 +35,7 @@ export default function AboutBook() {
             fourteen-year obsession across India and Africa.
           </p>
           <p className="about-book__description">
-            "<Brand />" is Sanjay Rohida's raw, personal
+            "<span className="brand-white"><Brand /></span>" is Sanjay Rohida's raw, personal
             account of solo wildlife encounters — from Ranthambore in 2011 to the Maasai
             Mara in 2025. Thirty chapters. Thirty unforgettable moments. A tiger 40 to 50
             metres away. A lion at the tent door in midnight. The Great Mara Crossing and its heartbreak.
