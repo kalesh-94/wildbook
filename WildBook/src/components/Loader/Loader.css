@@ -63,6 +63,7 @@
 .loader__bar {
   width: 200px;
   height: 2px;
+  margin: 0 auto;
   background: rgba(255, 255, 255, 0.1);
   border-radius: 1px;
   overflow: hidden;
