@@ -125,6 +125,12 @@ const galleryImages = [
   { src: '/images/gallery/author9.jpg', title: 'Beside the Mara', location: 'On Expedition', category: 'Author in Action', size: 'wide' },
   { src: '/images/gallery/author10.jpg', title: 'Weight of the Wild', location: 'On Expedition', category: 'Author in Action', size: 'wide' },
   { src: '/images/gallery/author11.jpg', title: 'The Long View', location: 'On Location', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author12.jpg', title: 'By the Hippo Pool', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author13.jpg', title: 'Touchdown in the Mara', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author14.jpg', title: 'With the Maasai', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author15.jpg', title: 'Up the Kopje', location: 'Serengeti, Tanzania', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author16.jpg', title: 'Sunset on the Plains', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author17.jpg', title: 'The Vantage Point', location: 'Serengeti, Tanzania', category: 'Author in Action', size: 'wide' },
 ];
 
 const categories = ['All', 'Mammals', 'Birds', 'Author in Action'];
