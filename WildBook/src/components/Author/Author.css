@@ -29,13 +29,14 @@
 }
 
 .author__social-link {
-  font-size: 1.6rem;
-  opacity: 0.6;
+  font-size: 1.8rem;
+  opacity: 0.85;
   transition: all var(--transition-fast);
   text-decoration: none;
 }
 .author__social-link:hover {
   opacity: 1;
+  color: var(--color-gold);
   transform: translateY(-2px);
 }
 
