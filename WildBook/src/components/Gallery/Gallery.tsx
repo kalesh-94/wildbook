@@ -131,6 +131,7 @@ const galleryImages = [
   { src: '/images/gallery/author15.jpg', title: 'Up the Kopje', location: 'Serengeti, Tanzania', category: 'Author in Action', size: 'wide' },
   { src: '/images/gallery/author16.jpg', title: 'Sunset on the Plains', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'wide' },
   { src: '/images/gallery/author17.jpg', title: 'The Vantage Point', location: 'Serengeti, Tanzania', category: 'Author in Action', size: 'wide' },
+  { src: '/images/gallery/author18.jpg', title: 'Among the Hippos', location: 'Maasai Mara, Kenya', category: 'Author in Action', size: 'wide' },
 ];
 
 const categories = ['All', 'Mammals', 'Birds', 'Author in Action'];
