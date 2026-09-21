@@ -37,8 +37,13 @@ function MainLayout() {
         const el = document.getElementById(`${id}-section`);
         if (el && el.getBoundingClientRect().top <= line) current = id;
       }
-      // At the very bottom, force the last section active (it may be short).
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+      if (window.scrollY < 4) {
+        // At the very top we're always on Home — guards against the sections
+        // being bunched near the top before images/layout settle on load
+        // (which otherwise made the loop pick the last section, Contact).
+        current = ids[0];
+      } else if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 2) {
+        // At the very bottom, force the last section active (it may be short).
         current = ids[ids.length - 1];
       }
       setActiveSection((prev) => (prev === current ? prev : current));
