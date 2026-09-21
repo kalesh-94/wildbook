@@ -99,7 +99,7 @@ h4 { font-size: clamp(1.1rem, 1.8vw, 1.4rem); }
 
 p {
   color: var(--color-text-secondary);
-  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+  font-size: clamp(1rem, 1.2vw, 1.18rem);
   line-height: 1.75;
 }
 

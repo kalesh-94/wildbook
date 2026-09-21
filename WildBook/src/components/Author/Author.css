@@ -61,7 +61,7 @@
 
 .author__bio p {
   margin-bottom: 1.25rem;
-  font-size: clamp(0.92rem, 1.05vw, 1.02rem);
+  font-size: clamp(0.98rem, 1.15vw, 1.1rem);
   line-height: 1.85;
   color: var(--color-text-secondary);
 }
