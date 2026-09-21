@@ -103,7 +103,6 @@ const galleryImages = [
   // Mammals
   { src: '/images/gallery/lions-pair.jpg', title: "The Pride's Bond", location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
   { src: '/images/gallery/leopard.jpg', title: 'The Watchful Eye', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'medium' },
-  { src: '/images/gallery/white-rhino.jpg', title: 'Armoured Giant', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'medium' },
   { src: '/images/gallery/black-rhino.jpg', title: 'The Black Rhino', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
   { src: '/images/gallery/hyena.jpg', title: 'The Opportunist', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'tall' },
   { src: '/images/gallery/hippo.jpg', title: 'River Guardian', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'medium' },
@@ -113,7 +112,6 @@ const galleryImages = [
   { src: '/images/gallery/giraffe.jpg', title: 'Above the Canopy', location: 'Kapama, South Africa', category: 'Mammals', size: 'tall' },
   { src: '/images/gallery/jackal.jpg', title: 'Black-backed Jackal', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'medium' },
   { src: '/images/gallery/lion-male.jpg', title: "The King's Walk", location: 'Madikwe, South Africa', category: 'Mammals', size: 'tall' },
-  { src: '/images/gallery/giraffe-sunset.jpg', title: 'Silhouette at Dusk', location: 'Madikwe, South Africa', category: 'Mammals', size: 'wide' },
   { src: '/images/gallery/warthogs.jpg', title: 'Warthog Siblings', location: 'Maasai Mara, Kenya', category: 'Mammals', size: 'wide' },
   { src: '/images/gallery/wildebeest.jpg', title: 'The Great Migration', location: 'Serengeti, Tanzania', category: 'Mammals', size: 'wide' },
   // Birds
