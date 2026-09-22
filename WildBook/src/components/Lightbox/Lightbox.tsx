@@ -40,10 +40,6 @@ export default function Lightbox({ image, onClose, onPrev, onNext }: LightboxPro
         <button className="lightbox__nav lightbox__nav--next" onClick={onNext} aria-label="Next image">
           ›
         </button>
-        <div className="lightbox__info">
-          <span className="lightbox__title">{image.title}</span>
-          <span className="lightbox__location">{image.location}</span>
-        </div>
       </div>
     </div>
   );
