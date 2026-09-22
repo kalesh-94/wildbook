@@ -220,7 +220,7 @@
 
 .shop__delivery-desc {
   font-size: 0.85rem;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-bottom: 1rem;
 }
 
