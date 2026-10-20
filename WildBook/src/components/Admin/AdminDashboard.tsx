@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../../config';
+import SortableReviewList, { type AdminReview } from './SortableReviewList';
 import './Admin.css';
 
 type Tab = 'orders' | 'book' | 'reviews';
@@ -18,9 +19,12 @@ export default function AdminDashboard() {
   const [bookSaving, setBookSaving] = useState(false);
 
   // Reviews management state
-  const [reviews, setReviews] = useState<any[]>([]);
+  const [reviews, setReviews] = useState<AdminReview[]>([]);
   const [newReview, setNewReview] = useState({ name: '', role: '', quote: '', rating: 5, avatar_url: '' });
   const [reviewSaving, setReviewSaving] = useState(false);
+  // Display order on the website: rearranged locally, then saved in one go.
+  const [orderDirty, setOrderDirty] = useState(false);
+  const [orderSaving, setOrderSaving] = useState(false);
 
   const navigate = useNavigate();
 
@@ -206,10 +210,43 @@ export default function AdminDashboard() {
       if (res.status === 401) return handleUnauthorized();
       if (!res.ok) return;
       setReviews(await res.json());
+      setOrderDirty(false);
     } catch (err) {
       console.error(err);
     }
   };
+
+  const reorderReviews = (next: AdminReview[]) => {
+    setReviews(next);
+    setOrderDirty(true);
+  };
+
+  const saveReviewOrder = async () => {
+    setOrderSaving(true);
+    const token = getToken();
+    try {
+      const res = await fetch(`${API_URL}/api/admin/testimonials/reorder`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ids: reviews.map(r => r.id) }),
+      });
+      if (res.status === 401) return handleUnauthorized();
+      if (res.ok) {
+        // Server returns the saved order (incl. any review posted meanwhile).
+        setReviews(await res.json());
+        setOrderDirty(false);
+      } else {
+        const err = await res.json().catch(() => ({}));
+        alert(err.detail || 'Failed to save the order.');
+      }
+    } catch {
+      alert('Failed to connect to backend.');
+    } finally {
+      setOrderSaving(false);
+    }
+  };
+
+  const cancelReviewOrder = () => fetchReviews(getToken()!);
 
   const addReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -467,26 +504,40 @@ export default function AdminDashboard() {
                   onChange={(e) => setNewReview({ ...newReview, avatar_url: e.target.value })} />
               </div>
             </div>
-            <button type="submit" className="btn btn-primary" disabled={reviewSaving}>
+            <button type="submit" className="btn btn-primary" disabled={reviewSaving || orderDirty}
+              title={orderDirty ? 'Save or cancel the new order first' : undefined}>
               {reviewSaving ? 'Adding…' : 'Add Review'}
             </button>
           </form>
 
-          <div className="admin-review-list">
-            {reviews.length === 0 ? (
-              <p>No reviews yet.</p>
-            ) : reviews.map(r => (
-              <div className="admin-review-item" key={r.id}>
-                <div className="admin-review-content">
-                  <p className="admin-review-quote">“{r.quote}”</p>
-                  <span className="admin-review-meta">
-                    <strong>{r.name}</strong>{r.role ? ` · ${r.role}` : ''} · {'★'.repeat(r.rating)}
-                  </span>
-                </div>
-                <button className="btn-link-danger" onClick={() => deleteReview(r.id)}>Remove</button>
+          {reviews.length > 1 && (
+            <p className="admin-order-hint">
+              Reviews appear on the website in this order. <strong>Drag a review</strong> up or down
+              (on a phone: press and hold, then drag) or use the arrows, then click <strong>Save Order</strong>.
+            </p>
+          )}
+
+          {orderDirty && (
+            <div className="admin-order-bar" role="status">
+              <span>Order changed — not saved yet.</span>
+              <div className="admin-order-bar__actions">
+                <button type="button" className="btn btn-primary" onClick={saveReviewOrder} disabled={orderSaving}>
+                  {orderSaving ? 'Saving…' : 'Save Order'}
+                </button>
+                <button type="button" className="btn-link-gold" onClick={cancelReviewOrder} disabled={orderSaving}>
+                  Cancel
+                </button>
               </div>
-            ))}
-          </div>
+            </div>
+          )}
+
+          <SortableReviewList
+            reviews={reviews}
+            disabled={orderSaving}
+            removeDisabled={orderDirty}
+            onChange={reorderReviews}
+            onRemove={deleteReview}
+          />
         </div>
       )}
     </div>

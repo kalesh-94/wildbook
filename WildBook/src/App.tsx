@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 
@@ -16,8 +16,12 @@ import Footer from './components/Footer/Footer';
 import FloatingWhatsApp from './components/FloatingWhatsApp/FloatingWhatsApp';
 import Checkout from './components/Checkout/Checkout';
 import TrackOrder from './components/Track/TrackOrder';
-import AdminLogin from './components/Admin/AdminLogin';
-import AdminDashboard from './components/Admin/AdminDashboard';
+
+// Admin pages load on demand, so visitors never download admin-only code
+// (e.g. the drag-and-drop library used for ordering reviews).
+const AdminLogin = lazy(() => import('./components/Admin/AdminLogin'));
+const AdminDashboard = lazy(() => import('./components/Admin/AdminDashboard'));
+const adminFallback = <div className="container section"><p>Loading…</p></div>;
 
 // Show the intro loader only once per session — not when navigating back to home
 // from checkout/cart (which re-mounts this layout). Resets on a full page reload.
@@ -129,8 +133,8 @@ function App() {
       <Route path="/profile" element={<Navigate to="/" replace />} />
       <Route path="/reset-password" element={<Navigate to="/" replace />} />
       {/* Admin — auth REQUIRED (separate from customers) */}
-      <Route path="/admin" element={<AdminLogin />} />
-      <Route path="/admin/dashboard" element={<AdminDashboard />} />
+      <Route path="/admin" element={<Suspense fallback={adminFallback}><AdminLogin /></Suspense>} />
+      <Route path="/admin/dashboard" element={<Suspense fallback={adminFallback}><AdminDashboard /></Suspense>} />
     </Routes>
   );
 }

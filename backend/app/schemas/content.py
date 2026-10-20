@@ -1,5 +1,5 @@
 """Schemas for editable content: gallery, videos, testimonials, FAQ."""
-from typing import Optional
+from typing import List, Optional
 
 from pydantic import BaseModel, Field
 
@@ -96,12 +96,17 @@ class TestimonialUpdate(BaseModel):
     is_active: Optional[bool] = None
 
 
+class TestimonialReorder(BaseModel):
+    """Admin: desired website display order, as review ids (first = shown first)."""
+    ids: List[int] = Field(min_length=1, max_length=1000)
+
+
 class TestimonialSubmit(BaseModel):
     """Public review submission from a website visitor.
 
     Deliberately narrow: visitors can only set name/role/quote/rating. Fields
     like avatar_url, sort_order and is_active are server-controlled so a visitor
-    can't self-promote or hide a review. Link-spam is rejected in the route.
+    can't self-promote or hide a review.
     """
     name: str = Field(min_length=1, max_length=120)
     role: Optional[str] = Field(default=None, max_length=120)

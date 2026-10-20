@@ -10,6 +10,7 @@ from typing import List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
 from pydantic import BaseModel
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -77,13 +78,15 @@ def submit_testimonial(
 ):
     """Visitor-submitted review. Auto-published (is_active=True) so it appears on
     the site immediately; the admin can edit or remove it afterward."""
+    # New reviews join at the end of the admin-chosen order.
+    max_order = db.query(func.max(Testimonial.sort_order)).scalar()
     obj = Testimonial(
         name=payload.name.strip(),
         role=(payload.role or "").strip() or None,
         quote=payload.quote.strip(),
         rating=payload.rating,
         avatar_url=None,      # server-controlled; visitors can't set an avatar
-        sort_order=0,
+        sort_order=0 if max_order is None else max_order + 1,
         is_active=True,
     )
     db.add(obj)
