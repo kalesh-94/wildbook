@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import './App.css';
 
@@ -53,18 +53,38 @@ function MainLayout() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const reaimTimer = useRef<number | undefined>(undefined);
+
   const handleNavigate = (sectionId: string) => {
     setActiveSection(sectionId);
     const element = document.getElementById(`${sectionId}-section`);
     if (element) {
       const navHeight = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.scrollY - navHeight;
+      const targetTop = () => element.getBoundingClientRect().top + window.scrollY - navHeight;
 
       window.scrollTo({
-        top: offsetPosition,
+        top: targetTop(),
         behavior: 'smooth'
       });
+
+      // Lazy-loaded gallery photos grow as the smooth scroll passes them, pushing
+      // later sections (Reviews, Author, Contact) down — so for a few seconds keep
+      // re-aiming whenever the target moves. Stops early if the visitor scrolls.
+      window.clearInterval(reaimTimer.current);
+      const stop = () => window.clearInterval(reaimTimer.current);
+      ['wheel', 'touchstart', 'keydown'].forEach((ev) =>
+        window.addEventListener(ev, stop, { once: true, passive: true })
+      );
+      let lastTarget = targetTop();
+      let ticks = 0;
+      reaimTimer.current = window.setInterval(() => {
+        const t = targetTop();
+        if (Math.abs(t - lastTarget) > 1) {
+          window.scrollTo({ top: t, behavior: 'smooth' });
+          lastTarget = t;
+        }
+        if (++ticks >= 33) stop(); // ~5s
+      }, 150);
     }
   };
 
