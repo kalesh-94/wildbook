@@ -136,30 +136,66 @@ const galleryImages = [
 
 const categories = ['All', 'Mammals', 'Birds', 'Author in Action'];
 
+// Photos shown for a single category before "See More".
+const PREVIEW_COUNT = 3;
+
+// Photos shown on "All" before "See More" — one per category.
+const FEATURED_SRCS = [
+  '/images/gallery/animals4.jpg', // Mammals — tiger
+  '/images/gallery/animals2.jpg', // Birds — kingfisher
+  '/images/gallery/author1.jpg',  // Author in Action
+];
+
 export default function Gallery() {
   const { ref, isVisible } = useScrollAnimation(0.05);
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const filteredImages =
     activeCategory === 'All'
       ? galleryImages
       : galleryImages.filter(img => img.category === activeCategory);
 
+  // Only a small preview renders until "See More", so the page stays light on
+  // first load (hidden photos aren't downloaded at all). On "All" the preview
+  // shows the featured photo from each category.
+  const visibleImages = showAll
+    ? filteredImages
+    : activeCategory === 'All'
+    ? FEATURED_SRCS.flatMap(src => galleryImages.filter(img => img.src === src))
+    : filteredImages.slice(0, PREVIEW_COUNT);
+  const hasMore = filteredImages.length > visibleImages.length;
+
+  const showLess = () => {
+    setShowAll(false);
+    setLightboxIndex(null);
+    // Bring the visitor back up to the (now short) gallery instead of leaving
+    // them far down the page.
+    const section = document.getElementById('gallery-section');
+    if (section) {
+      const navHeight = 80;
+      window.scrollTo({
+        top: section.getBoundingClientRect().top + window.scrollY - navHeight,
+        behavior: 'smooth',
+      });
+    }
+  };
+
   const openLightbox = (index: number) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
 
   const nextImage = useCallback(() => {
     setLightboxIndex(prev =>
-      prev !== null ? (prev + 1) % filteredImages.length : null
+      prev !== null ? (prev + 1) % visibleImages.length : null
     );
-  }, [filteredImages.length]);
+  }, [visibleImages.length]);
 
   const prevImage = useCallback(() => {
     setLightboxIndex(prev =>
-      prev !== null ? (prev - 1 + filteredImages.length) % filteredImages.length : null
+      prev !== null ? (prev - 1 + visibleImages.length) % visibleImages.length : null
     );
-  }, [filteredImages.length]);
+  }, [visibleImages.length]);
 
   return (
     <section className="gallery section" id="gallery-section">
@@ -185,9 +221,9 @@ export default function Gallery() {
           ))}
         </div>
 
-        {/* Masonry Grid */}
-        <div className="gallery__grid">
-          {filteredImages.map((image, index) => (
+        {/* Masonry Grid (a single tidy row while showing the preview) */}
+        <div className={`gallery__grid ${showAll ? '' : 'gallery__grid--preview'}`}>
+          {visibleImages.map((image, index) => (
             <div
               key={`${image.src}-${index}`}
               className={`gallery__item gallery__item--${image.size}`}
@@ -203,12 +239,26 @@ export default function Gallery() {
             </div>
           ))}
         </div>
+
+        {(hasMore || showAll) && (
+          <div className="gallery__more">
+            {showAll ? (
+              <button type="button" className="btn btn-outline" onClick={showLess}>
+                Show Less
+              </button>
+            ) : (
+              <button type="button" className="btn btn-outline" onClick={() => setShowAll(true)}>
+                See More
+              </button>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Lightbox */}
       {lightboxIndex !== null && (
         <Lightbox
-          image={filteredImages[lightboxIndex]}
+          image={visibleImages[lightboxIndex]}
           onClose={closeLightbox}
           onPrev={prevImage}
           onNext={nextImage}
