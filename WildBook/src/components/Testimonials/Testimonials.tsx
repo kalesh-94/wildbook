@@ -37,6 +37,45 @@ const fallbackTestimonials: Review[] = [
   },
 ];
 
+// Long reviews are clamped to a few lines so cards stay a tidy, equal size;
+// "Read more" opens the full review in a popup instead of growing the card.
+function ReviewQuote({ text, onReadMore }: { text: string; onReadMore: () => void }) {
+  const ref = useRef<HTMLQuoteElement>(null);
+  const [overflows, setOverflows] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const check = () => setOverflows(el.scrollHeight > el.clientHeight + 1);
+    check();
+    document.fonts?.ready.then(check);
+    const ro = new ResizeObserver(check);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
+
+  return (
+    <div className="testimonials__quote-wrap">
+      <blockquote ref={ref} className="testimonials__quote testimonials__quote--clamped">
+        {text}
+      </blockquote>
+      {overflows && (
+        <button
+          type="button"
+          className="testimonials__read-more"
+          aria-haspopup="dialog"
+          onClick={(e) => {
+            e.stopPropagation();
+            onReadMore();
+          }}
+        >
+          Read more
+        </button>
+      )}
+    </div>
+  );
+}
+
 export default function Testimonials() {
   const { ref, isVisible } = useScrollAnimation(0.1);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -58,6 +97,8 @@ export default function Testimonials() {
   const [formError, setFormError] = useState<string | null>(null);
   const [justSubmitted, setJustSubmitted] = useState(false);
   const [form, setForm] = useState({ name: '', role: '', quote: '', rating: 5 });
+  // Review shown in full in the "Read more" popup.
+  const [openReview, setOpenReview] = useState<Review | null>(null);
 
   const loadTestimonials = useCallback(() => {
     fetch(`${API_URL}/api/testimonials`)
@@ -95,13 +136,18 @@ export default function Testimonials() {
     };
   }, [loadTestimonials]);
 
-  // Close the modal on Escape for accessibility.
+  // Close the modals on Escape for accessibility.
   useEffect(() => {
-    if (!showForm) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setShowForm(false); };
+    if (!showForm && !openReview) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setShowForm(false);
+        setOpenReview(null);
+      }
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showForm]);
+  }, [showForm, openReview]);
 
   const openForm = () => {
     setFormError(null);
@@ -111,6 +157,28 @@ export default function Testimonials() {
   // Once there are more than 4 voices, lay them out as a moving marquee strip
   // so the section never looks crowded. At 4 or fewer, keep the static grid.
   const isMarquee = testimonials.length > 4;
+
+  // Stars sit beside the quote mark, so a long name/role can't push them out of the card.
+  const renderCardTop = (testimonial: Review) => (
+    <div className="testimonials__card-top">
+      <div className="testimonials__quote-icon">❝</div>
+      <div className="stars">
+        {[...Array(testimonial.rating)].map((_, i) => (
+          <span key={i} className="star">★</span>
+        ))}
+      </div>
+    </div>
+  );
+
+  const renderAuthor = (testimonial: Review) => (
+    <div className="testimonials__author">
+      <img src={testimonial.avatar} alt={testimonial.name} className="testimonials__avatar" />
+      <div className="testimonials__author-info">
+        <span className="testimonials__name">{testimonial.name}</span>
+        <span className="testimonials__role">{testimonial.role}</span>
+      </div>
+    </div>
+  );
 
   const renderCard = (testimonial: Review, index: number, marquee: boolean, dup = false) => (
     <div
@@ -125,20 +193,9 @@ export default function Testimonials() {
       onClick={marquee ? undefined : () => setActiveIndex(index)}
       aria-hidden={dup || undefined}
     >
-      <div className="testimonials__quote-icon">❝</div>
-      <blockquote className="testimonials__quote">{testimonial.quote}</blockquote>
-      <div className="testimonials__author">
-        <img src={testimonial.avatar} alt={testimonial.name} className="testimonials__avatar" />
-        <div className="testimonials__author-info">
-          <span className="testimonials__name">{testimonial.name}</span>
-          <span className="testimonials__role">{testimonial.role}</span>
-        </div>
-        <div className="stars">
-          {[...Array(testimonial.rating)].map((_, i) => (
-            <span key={i} className="star">★</span>
-          ))}
-        </div>
-      </div>
+      {renderCardTop(testimonial)}
+      <ReviewQuote text={testimonial.quote} onReadMore={() => setOpenReview(testimonial)} />
+      {renderAuthor(testimonial)}
     </div>
   );
 
@@ -232,6 +289,33 @@ export default function Testimonials() {
         <div className="testimonials__toast" role="status">
           <span className="testimonials__toast-check">✓</span>
           Thank you! Your review is now live.
+        </div>
+      )}
+
+      {/* Full-review popup ("Read more") */}
+      {openReview && (
+        <div className="testimonials__modal-overlay" onClick={() => setOpenReview(null)}>
+          <div
+            className="testimonials__modal testimonials__modal--review"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Review by ${openReview.name}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="testimonials__modal-close"
+              aria-label="Close"
+              onClick={() => setOpenReview(null)}
+            >
+              ×
+            </button>
+            {renderCardTop(openReview)}
+            <div className="testimonials__quote-wrap">
+              <blockquote className="testimonials__quote">{openReview.quote}</blockquote>
+            </div>
+            {renderAuthor(openReview)}
+          </div>
         </div>
       )}
 

@@ -21,6 +21,9 @@
   cursor: pointer;
   transition: all var(--transition-base);
   position: relative;
+  /* Column layout so the author row stays pinned to the bottom of equal-height cards. */
+  display: flex;
+  flex-direction: column;
 }
 
 .testimonials__card:hover,
@@ -29,13 +32,28 @@
   background: var(--color-bg-card-hover);
 }
 
+.testimonials__card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.testimonials__card-top .stars {
+  flex-shrink: 0;
+}
+
 .testimonials__quote-icon {
   font-family: var(--font-serif);
   font-size: 2.5rem;
   color: var(--color-gold);
   line-height: 1;
-  margin-bottom: 1rem;
   opacity: 0.6;
+}
+
+.testimonials__quote-wrap {
+  margin-bottom: 1.5rem;
 }
 
 .testimonials__quote {
@@ -44,13 +62,39 @@
   font-style: italic;
   color: var(--color-text-primary);
   line-height: 1.7;
-  margin-bottom: 1.5rem;
+}
+
+/* Long reviews show 6 lines; "Read more" opens the full text in a popup. */
+.testimonials__quote--clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+  overflow: hidden;
+}
+
+.testimonials__read-more {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  cursor: pointer;
+}
+
+.testimonials__read-more:hover {
+  color: var(--color-gold-light);
 }
 
 .testimonials__author {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  margin-top: auto;
   padding-top: 1.25rem;
   border-top: 1px solid var(--color-border-light);
 }
@@ -64,6 +108,7 @@
 
 .testimonials__author-info {
   flex: 1;
+  min-width: 0;
 }
 
 .testimonials__name {
@@ -192,6 +237,11 @@
 
 .testimonials__modal-close:hover {
   color: var(--color-text-heading);
+}
+
+/* Full-review popup: keep the stars clear of the close (×) button. */
+.testimonials__modal--review .testimonials__card-top {
+  padding-right: 2.5rem;
 }
 
 .testimonials__modal-title {
