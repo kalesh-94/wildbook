@@ -406,6 +406,109 @@
   100% { border-color: var(--color-border-light); box-shadow: 0 0 0 0 rgba(200, 169, 81, 0); }
 }
 
+/* -------- Inline review editing -------- */
+.admin-review-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  flex-shrink: 0;
+}
+
+.admin-review-saved {
+  margin-left: 0.6rem;
+  font-weight: 600;
+  color: var(--color-success);
+  animation: admin-fade-in 0.25s ease-out;
+}
+
+.admin-review-item.is-editing {
+  cursor: default;
+  user-select: text;
+  -webkit-user-select: text;
+  border-color: var(--color-gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.admin-review-edit {
+  flex: 1;
+  min-width: 0;
+  animation: admin-edit-in 0.22s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.admin-review-edit .form-group:last-of-type {
+  margin-bottom: 0.75rem;
+}
+
+.admin-review-edit textarea {
+  resize: vertical;
+  min-height: 6rem;
+  line-height: 1.6;
+}
+
+.admin-review-edit__count {
+  align-self: flex-end;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.admin-review-edit__error {
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-error);
+}
+
+.admin-review-edit__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+}
+
+.admin-review-edit__tip {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+@media (hover: none) {
+  .admin-review-edit__tip { display: none; }
+}
+
+.admin-edit-stars {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.admin-edit-star {
+  background: none;
+  border: none;
+  padding: 0.1rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-border);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.admin-edit-star.is-filled {
+  color: var(--color-gold);
+}
+
+.admin-edit-star:hover:not(:disabled) {
+  transform: scale(1.15);
+}
+
+@keyframes admin-edit-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes admin-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Keep the closed-hand cursor everywhere while dragging. */
 body.admin-is-dragging,
 body.admin-is-dragging * {
@@ -414,7 +517,9 @@ body.admin-is-dragging * {
 
 @media (prefers-reduced-motion: reduce) {
   .admin-review-item.is-lifted,
-  .admin-review-item.is-dropped {
+  .admin-review-item.is-dropped,
+  .admin-review-edit,
+  .admin-review-saved {
     animation: none;
   }
 }

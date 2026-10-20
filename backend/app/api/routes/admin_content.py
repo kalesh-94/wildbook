@@ -81,14 +81,27 @@ def reorder_testimonials(
 
 
 @router.put("/testimonials/{tid}", response_model=TestimonialOut)
-def update_testimonial(tid: int, payload: TestimonialUpdate, db: Session = Depends(get_db), _: User = Depends(get_current_admin)):
+def update_testimonial(
+    tid: int,
+    request: Request,
+    payload: TestimonialUpdate,
+    db: Session = Depends(get_db),
+    admin: User = Depends(get_current_admin),
+):
     obj = db.get(Testimonial, tid)
     if obj is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Testimonial not found")
-    for field, value in payload.model_dump(exclude_unset=True).items():
+    changes = payload.model_dump(exclude_unset=True)
+    for field, value in changes.items():
         setattr(obj, field, value)
     db.commit()
     db.refresh(obj)
+
+    write_audit_log(
+        db, action="testimonial.update", actor_user_id=admin.id, actor_label=admin.username,
+        entity_type="testimonial", entity_id=tid, ip_address=client_ip(request),
+        detail={"fields": sorted(changes)},
+    )
     return obj
 
 

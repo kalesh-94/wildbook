@@ -3,6 +3,7 @@ import logging
 import os
 
 from fastapi import FastAPI, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -78,7 +79,9 @@ def create_app() -> FastAPI:
     async def validation_handler(request: Request, exc: RequestValidationError):
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            content={"detail": "Validation failed", "errors": exc.errors()},
+            # jsonable_encoder: custom validators put the raised ValueError in
+            # each error's ctx, which plain JSON can't serialise (was a 500).
+            content={"detail": "Validation failed", "errors": jsonable_encoder(exc.errors())},
         )
 
     # ---- Static files (local storage backend serves uploads here) ----

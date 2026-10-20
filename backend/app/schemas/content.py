@@ -1,7 +1,7 @@
 """Schemas for editable content: gallery, videos, testimonials, FAQ."""
 from typing import List, Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 # ---------------- Gallery ----------------
@@ -87,13 +87,29 @@ class TestimonialCreate(BaseModel):
 
 
 class TestimonialUpdate(BaseModel):
-    name: Optional[str] = Field(default=None, max_length=255)
+    """Admin edit. Omit a field to leave it unchanged."""
+    model_config = {"str_strip_whitespace": True}
+
+    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
     role: Optional[str] = Field(default=None, max_length=255)
-    quote: Optional[str] = None
+    quote: Optional[str] = Field(default=None, min_length=1, max_length=5000)
     avatar_url: Optional[str] = Field(default=None, max_length=512)
     rating: Optional[int] = Field(default=None, ge=1, le=5)
     sort_order: Optional[int] = None
     is_active: Optional[bool] = None
+
+    @field_validator("name", "quote", "rating", "sort_order", "is_active")
+    @classmethod
+    def _not_null(cls, v):
+        # These columns are NOT NULL; an explicit null would crash the save.
+        if v is None:
+            raise ValueError("must not be empty")
+        return v
+
+    @field_validator("role")
+    @classmethod
+    def _blank_role_is_none(cls, v):
+        return v or None
 
 
 class TestimonialReorder(BaseModel):

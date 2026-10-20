@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_URL } from '../../config';
-import SortableReviewList, { type AdminReview } from './SortableReviewList';
+import SortableReviewList, { type AdminReview, type ReviewEdit } from './SortableReviewList';
 import './Admin.css';
 
 type Tab = 'orders' | 'book' | 'reviews';
@@ -247,6 +247,34 @@ export default function AdminDashboard() {
   };
 
   const cancelReviewOrder = () => fetchReviews(getToken()!);
+
+  // Save an inline edit. Updates just that review locally, so an unsaved
+  // order change isn't lost. Resolves to an error message, or null on success.
+  const updateReview = async (id: number, edit: ReviewEdit): Promise<string | null> => {
+    const token = getToken();
+    try {
+      const res = await fetch(`${API_URL}/api/admin/testimonials/${id}`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(edit),
+      });
+      if (res.status === 401) {
+        handleUnauthorized();
+        return 'Your session expired. Please log in again.';
+      }
+      if (res.status === 404) return 'This review no longer exists (it may have been removed).';
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        const first = Array.isArray(err.errors) ? err.errors[0]?.msg : null;
+        return first ? String(first).replace(/^Value error, /, '') : err.detail || 'Could not save the review.';
+      }
+      const saved: AdminReview = await res.json();
+      setReviews(prev => prev.map(r => (r.id === id ? { ...r, ...saved } : r)));
+      return null;
+    } catch {
+      return 'Could not reach the server. Please try again.';
+    }
+  };
 
   const addReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -537,6 +565,7 @@ export default function AdminDashboard() {
             removeDisabled={orderDirty}
             onChange={reorderReviews}
             onRemove={deleteReview}
+            onSave={updateReview}
           />
         </div>
       )}
