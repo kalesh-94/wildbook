@@ -3,11 +3,6 @@ import { useScrollAnimation } from '../../hooks/useScrollAnimation';
 import { API_URL } from '../../config';
 import './Testimonials.css';
 
-// Mirror of the backend link check — gives instant feedback before the request.
-// The server enforces the same rule, so this is purely a UX nicety.
-const LINK_RE =
-  /(https?:\/\/|www\.|<a\b|\]\(|\b[a-z0-9-]+\.(?:com|net|org|io|co|in|biz|info|xyz|ru|link|shop|store|site|online|app|me|tv|us|uk|dev|gg|to|cc)\b)/i;
-
 type Review = { quote: string; name: string; role: string; avatar: string; rating: number };
 
 // Shown if the API returns nothing or is unreachable — preserves the original design.
@@ -156,10 +151,6 @@ export default function Testimonials() {
 
     if (!name || quote.length < 4) {
       setFormError('Please add your name and a short review (at least a few words).');
-      return;
-    }
-    if (LINK_RE.test(name) || LINK_RE.test(role) || LINK_RE.test(quote)) {
-      setFormError("Links or website addresses aren't allowed in reviews. Please use words only.");
       return;
     }
 
@@ -311,7 +302,6 @@ export default function Testimonials() {
                   placeholder="What did you love about the book?"
                   required
                 />
-                <span className="testimonials__hint">No website links, please — words only.</span>
               </div>
 
               {formError && (

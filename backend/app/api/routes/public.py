@@ -5,7 +5,6 @@ frontend currently hardcodes, so its components can be wired to the API later
 without backend changes. The contact endpoint backs the Contact form (which is
 currently a no-op alert).
 """
-import re
 from datetime import datetime
 from typing import List, Optional
 
@@ -69,16 +68,6 @@ def list_testimonials(db: Session = Depends(get_db)):
     )
 
 
-# Detects links/URLs so visitors can't smuggle promotional or anonymous links
-# into a public review. Catches http(s)://, www., markdown/html anchors, and
-# bare domains ending in a common TLD.
-_LINK_RE = re.compile(
-    r"(https?://|www\.|<a\b|\]\(|\b[a-z0-9-]+\.(?:com|net|org|io|co|in|biz|info|"
-    r"xyz|ru|link|shop|store|site|online|app|me|tv|us|uk|dev|gg|to|cc)\b)",
-    re.IGNORECASE,
-)
-
-
 @router.post("/testimonials", response_model=TestimonialOut, status_code=status.HTTP_201_CREATED)
 @limiter.limit("5/minute")
 def submit_testimonial(
@@ -87,16 +76,7 @@ def submit_testimonial(
     db: Session = Depends(get_db),
 ):
     """Visitor-submitted review. Auto-published (is_active=True) so it appears on
-    the site immediately; the admin can edit or remove it afterward. Rejects any
-    text containing a link to keep anonymous/promotional links off the site."""
-    for value in (payload.name, payload.role or "", payload.quote):
-        if _LINK_RE.search(value):
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Links or website addresses aren't allowed in reviews. "
-                "Please share your thoughts in words only.",
-            )
-
+    the site immediately; the admin can edit or remove it afterward."""
     obj = Testimonial(
         name=payload.name.strip(),
         role=(payload.role or "").strip() or None,
