@@ -5,12 +5,13 @@ frontend currently hardcodes, so its components can be wired to the API later
 without backend changes. The contact endpoint backs the Contact form (which is
 currently a no-op alert).
 """
+import re
 from datetime import datetime
 from typing import List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
 from pydantic import BaseModel
-from sqlalchemy import func
+from sqlalchemy import func, update
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
@@ -42,6 +43,50 @@ def get_book(db: Session = Depends(get_db)):
     if book is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Book not found")
     return book
+
+
+# ---------------- Website view counter (footer) ----------------
+# Stored in `book.view_count` on the first book row (no extra table). Every
+# page open counts, refreshes included; crawlers/scripts are shown the count
+# without adding to it.
+class ViewCount(BaseModel):
+    views: int
+
+
+_NON_VISITOR_UA = re.compile(
+    r"bot|crawl|spider|slurp|externalhit|preview|headless|lighthouse|monitor|curl|wget|python-|httpx|axios",
+    re.IGNORECASE,
+)
+
+
+def _counter_book_id(db: Session) -> Optional[int]:
+    return db.query(func.min(Book.id)).scalar()
+
+
+@router.get("/stats/views", response_model=ViewCount)
+def get_site_views(db: Session = Depends(get_db)):
+    book_id = _counter_book_id(db)
+    value = db.query(Book.view_count).filter(Book.id == book_id).scalar() if book_id else 0
+    return ViewCount(views=int(value or 0))
+
+
+@router.post("/stats/views", response_model=ViewCount)
+@limiter.limit("60/minute")
+def count_site_view(request: Request, db: Session = Depends(get_db)):
+    """+1 for this page open (one atomic UPDATE, so simultaneous visits never lose a count)."""
+    user_agent = request.headers.get("user-agent", "")
+    book_id = _counter_book_id(db)
+    if book_id is None or not user_agent or _NON_VISITOR_UA.search(user_agent):
+        return get_site_views(db)
+    value = db.execute(
+        update(Book)
+        .where(Book.id == book_id)
+        # Keep updated_at as-is: a page view isn't a product edit.
+        .values(view_count=Book.view_count + 1, updated_at=Book.updated_at)
+        .returning(Book.view_count)
+    ).scalar()
+    db.commit()
+    return ViewCount(views=int(value or 0))
 
 
 # ---------------- Content ----------------

@@ -7,7 +7,7 @@ Razorpay boundary.
 """
 from typing import Optional
 
-from sqlalchemy import Boolean, Integer, String, Text
+from sqlalchemy import BigInteger, Boolean, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -33,6 +33,10 @@ class Book(Base, TimestampMixin):
     cover_image_url: Mapped[Optional[str]] = mapped_column(String(512))
 
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+
+    # Website view counter shown in the footer (kept on the first book row).
+    # Not part of BookOut/BookUpdate, so it never mixes with product edits.
+    view_count: Mapped[int] = mapped_column(BigInteger, default=0, server_default="0", nullable=False)
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"<Book {self.title} ₹{self.price}>"
